@@ -1,5 +1,40 @@
 {
-  "generated_at": "2026-12-02T09:02:08.870883+00:00",
+  "generated_at": "2026-12-03T11:33:19.735044+00:00",
   "route_id": "601",
-  "vehicles": []
+  "vehicles": [
+    {
+      "vehicle_id": "810",
+      "trip_id": "406065",
+      "direction_id": 1,
+      "start_time": "05:15:00",
+      "start_date": "20261203",
+      "lat": 39.06721,
+      "lon": -94.58559,
+      "bearing": 182,
+      "speed_mph": 25.1,
+      "current_status": "IN_TRANSIT_TO",
+      "stop_id": "1622",
+      "stop_sequence": 12,
+      "occupancy_status": "MANY_SEATS_AVAILABLE",
+      "occupancy_percentage": 40,
+      "timestamp": "1796297529"
+    },
+    {
+      "vehicle_id": "811",
+      "trip_id": "405715",
+      "direction_id": 0,
+      "start_time": "05:30:00",
+      "start_date": "20261203",
+      "lat": 39.035408,
+      "lon": -94.58449,
+      "bearing": null,
+      "speed_mph": 0.0,
+      "current_status": "STOPPED_AT",
+      "stop_id": "1630",
+      "stop_sequence": 1,
+      "occupancy_status": null,
+      "occupancy_percentage": null,
+      "timestamp": "1796297528"
+    }
+  ]
 }
