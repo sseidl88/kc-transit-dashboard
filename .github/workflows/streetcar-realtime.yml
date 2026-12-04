@@ -37,8 +37,8 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add docs/data/streetcar_live.json docs/data/streetcar_delays.json
+          git add docs/data/streetcar_live.json docs/data/streetcar_delays.json docs/data/bus_live.json docs/data/bus_delays.json
           git diff --staged --quiet && echo "No new data" && exit 0
-          git commit -m "Update streetcar live positions $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git commit -m "Update streetcar/bus live positions $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git pull --rebase origin main
           git push origin main
