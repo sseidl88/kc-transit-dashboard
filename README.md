@@ -22,6 +22,14 @@ pulled daily by GitHub Actions, plus one genuinely real-time piece (see below):
   sample, not official KCATA performance data, with no way to know *why* a trip
   is running late), a most/least-delayed-stops-today ranking, and delay trends
   by hour of day, by day, and by direction
+- **Who owns KC's vacant land and flagged vacant buildings?** — two more tabs
+  alongside Streetcar/Bus, a different kind of thing entirely: a one-time look
+  at real Open Data KC parcel-ownership records (zero-improvement-value parcels
+  as the vacant-land proxy, KCMO's Dangerous Buildings List as the vacant-
+  building proxy — not a true vacancy registry, which has no public bulk data),
+  with government/public owners excluded from the "who owns the most" ranking
+  since that's only a meaningful question for private ownership. Real owners
+  of record, individuals and companies alike — public record, not an allegation
 - A map of every weekday route across both agencies, colored by scheduled frequency
   (opens showing just the frequent network by default — full network is one click
   away), with toggles for transfer hubs (stops served by 3+ routes), a frequent-network

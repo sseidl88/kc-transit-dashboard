@@ -121,11 +121,15 @@
   <div class="mode-tabs" id="mode-tabs" role="tablist">
     <button class="mode-tab" data-mode="streetcar" role="tab" type="button">Streetcar</button>
     <button class="mode-tab" data-mode="bus" role="tab" type="button">Bus</button>
+    <button class="mode-tab" data-mode="land" role="tab" type="button">Vacant Land</button>
+    <button class="mode-tab" data-mode="buildings" role="tab" type="button">Vacant Buildings</button>
   </div>
   <p class="section-note">
-    Live tracking, on-time estimates, and delay trends below are split by mode since they're genuinely
-    different networks (one streetcar line vs. several bus routes) — the map, design tool, trip-time
-    comparison, and route tables above cover both together, same as before.
+    Live tracking, on-time estimates, and delay trends are split by mode since they're genuinely different
+    networks (one streetcar line vs. several bus routes) — the map, design tool, trip-time comparison, and
+    route tables above cover both together, same as before. Vacant Land and Vacant Buildings are a different
+    kind of thing entirely — a one-time, static look at who owns vacant property citywide — parked in the
+    same tab switcher because that's what was asked for, not because they're related to transit tracking.
   </p>
 
   <div class="mode-panel" data-mode-panel="streetcar">
@@ -326,6 +330,60 @@
     <div id="bus-hour-chart"></div>
     <h4 class="chart-title">Average delay by day</h4>
     <div id="bus-day-chart"></div>
+  </section>
+  </div>
+
+  <div class="mode-panel" data-mode-panel="land" style="display:none">
+  <section id="land-section">
+    <h2>Who owns KC's vacant land?</h2>
+    <p class="section-note" id="land-methodology-note"></p>
+    <div class="stat-row" id="land-stats"></div>
+    <div id="land-map"></div>
+    <p class="section-note">
+      Map shows only the top 20 private owners' own parcels (not all qualifying parcels citywide) for file
+      size and legibility — the stats and ranking cover the full filtered set. Property ownership is public
+      record; names shown are owners of record, not an allegation of wrongdoing.
+    </p>
+    <h3 class="subhead">Top private owners by parcel count</h3>
+    <div class="table-card">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Owner</th>
+            <th>Parcels</th>
+            <th>Total assessed land value</th>
+          </tr>
+        </thead>
+        <tbody id="land-ranking-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+
+  <div class="mode-panel" data-mode-panel="buildings" style="display:none">
+  <section id="buildings-section">
+    <h2>Who owns KC's flagged vacant buildings?</h2>
+    <p class="section-note" id="buildings-methodology-note"></p>
+    <div class="stat-row" id="buildings-stats"></div>
+    <div id="buildings-map"></div>
+    <p class="section-note">
+      "Dangerous building" cases are a proxy for vacancy, not a true vacancy registry — KCMO's own vacant-
+      building portal has no public bulk data. A condemned building can still be occupied, and a vacant one
+      not yet condemned won't appear here. Property ownership is public record; names shown are owners of
+      record, not an allegation of wrongdoing.
+    </p>
+    <h3 class="subhead">Top private owners by flagged-case count</h3>
+    <div class="table-card">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Owner</th>
+            <th>Cases</th>
+          </tr>
+        </thead>
+        <tbody id="buildings-ranking-tbody"></tbody>
+      </table>
+    </div>
   </section>
   </div>
 
@@ -2252,15 +2310,133 @@ function initLiveTracker(mode, mergedRouteGeojson) {
   }, STREETCAR_LIVE_REFRESH_MS);
 }
 
+// --- Vacant land / vacant buildings tabs: static, one-time data (parcel
+// ownership doesn't change daily), unlike the live-tracking tabs above --
+// no polling, just a map + ranking table. vacant_land.geojson is ~1.6MB
+// even after simplifying each parcel's geometry (Douglas-Peucker, same
+// technique kc_transit_update.py's simplify_polyline() uses for route
+// shapes, just at a much smaller epsilon since parcels are tiny) -- heavy
+// enough that it's fetched lazily on first visiting the tab, not upfront
+// with everything else in init(), so a visitor who never clicks either tab
+// never pays for it.
+const STATIC_TAB_CACHE = {};
+
+function renderLandTab(data) {
+  if (!data) {
+    document.getElementById("land-methodology-note").textContent =
+      "Vacant land data isn't available.";
+    return;
+  }
+  const m = data.meta;
+  document.getElementById("land-methodology-note").textContent = m.methodology;
+  document.getElementById("land-stats").innerHTML = [
+    { label: "Zero-improvement-value parcels citywide", value: fmtNum(m.total_zero_improvement_parcels) },
+    { label: "After excluding public/government owners", value: fmtNum(m.total_after_excluding_public_entities) },
+    { label: "Unique private owners", value: fmtNum(m.unique_private_owners) },
+    { label: "Parcels shown on map (top 20 owners)", value: fmtNum(m.mapped_parcel_count) },
+  ].map(t => `<div class="stat-tile"><div class="value">${t.value}</div><div class="label">${t.label}</div></div>`).join("");
+
+  const map = L.map("land-map");
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19,
+  }).addTo(map);
+  const layer = L.geoJSON(data, {
+    style: () => ({ color: "#0891b2", weight: 1, fillColor: "#0891b2", fillOpacity: 0.45 }),
+    onEachFeature: (feature, lyr) => {
+      const p = feature.properties;
+      lyr.bindPopup(`
+        <b>${p.own_name || "Unknown owner"}</b>
+        <div class="study-popup">
+          ${p.address || "No address on file"}<br>
+          Assessed land value: ${p.assessed_land_value != null ? "$" + fmtNum(Math.round(p.assessed_land_value)) : "—"}<br>
+          Parcel ID: ${p.kivapin || "—"}
+        </div>`);
+    },
+  }).addTo(map);
+  if (data.features.length) map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+  else map.setView([39.09, -94.58], 11);
+
+  const tbody = document.getElementById("land-ranking-tbody");
+  tbody.innerHTML = (m.top_owners || []).map(o => `<tr>
+    <td>${o.owner_name}</td>
+    <td>${fmtNum(o.parcel_count)}</td>
+    <td>$${fmtNum(Math.round(o.total_land_value))}</td>
+  </tr>`).join("");
+}
+
+function renderBuildingsTab(data) {
+  if (!data) {
+    document.getElementById("buildings-methodology-note").textContent =
+      "Vacant buildings data isn't available.";
+    return;
+  }
+  const m = data.meta;
+  document.getElementById("buildings-methodology-note").textContent = m.methodology;
+  document.getElementById("buildings-stats").innerHTML = [
+    { label: "Dangerous-building cases citywide", value: fmtNum(m.total_cases) },
+    { label: "Cases with a resolved owner", value: fmtNum(m.cases_with_resolved_owner) },
+  ].map(t => `<div class="stat-tile"><div class="value">${t.value}</div><div class="label">${t.label}</div></div>`).join("");
+
+  const map = L.map("buildings-map");
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom: 19,
+  }).addTo(map);
+  const markers = L.layerGroup().addTo(map);
+  for (const f of data.features) {
+    const [lon, lat] = f.geometry.coordinates;
+    const p = f.properties;
+    L.circleMarker([lat, lon], { radius: 6, color: "#ffffff", weight: 1.5, fillColor: "#be123c", fillOpacity: 0.9 })
+      .bindPopup(`
+        <b>${p.address || "Unknown address"}</b>
+        <div class="study-popup">
+          Case ${p.case_number || "—"} — ${p.status || "—"}<br>
+          Owner: ${p.own_name || "Unknown"}<br>
+          Neighborhood: ${p.neighborhood || "—"}
+        </div>`)
+      .addTo(markers);
+  }
+  if (data.features.length) {
+    const bounds = L.latLngBounds(data.features.map(f => [f.geometry.coordinates[1], f.geometry.coordinates[0]]));
+    map.fitBounds(bounds, { padding: [20, 20] });
+  } else {
+    map.setView([39.09, -94.58], 11);
+  }
+
+  const tbody = document.getElementById("buildings-ranking-tbody");
+  tbody.innerHTML = (m.top_owners || []).map(o => `<tr>
+    <td>${o.owner_name}</td>
+    <td>${fmtNum(o.case_count)}</td>
+  </tr>`).join("");
+}
+
+async function ensureStaticTab(mode) {
+  if (STATIC_TAB_CACHE[mode]) return; // already loaded (or failed and handled) -- don't re-fetch on every tab click
+  STATIC_TAB_CACHE[mode] = true;
+  if (mode === "land") {
+    const data = await loadJSON("data/vacant_land.geojson").catch(() => null);
+    renderLandTab(data);
+  } else if (mode === "buildings") {
+    const data = await loadJSON("data/vacant_buildings.geojson").catch(() => null);
+    renderBuildingsTab(data);
+  }
+}
+
 function initModeTabs() {
   const tabs = document.querySelectorAll(".mode-tab");
   if (!tabs.length) return;
+  const validModes = new Set([...tabs].map(btn => btn.dataset.mode));
   const applyMode = (mode) => {
     tabs.forEach(btn => btn.classList.toggle("active", btn.dataset.mode === mode));
     document.querySelectorAll(".mode-panel").forEach(panel => {
       panel.style.display = panel.dataset.modePanel === mode ? "" : "none";
     });
     setUrlParam("mode", mode === "streetcar" ? null : mode); // streetcar is the default, stays out of the URL
+    if (mode === "land" || mode === "buildings") {
+      ensureStaticTab(mode);
+      return;
+    }
     // Leaflet maps initialized while their container was display:none have
     // a wrong cached size until told to recheck -- same class of issue the
     // 1952-vs-today slider's pane sizing already works around.
@@ -2269,7 +2445,8 @@ function initModeTabs() {
   };
   tabs.forEach(btn => btn.addEventListener("click", () => applyMode(btn.dataset.mode)));
   const params = new URLSearchParams(location.search);
-  applyMode(params.get("mode") === "bus" ? "bus" : "streetcar");
+  const requested = params.get("mode");
+  applyMode(validModes.has(requested) ? requested : "streetcar");
 }
 
 function renderStudyCards(studiesGeojson) {

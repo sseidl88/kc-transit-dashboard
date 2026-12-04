@@ -912,6 +912,88 @@ one-observation "winner" when the day's sample is still thin.
 
 ---
 
+## Vacant land / vacant buildings (`docs/data/vacant_land.geojson`, `vacant_buildings.geojson`)
+
+A different kind of thing entirely from the rest of this dashboard — not
+transit, a one-time static look at **who owns vacant property citywide**,
+parked in the same Streetcar/Bus mode-tab switcher as two more tabs because
+that's what was asked for, not because it's related to transit tracking.
+Same "one-time manual build, static data" treatment as `baseline_2020.json`,
+`streetcar_studies.geojson`, and `tod_opportunity.geojson` — no daily or
+real-time pipeline involvement, rebuilt by hand only if this ever needs
+refreshing.
+
+**Real data sources, checked for actual availability before building, not
+assumed:**
+- **Ownership + assessed values**: Open Data KC / `mapd.kcmo.org`'s "Parcels
+  - All Existing" ArcGIS FeatureServer
+  (`mapd.kcmo.org/kcgis/rest/services/DataLayers/FeatureServer/14`) — free,
+  no auth, confirmed live. Fields used: `KIVAPIN`/`APN` (parcel ID),
+  `OWN_NAME`/`OWN_ADDR`, `ASSESSED_LAND_VALUE`, `ASSESSED_IMPROVE_VALUE`.
+- **"Vacant buildings" proxy**: KCMO's Dangerous Buildings List
+  (`data.kcmo.org/resource/ax3m-jhxx.json`, Socrata, free, no auth) — 375
+  cases, each with its own lat/lon and a `pin` field. KCMO's *actual*
+  vacant-building registration requirement (a 2026 ordinance) has no public
+  API or bulk export — only a legacy ColdFusion portal that refused
+  connection during research, same class of host-unreachability this
+  project already hit with `kc-metro.com`. The dangerous-buildings list is
+  a real, honest proxy, not the thing itself: **a condemned building can
+  still be occupied, and a vacant building that isn't yet condemned won't
+  appear here** — stated plainly in the section copy.
+- Checked and genuinely not usable: Jackson County's own GIS server
+  (`gis.mijackson.org`) was unreachable across multiple endpoint attempts
+  during research (not needed anyway — `mapd.kcmo.org`'s layer already
+  mirrors assessor ownership data with owner names populated).
+
+**"Vacant land" has no explicit flag in the source data** — `ASSESSED_
+IMPROVE_VALUE=0` (no structure value recorded) is used as the proxy, same
+honest-proxy pattern as TOD opportunity zones using zoning code as a
+development-potential stand-in rather than actual current land use.
+25,391 parcels citywide match this.
+
+**Ownership ranking excludes government/public entities** (City of Kansas
+City in its many naming variants, Jackson County, the Land Bank of Kansas
+City, the Homesteading Authority, the Housing Authority, the TIF Commission,
+the Port Authority, KCATA itself, school districts, etc.) via a name-pattern
+filter — "who owns the most vacant land" is only a meaningful accountability
+question for *private* ownership; the Land Bank holding thousands of
+parcels is it doing its designed job (holding foreclosed property until
+redevelopment), not a finding. **The exclusion list was built by sampling
+the actual top owners by parcel count and checking each real returned name
+against it**, not guessed in the abstract — same verify-before-building
+standard as everywhere else in this project. Two gaps were caught and fixed
+this way: "Kansas City MO Property & Ins" (a city division, missed by the
+first pass's exact "City of..." patterns) and, on the buildings side,
+"Port Authority of Kansas City" and "Kansas City Area Transportation
+Authority" itself (KCATA — a real reminder that keyword exclusion needs
+checking against actual results, not just reasoning about what the patterns
+should catch). After exclusion: 19,854 private parcels across 11,698 unique
+owners for land; the buildings side resolves an owner name for 369 of 375
+cases (6 PINs didn't match any parcel record).
+
+**The map only plots the top 20 private owners' own parcels**, not all
+~19,854 qualifying ones — file size and legibility, not an attempt to hide
+anything; the ranking table and citywide stat tiles above the map cover the
+full filtered set regardless of what's drawn. Parcel geometry is simplified
+with the same Douglas-Peucker technique `kc_transit_update.py`'s
+`simplify_polyline()` already uses for route shapes, just at a much smaller
+epsilon (~1.5 feet vs. ~100 feet) since building lots are tiny — cut the
+mapped parcels' average vertex count from ~25 to ~12 and the file from
+~3MB to ~1.6MB. Even so, `vacant_land.geojson` is the single largest file
+in `docs/data/`, so **both tabs are fetched lazily on first click**
+(`ensureStaticTab()`), not upfront in `init()` with everything else — a
+visitor who never opens either tab never pays for it.
+
+**Privacy framing, not an accusation**: property ownership is public
+record in the US (standard county/city assessor data, same category as any
+tax roll), and real individual names appear in both rankings alongside
+LLCs — e.g. a person's name among the top vacant-land owners, not just
+companies. The section copy says plainly that these are owners *of
+record*, not an allegation of wrongdoing, consistent with how this
+dashboard frames every other finding about real people or entities.
+
+---
+
 ## Testing
 
 `tests/test_pipeline.py` (pytest, run via `.github/workflows/ci.yml` on every
@@ -927,13 +1009,19 @@ dedicated test confirming the frequent-bus sweep-in correctly includes a
 <=15-min bus route while excluding an infrequent one), and an end-to-end
 `build_dataset()` pass against small synthetic GTFS zips built in-memory.
 The frontend's point-in-polygon logic and the live tracker's render
-functions (`renderLiveMap`, `renderDelayStats`, etc.) aren't covered here
-(pure JS, no Python equivalent) — validated ad hoc against real captured
-data via a small mock-DOM Node harness before shipping, not via an
-automated test. `kc_streetcar_realtime.py` itself was run end-to-end
-locally against the real live feed (using a user-supplied Transitland key)
-before shipping, including verifying delay computation
-actually produces sane, correctly-signed values against real vehicle data.
+functions (`renderLiveMap`, `renderDelayStats`, `renderLandTab`,
+`renderBuildingsTab`, etc.) aren't covered here (pure JS, no Python
+equivalent) — validated ad hoc against real captured data via a small
+mock-DOM Node harness before shipping, not via an automated test.
+`kc_streetcar_realtime.py` itself was run end-to-end locally against the
+real live feed (using a user-supplied Transitland key) before shipping,
+including verifying delay computation actually produces sane,
+correctly-signed values against real vehicle data. The one-time
+`build_vacant_property.py` script (scratchpad-only, not committed, same as
+every other one-time build script in this project) was likewise run
+end-to-end against the real live `mapd.kcmo.org`/`data.kcmo.org` endpoints
+before shipping, with the resulting top-owner rankings spot-checked by hand
+for any government entity that slipped through the exclusion filter.
 
 Separately: the `kc-metro.com` feed host was unreachable from the sandboxed dev
 environment during initial build (works fine from GitHub Actions' runners).

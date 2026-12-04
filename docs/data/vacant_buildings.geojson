@@ -1,0 +1,7218 @@
+{
+  "type": "FeatureCollection",
+  "meta": {
+    "source": "KCMO Dangerous Buildings List (data.kcmo.org/resource/ax3m-jhxx.json), joined to Open Data KC / mapd.kcmo.org parcels by PIN for owner name, fetched once.",
+    "methodology": "This is a 'dangerous/condemned building' list, not a true vacancy registry -- KCMO's actual vacant-building registration portal has no public API or bulk export (confirmed unreachable). A condemned building can still be occupied, and a vacant building not yet condemned won't appear here. Owner names joined by parcel PIN; cases without a resolved owner, or whose owner is a public/government entity, are excluded from the ownership ranking (not from the map).",
+    "total_cases": 375,
+    "cases_with_resolved_owner": 369,
+    "top_owners": [
+      {
+        "owner_name": "Olive Park Village MO",
+        "case_count": 8
+      },
+      {
+        "owner_name": "LCKC 31p Development Partners LLC",
+        "case_count": 3
+      },
+      {
+        "owner_name": "Roof4al MCI 1 LLC",
+        "case_count": 2
+      },
+      {
+        "owner_name": "Loma Vista Associates L L C",
+        "case_count": 2
+      },
+      {
+        "owner_name": "Topstone Inv MCI 1 LLC",
+        "case_count": 2
+      },
+      {
+        "owner_name": "Doan Jennifer",
+        "case_count": 2
+      },
+      {
+        "owner_name": "3000 E 49th Hj LLC",
+        "case_count": 2
+      },
+      {
+        "owner_name": "Fuentes Romero Julio Santos",
+        "case_count": 2
+      },
+      {
+        "owner_name": "Lopez Ester Cristina",
+        "case_count": 2
+      },
+      {
+        "owner_name": "Townsend James",
+        "case_count": 2
+      },
+      {
+        "owner_name": "Four Peaks Investments LLC",
+        "case_count": 1
+      },
+      {
+        "owner_name": "McIntosh Carl",
+        "case_count": 1
+      },
+      {
+        "owner_name": "Elledge William Joseph",
+        "case_count": 1
+      },
+      {
+        "owner_name": "Aetas Development LLC",
+        "case_count": 1
+      },
+      {
+        "owner_name": "Monarrez Martha & Juan",
+        "case_count": 1
+      },
+      {
+        "owner_name": "Skinner Richard L",
+        "case_count": 1
+      },
+      {
+        "owner_name": "King James D & Teresa M",
+        "case_count": 1
+      },
+      {
+        "owner_name": "Moreno Angel R & Dolores",
+        "case_count": 1
+      },
+      {
+        "owner_name": "Tryon Street Acquisition 1 Reo Holdings LLC",
+        "case_count": 1
+      },
+      {
+        "owner_name": "Odenbaugh Avis M",
+        "case_count": 1
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00344",
+        "address": "3808 Central St",
+        "status": "Ongoing Case",
+        "neighborhood": "HANOVER PLACE",
+        "council_district": "4",
+        "pin": "132294",
+        "own_name": "Four Peaks Investments LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58946,
+          39.05808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00196",
+        "address": "2509 Myrtle Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "17653",
+        "own_name": "McIntosh Carl"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53623,
+          39.07979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00156",
+        "address": "3105 Booth Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WESTERN BLUE TOWNSHIP",
+        "council_district": "3",
+        "pin": "47793",
+        "own_name": "Elledge William Joseph"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.48401,
+          39.06699
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00094",
+        "address": "4201 E 31st St",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "22960",
+        "own_name": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53407,
+          39.06927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00148",
+        "address": "1715 E 18th St",
+        "status": "Ongoing Case",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "13287",
+        "own_name": "Aetas Development LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56135,
+          39.09115
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00102",
+        "address": "4428 Mersington Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "VINEYARD NORTHWEST",
+        "council_district": "3",
+        "pin": "33662",
+        "own_name": "Land Bank of Kansas City Missouri"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53914,
+          39.04486
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00157",
+        "address": "8221 James A reed Rd",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "PARK FARMS",
+        "council_district": "5",
+        "pin": "53856",
+        "own_name": "Monarrez Martha & Juan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49298,
+          38.97433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00158",
+        "address": "4314 Askew Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK SOUTHEAST",
+        "council_district": "3",
+        "pin": "33937",
+        "own_name": "Skinner Richard L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54245,
+          39.04727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00174",
+        "address": "1912 E 18th St",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "12501",
+        "own_name": "Port Authority of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55933,
+          39.09109
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00265",
+        "address": "9809 Bennington Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "FAIRLANE",
+        "council_district": "5",
+        "pin": "56903",
+        "own_name": "King James D & Teresa M"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51235,
+          38.94671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00297",
+        "address": "1814 Vine St",
+        "status": "On Hold",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "13246",
+        "own_name": "Kansas City Area Transportation Authority"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56367,
+          39.09074
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00272",
+        "address": "3705 E 9th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "10024",
+        "own_name": "Moreno Angel R & Dolores"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53883,
+          39.10207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00092",
+        "address": "2300 E 9th St",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11651",
+        "own_name": "Olive Park Village MO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55406,
+          39.10304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00189",
+        "address": "4901 Walrond Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "3",
+        "pin": "35240",
+        "own_name": "Roof4al MCI 1 LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54757,
+          39.03698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00347",
+        "address": "3300 E Linwood Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24966",
+        "own_name": "Tryon Street Acquisition 1 Reo Holdings LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54478,
+          39.06777
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00314",
+        "address": "2836 White Ave",
+        "status": "Demolition By Owner In Progress",
+        "neighborhood": "SOUTH BLUE VALLEY",
+        "council_district": "3",
+        "pin": "21270",
+        "own_name": "Odenbaugh Avis M"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51343,
+          39.0733
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00173",
+        "address": "1815 E Truman",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "12498",
+        "own_name": "Port Authority of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5606,
+          39.09505
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00064",
+        "address": "3910 Wabash Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "IVANHOE SOUTHEAST AND",
+        "council_district": "3",
+        "pin": "136318",
+        "own_name": "Rodriguez Valenzuela Javier"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55469,
+          39.05498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00069",
+        "address": "3706 Bales Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "PALESTINE WEST AND OAK PARK NORTHEAST",
+        "council_district": "3",
+        "pin": "27982",
+        "own_name": "Wofford Charles E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54305,
+          39.05832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00102",
+        "address": "2911 E 28th St",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24589",
+        "own_name": "2907-2913 E 28th Hj LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54839,
+          39.07473
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00037",
+        "address": "509 Donnelly Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH BLUE RIDGE",
+        "council_district": "4",
+        "pin": "46876",
+        "own_name": "De La Cruz Rafael Perez"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.48448,
+          39.10534
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00103",
+        "address": "4504 N Agnes Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "ANTIOCH ACRES",
+        "council_district": "1",
+        "pin": "77241",
+        "own_name": "Prestigious Builders Construction Company LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54441,
+          39.17644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00044",
+        "address": "2121 Monroe Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM NORTH",
+        "council_district": "3",
+        "pin": "15119",
+        "own_name": "Zavala Esteban Aguilar"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53939,
+          39.08552
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00234",
+        "address": "2937 Spruce Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "22471",
+        "own_name": "Maddox Calvin Lasalle Jr"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53315,
+          39.07129
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00104",
+        "address": "2633 Indiana Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WASHINGTON WHEATLEY",
+        "council_district": "3",
+        "pin": "17496",
+        "own_name": "Reese Allece E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54324,
+          39.07738
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00262",
+        "address": "1601 E Linwood Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "LINWOOD HOMEOWNERS-IVANHOE",
+        "council_district": "3",
+        "pin": "125495",
+        "own_name": "Linvista Flats LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56409,
+          39.06842
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00005",
+        "address": "1333 Askew Ave",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "11395",
+        "own_name": "Collins Angela S"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54001,
+          39.09591
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00355",
+        "address": "5010 N Topping Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "MAPLE PARK WEST",
+        "council_district": "1",
+        "pin": "81345",
+        "own_name": "Wiedeman Investments LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51252,
+          39.18515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00241",
+        "address": "3611 Bellaire Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "DUNBAR",
+        "council_district": "3",
+        "pin": "32494",
+        "own_name": "Jones Dorothy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51526,
+          39.05907
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00235",
+        "address": "1809 Manchester Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "BLUE VALLEY INDUSTRIAL",
+        "council_district": "3",
+        "pin": "46531",
+        "own_name": "Edwards Donald R & Barbara A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49139,
+          39.08905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00057",
+        "address": "3513 Roberts St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SCARRITT POINT",
+        "council_district": "4",
+        "pin": "41938",
+        "own_name": "Nordhus Consulting LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5397,
+          39.1068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00159",
+        "address": "5631 E 29th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SOUTH BLUE VALLEY",
+        "council_district": "3",
+        "pin": "21966",
+        "own_name": "Francis John"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51657,
+          39.0723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00187",
+        "address": "12101 E 43rd St",
+        "status": "Ongoing Case",
+        "neighborhood": "STERLING ACRES",
+        "council_district": "3",
+        "pin": "48697",
+        "own_name": "Apex Management Systems Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.43727,
+          39.04339
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00136",
+        "address": "3017 NE Parvin Rd",
+        "status": "Ongoing Case",
+        "neighborhood": "COOLEY HIGHLANDS S",
+        "council_district": "1",
+        "pin": "78096",
+        "own_name": "Gul Waqas"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54369,
+          39.16342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00121",
+        "address": "5516 N Flint Ridge RD",
+        "status": "Ongoing Case",
+        "neighborhood": "BREEN HILLS",
+        "council_district": "2",
+        "pin": "167383",
+        "own_name": "Allen, Stephen G & Karen K"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.61467,
+          39.19505
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00114",
+        "address": "1413 E 108th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "RED BRIDGE NORTH",
+        "council_district": "6",
+        "pin": "154397",
+        "own_name": "Rank Scott & Melissa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57362,
+          38.93029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00332",
+        "address": "1932 Chelsea Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM NORTH",
+        "council_district": "3",
+        "pin": "18132",
+        "own_name": "Clark Mabel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.526,
+          39.08731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00108",
+        "address": "2714 Tracy",
+        "status": "Ongoing Case",
+        "neighborhood": "BEACON HILLS",
+        "council_district": "3",
+        "pin": "27232",
+        "own_name": "Shamrock Capital LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56839,
+          39.07692
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00020",
+        "address": "4305 Virginia Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "MANHEIM PARK",
+        "council_district": "3",
+        "pin": "137819",
+        "own_name": "Leroudier Frederic & Yiping"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56896,
+          39.04849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00120",
+        "address": "4607 NE 47th Terr",
+        "status": "Ongoing Case",
+        "neighborhood": "WINNWOOD",
+        "council_district": "1",
+        "pin": "75761",
+        "own_name": "Harris Kay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52556,
+          39.17991
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00073",
+        "address": "2302 E 9th St",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11651",
+        "own_name": "Olive Park Village MO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55417,
+          39.10257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00051",
+        "address": "2912 Prospect Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26881",
+        "own_name": "Real Estates Trav LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55267,
+          39.07295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00335",
+        "address": "3222 E 26th St",
+        "status": "Ongoing Case",
+        "neighborhood": "WASHINGTON WHEATLEY",
+        "council_district": "3",
+        "pin": "16648",
+        "own_name": "Thomas Adolph J III"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54485,
+          39.07864
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00118",
+        "address": "1212 Collins",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "9232",
+        "own_name": "Gardon Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52102,
+          39.0973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00046",
+        "address": "2900 Flora Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "MOUNT HOPE",
+        "council_district": "3",
+        "pin": "27438",
+        "own_name": "Love Gloria A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56538,
+          39.07377
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00002",
+        "address": "8726 Blue Ridge Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "LOMA VISTA",
+        "council_district": "5",
+        "pin": "66094",
+        "own_name": "Loma Vista Associates L L C"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.4998,
+          38.96579
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00146",
+        "address": "8114 Olive St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "MARLBOROUGH HEIGHTS/MARLBOROUGH PRIDE",
+        "council_district": "5",
+        "pin": "117455",
+        "own_name": "Topstone Inv MCI 1 LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56018,
+          38.979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00309",
+        "address": "4930 Woodland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "BLUE HILLS",
+        "council_district": "3",
+        "pin": "138433",
+        "own_name": "Mejia Chiquin Victor Manuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56391,
+          39.03663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00163",
+        "address": "6218 E 17th St",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "6807",
+        "own_name": "Del Rosario Maria & Moreno Pedro Pablo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50935,
+          39.09021
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00109",
+        "address": "4004 E 68th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "FOXTOWN EAST",
+        "council_district": "5",
+        "pin": "2112",
+        "own_name": "Gorman Candy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54019,
+          39.00179
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00224",
+        "address": "3225 Smart Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SCARRITT POINT",
+        "council_district": "4",
+        "pin": "41244",
+        "own_name": "Doan Jennifer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54323,
+          39.10964
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00055",
+        "address": "3867 E 60th St",
+        "status": "Ongoing Case",
+        "neighborhood": "SWOPE PARKWAY- ELMWOOD",
+        "council_district": "5",
+        "pin": "594",
+        "own_name": "Beck Raymond"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53853,
+          39.01699
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00021",
+        "address": "3320 Flora",
+        "status": "Ongoing Case",
+        "neighborhood": "LINWOOD HOMEOWNERS-IVANHOE",
+        "council_district": "3",
+        "pin": "126069",
+        "own_name": "Cann Yvonne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56574,
+          39.06567
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00051",
+        "address": "3336 Chestnut Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "25483",
+        "own_name": "Alvarez Noe Del Carmen"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55077,
+          39.06488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00162",
+        "address": "3212 Independence Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SCARRITT POINT",
+        "council_district": "4",
+        "pin": "41322",
+        "own_name": "Nickson Young & Karen Lo LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54362,
+          39.10606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00242",
+        "address": "1624 Lister Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM NORTH",
+        "council_district": "3",
+        "pin": "8702",
+        "own_name": "Miller Angela"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52683,
+          39.0913
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00333",
+        "address": "3935 Main St",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTHMORELAND",
+        "council_district": "4",
+        "pin": "132504",
+        "own_name": "Southwell Building LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58597,
+          39.05593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00020",
+        "address": "1516 E 77th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST MEYER 6",
+        "council_district": "5",
+        "pin": "116313",
+        "own_name": "Kumar Shiv & Palmer Wendy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56913,
+          38.98607
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00080",
+        "address": "3604 NE 82nd Ter",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "RIDGEFIELD",
+        "council_district": "1",
+        "pin": "88405",
+        "own_name": "Mikesell Robert John Paul"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53648,
+          39.24298
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00291",
+        "address": "3217 Troost Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "CENTER CITY",
+        "council_district": "3",
+        "pin": "125645",
+        "own_name": "Smart Communication Systems LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57145,
+          39.06807
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00305",
+        "address": "3004 E 49th St",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "3",
+        "pin": "35010",
+        "own_name": "3000 E 49th Hj LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54925,
+          39.03716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00197",
+        "address": "4218 E 9th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "8205",
+        "own_name": "Villapando Marco & Patricia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53202,
+          39.10193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00012",
+        "address": "1324 Cleveland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "11434",
+        "own_name": "Lopez Ruiz Fermin Damian"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53771,
+          39.09601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00304",
+        "address": "11901 E 47th St",
+        "status": "Ongoing Case",
+        "neighborhood": "STERLING GARDENS",
+        "council_district": "3",
+        "pin": "49023",
+        "own_name": "Mathews Debra Kay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.44006,
+          39.03656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00127",
+        "address": "5014 South Benton Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "3",
+        "pin": "35176",
+        "own_name": "Golden Boy Properties LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5512,
+          39.03468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00339",
+        "address": "1200 Paseo",
+        "status": "Ongoing Case",
+        "neighborhood": "PASEO WEST",
+        "council_district": "3",
+        "pin": "12168",
+        "own_name": "Jazz Hill Apartments LP"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56461,
+          39.09891
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00089",
+        "address": "2322 E 9th",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11651",
+        "own_name": "Olive Park Village MO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55417,
+          39.10257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00208",
+        "address": "4551 Prospect Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK SOUTHWEST",
+        "council_district": "3",
+        "pin": "34867",
+        "own_name": "Jamierson Diane L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55426,
+          39.0429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00128",
+        "address": "4320 Flora Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "IVANHOE SOUTHWEST",
+        "council_district": "3",
+        "pin": "137507",
+        "own_name": "Kapple-Nelson Hunter"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56679,
+          39.0479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00243",
+        "address": "2434 Prospect Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "14200",
+        "own_name": "Mason Kimberly & Raymond"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55226,
+          39.08172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00032",
+        "address": "5717 Tracy Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EASTERN 49-63",
+        "council_district": "5",
+        "pin": "147198",
+        "own_name": "Horak Emily"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57171,
+          39.02278
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00389",
+        "address": "1816 Vine St",
+        "status": "On Hold",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "245571",
+        "own_name": "City of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56347,
+          39.09053
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00023",
+        "address": "9707 Holmes Rd",
+        "status": "Ongoing Case",
+        "neighborhood": "LINDEN HILLS AND INDIAN HEIGHTS",
+        "council_district": "5",
+        "pin": "152316",
+        "own_name": "Empire Credit Consulting LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58223,
+          38.95085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00116",
+        "address": "2626 Lockridge Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24507",
+        "own_name": "Billings Cleophes & Anita"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55129,
+          39.07597
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00358",
+        "address": "2526 Denver Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "20568",
+        "own_name": "Warren Kaitlyn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52243,
+          39.07892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00444",
+        "address": "2603 Nicholson Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTHEAST INDUSTRIAL DISTRICT",
+        "council_district": "4",
+        "pin": "38765",
+        "own_name": "Eve George Kenneth Jr & Pauline"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54988,
+          39.12432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00301",
+        "address": "6916 Bales Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SELF HELP NEIGHBORHOOD COUNCIL",
+        "council_district": "5",
+        "pin": "2498",
+        "own_name": "Gross Shelley & Michael"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54627,
+          39.0006
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00159",
+        "address": "3014 Wabash Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26948",
+        "own_name": "LCKC 31p Development Partners LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55396,
+          39.0711
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00168",
+        "address": "6801 Fairlane Dr",
+        "status": "Ongoing Case",
+        "neighborhood": "FAIRLANE",
+        "council_district": "5",
+        "pin": "56876",
+        "own_name": "Morrison Leander Jr"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51068,
+          38.94873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00262",
+        "address": "2815 Wabash Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26447",
+        "own_name": "Sette Investments LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55372,
+          39.07488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00192",
+        "address": "2619 Independence Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "10501",
+        "own_name": "A J Partnership"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5501,
+          39.10598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00224",
+        "address": "4120 Pennsylvania Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OLD WESTPORT",
+        "council_district": "4",
+        "pin": "131511",
+        "own_name": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5911,
+          39.05187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00088",
+        "address": "1908 E 16th",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "12499",
+        "own_name": "Port Authority of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55975,
+          39.09308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00104",
+        "address": "8101 Campbell St",
+        "status": "Ongoing Case",
+        "neighborhood": "ROCKHILL MANOR",
+        "council_district": "5",
+        "pin": "119221",
+        "own_name": "KC Waldo Heights Apts LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57822,
+          38.98098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00037",
+        "address": "120 White Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "46015",
+        "own_name": "Garcia Gustavo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51177,
+          39.11112
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00166",
+        "address": "4942 E 24th St",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "18987",
+        "own_name": "Cleaver Summer Nicole"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5249,
+          39.08203
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00058",
+        "address": "126 N Chelsea Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "43718",
+        "own_name": "Islas Donato Montes & Dora Alicia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52444,
+          39.11367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00146",
+        "address": "807 Van Brunt Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH BLUE VALLEY",
+        "council_district": "3",
+        "pin": "21604",
+        "own_name": "Hayden Damek"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52589,
+          39.1024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00102",
+        "address": "6944 Indiana Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SELF HELP NEIGHBORHOOD COUNCIL",
+        "council_district": "5",
+        "pin": "3116",
+        "own_name": "Evans Darryl"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54746,
+          38.99969
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00156",
+        "address": "3543 Prospect",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "28602",
+        "own_name": "Tbour Estates Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55291,
+          39.06107
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00365",
+        "address": "1747 Kansas Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "11232",
+        "own_name": "Sycamore Renaissance LP"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54848,
+          39.09151
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00068",
+        "address": "7630 E 79th St",
+        "status": "Ongoing Case",
+        "neighborhood": "PARK FARMS",
+        "council_district": "5",
+        "pin": "263819",
+        "own_name": "Stjdal LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49789,
+          38.98097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00360",
+        "address": "2321 Quincy Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "20317",
+        "own_name": "Hudson Halbert & Leanna"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52339,
+          39.08259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00031",
+        "address": "851 Olive",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11656",
+        "own_name": "Olive Park Village MO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55358,
+          39.10308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00148",
+        "address": "3118 E Linwood Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "25070",
+        "own_name": "Artistic Photography LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54632,
+          39.06783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00199",
+        "address": "7512 E 52nd Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "EASTWOOD HILLS EAST",
+        "council_district": "3",
+        "pin": "51512",
+        "own_name": "Sydnor Edward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.4976,
+          39.02846
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00079",
+        "address": "505 Wallace Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH BLUE RIDGE",
+        "council_district": "4",
+        "pin": "46902",
+        "own_name": "1022 Capital Group LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.48331,
+          39.10541
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00095",
+        "address": "3708 Gardner Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTHEAST INDUSTRIAL DISTRICT",
+        "council_district": "4",
+        "pin": "38569",
+        "own_name": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53532,
+          39.12744
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00059",
+        "address": "2613 McKinley Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WESTERN BLUE TOWNSHIP",
+        "council_district": "3",
+        "pin": "47321",
+        "own_name": "Martinez Jorge Antonio"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.48149,
+          39.07648
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00357",
+        "address": "8008 E 103rd Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "HICKMAN MILLS SOUTH",
+        "council_district": "6",
+        "pin": "70383",
+        "own_name": "Brown Brandy N"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49476,
+          38.93697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00269",
+        "address": "3912 Myrtle Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "VINEYARD NORTHWEST",
+        "council_district": "3",
+        "pin": "30519",
+        "own_name": "A1 Construction LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53749,
+          39.05423
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00334",
+        "address": "5609 E 27th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SOUTH BLUE VALLEY",
+        "council_district": "3",
+        "pin": "21467",
+        "own_name": "Maya Lawrence J"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51756,
+          39.07526
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00081",
+        "address": "3612 NE 82nd Ter",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "RIDGEFIELD",
+        "council_district": "1",
+        "pin": "88404",
+        "own_name": "Jacobs Irene C"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53618,
+          39.24297
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00004",
+        "address": "2317 Park Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "14111",
+        "own_name": "Vision Rehab & Investments LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55571,
+          39.08384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00191",
+        "address": "1219 Wyandotte St",
+        "status": "Ongoing Case",
+        "neighborhood": "CBD-DOWNTOWN",
+        "council_district": "4",
+        "pin": "122587",
+        "own_name": "MFH Office Property LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5852,
+          39.09892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00162",
+        "address": "1014 Greenway Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "COUNTRY CLUB DISTRICT",
+        "council_district": "6",
+        "pin": "109151",
+        "own_name": "Berkley Richard L & Sandra"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.60066,
+          39.0135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00077",
+        "address": "6111 E 93rd St",
+        "status": "Ongoing Case",
+        "neighborhood": "LOMA VISTA",
+        "council_district": "5",
+        "pin": "56363",
+        "own_name": "Brady Donald E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51731,
+          38.95642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00142",
+        "address": "5645 e 10th st",
+        "status": "Ongoing Case",
+        "neighborhood": "SHEFFIELD",
+        "council_district": "4",
+        "pin": "7738",
+        "own_name": "West Cheryl"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51497,
+          39.09992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00209",
+        "address": "2313 Askew Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "17248",
+        "own_name": "Fuentes Romero Julio Santos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54053,
+          39.08341
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00349",
+        "address": "8236 Wayne Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "MARLBOROUGH HEIGHTS/MARLBOROUGH PRIDE",
+        "council_district": "5",
+        "pin": "116811",
+        "own_name": "Hougland Lawrence E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56947,
+          38.97782
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00066",
+        "address": "2734 Indiana Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24409",
+        "own_name": "Lewis Georgia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54336,
+          39.07506
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00134",
+        "address": "2515 Dr. Martin Luther King Jr Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "BLUE HILLS",
+        "council_district": "3",
+        "pin": "138487",
+        "own_name": "2515 Swope LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5552,
+          39.03913
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00137",
+        "address": "3037 York Street",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "22666",
+        "own_name": "Horne Jessica Y"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52595,
+          39.06951
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00126",
+        "address": "3417 E 9th St",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "10001",
+        "own_name": "Rashid Hassan Mohammed"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54112,
+          39.10214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00226",
+        "address": "1604 Bushman Dr",
+        "status": "Ongoing Case",
+        "neighborhood": "CITADEL",
+        "council_district": "5",
+        "pin": "105255",
+        "own_name": "K C Citadel Apts L L C"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56705,
+          39.01488
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00273",
+        "address": "1219 Garfield Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "FORGOTTEN HOMES",
+        "council_district": "3",
+        "pin": "12448",
+        "own_name": "Potocnik Jerry & Karen"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55722,
+          39.09831
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00091",
+        "address": "3506 College Ave",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "28440",
+        "own_name": "Kindle Karlos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54516,
+          39.06207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00126",
+        "address": "613 Forest Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "PASEO WEST",
+        "council_district": "3",
+        "pin": "12009",
+        "own_name": "Oak & Olive Properties LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56822,
+          39.10645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00142",
+        "address": "705 NE 98th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "NEW MARK",
+        "council_district": "2",
+        "pin": "103338",
+        "own_name": "Arter Michael E & Angela M"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57043,
+          39.27268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00130",
+        "address": "5601 E 16th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "9390",
+        "own_name": "Collins Mark Steven"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51699,
+          39.09163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00362",
+        "address": "2428 Denver Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "20273",
+        "own_name": "Herrera Perez & Garcia Mas Yusvel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52233,
+          39.08066
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00245",
+        "address": "419 W 61st St",
+        "status": "Ongoing Case",
+        "neighborhood": "GREENWAY FIELDS",
+        "council_district": "6",
+        "pin": "108498",
+        "own_name": "Hesse Kelley L & James R"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59393,
+          39.01716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00281",
+        "address": "1500 St Louis Ave",
+        "status": "Rehab By Owner In Progress",
+        "neighborhood": "UNKNOWN",
+        "council_district": "4",
+        "pin": "123111",
+        "own_name": "Zaibatsu LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.60286,
+          39.10318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00441",
+        "address": "3838 E 56th St",
+        "status": "Rehab By Owner In Progress",
+        "neighborhood": "SWOPE PARKWAY- ELMWOOD",
+        "council_district": "5",
+        "pin": "36865",
+        "own_name": "Verschelden Matthew& Verschelden Timothy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53961,
+          39.02416
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00169",
+        "address": "3612 Thompson Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SCARRITT POINT",
+        "council_district": "4",
+        "pin": "42050",
+        "own_name": "Carreto Brenda L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53815,
+          39.10767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00131",
+        "address": "3643 Benton Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "28492",
+        "own_name": "As Pro Investments LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54651,
+          39.05905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00251",
+        "address": "3635 Virginia Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SQUIER PARK",
+        "council_district": "3",
+        "pin": "134846",
+        "own_name": "Garza G"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56841,
+          39.05996
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00091",
+        "address": "13215 Rickey Rd",
+        "status": "Ongoing Case",
+        "neighborhood": "LITTLE BLUE",
+        "council_district": "5",
+        "pin": "65473",
+        "own_name": "Scruggs Marlin C & Janice"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.42635,
+          38.99644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00037",
+        "address": "4400 N Indiana Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "ANTIOCH ACRES",
+        "council_district": "1",
+        "pin": "77336",
+        "own_name": "Salehi Zen"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53991,
+          39.17414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00157",
+        "address": "8036 Euclid Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "MARLBOROUGH HEIGHTS/MARLBOROUGH PRIDE",
+        "council_district": "5",
+        "pin": "117128",
+        "own_name": "Haynes Lloyd & Wanda"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56468,
+          38.9808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00214",
+        "address": "4902 E 20th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM NORTH",
+        "council_district": "3",
+        "pin": "18114",
+        "own_name": "All 4 Property Solutions LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52574,
+          39.08708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00134",
+        "address": "1522 Drury Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "9443",
+        "own_name": "Aguirre Jaime H Moreno"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51823,
+          39.09317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00129",
+        "address": "4826 E 8th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "7951",
+        "own_name": "Arrafat Karsin & Da Mu Ne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52447,
+          39.10259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00139",
+        "address": "4319 E 35th St",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "31196",
+        "own_name": "Pena Saul"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53274,
+          39.06199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00179",
+        "address": "1227 Illinois Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11027",
+        "own_name": "Tri-State District of the Wesleyan Ch"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54567,
+          39.09769
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00053",
+        "address": "426 W 5th St",
+        "status": "Ongoing Case",
+        "neighborhood": "UNKNOWN",
+        "council_district": "4",
+        "pin": "148458",
+        "own_name": "Kraley Properties LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58932,
+          39.10792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00001",
+        "address": "8609 N Rhode Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "PRAIRIE POINT-WILDBERRY",
+        "council_district": "2",
+        "pin": "168739",
+        "own_name": "Flores, David"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.67037,
+          39.25065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00348",
+        "address": "2833 Wabash Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26533",
+        "own_name": "Green Curtis Edward"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55377,
+          39.07409
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00305",
+        "address": "3722 Agnes Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "28828",
+        "own_name": "Plagman Jeremy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54883,
+          39.05791
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00125",
+        "address": "2623 Bellefontaine Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WASHINGTON WHEATLEY",
+        "council_district": "3",
+        "pin": "16764",
+        "own_name": "Fierro Daisy Juarez"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54655,
+          39.07786
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00079",
+        "address": "5101 E 23rd St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "20312",
+        "own_name": "Frazier Robbie"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52324,
+          39.08339
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00046",
+        "address": "7933 Olive St",
+        "status": "Ongoing Case",
+        "neighborhood": "MARLBOROUGH HEIGHTS/MARLBOROUGH PRIDE",
+        "council_district": "5",
+        "pin": "116982",
+        "own_name": "KC 7933 Residence LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56025,
+          38.9823
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00093",
+        "address": "5325 Chestnut Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "5",
+        "pin": "36211",
+        "own_name": "Johnson Juanita"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55271,
+          39.02901
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00303",
+        "address": "6825 Cleveland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "FOXTOWN EAST",
+        "council_district": "5",
+        "pin": "2156",
+        "own_name": "Land Bank of Kansas City Missouri"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54273,
+          39.00169
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00296",
+        "address": "4015 E 11th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "10127",
+        "own_name": "Ortiz Veronica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53519,
+          39.09946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00007",
+        "address": "2454 West Paseo Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "BEACON HILLS",
+        "council_district": "3",
+        "pin": "13767",
+        "own_name": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56683,
+          39.08146
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00035",
+        "address": "3024 Wabash Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26951",
+        "own_name": "LCKC 31p Development Partners LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55397,
+          39.07084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00100",
+        "address": "3400 Hardesty Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "DUNBAR",
+        "council_district": "3",
+        "pin": "23309",
+        "own_name": "Patterson Damon Lee"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52085,
+          39.0633
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00328",
+        "address": "4302 N Jacskon Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WINNWOOD",
+        "council_district": "1",
+        "pin": "77586",
+        "own_name": "Westland Homes LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53062,
+          39.17257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00362",
+        "address": "8508 E 117th St",
+        "status": "Ongoing Case",
+        "neighborhood": "KIRKSIDE",
+        "council_district": "6",
+        "pin": "73375",
+        "own_name": "Schultz Ronald"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.4924,
+          38.91108
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00046",
+        "address": "2825 Spruce Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "22393",
+        "own_name": "Amaya Gomez Jesus Edilberto & Rios Meraz Ingrid Lizzeth"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53334,
+          39.07374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00012",
+        "address": "3435 Woodland Ave",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "126381",
+        "own_name": "Warner Uriah"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56244,
+          39.06345
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00035",
+        "address": "2459 Chestnut Ave",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "WASHINGTON WHEATLEY",
+        "council_district": "3",
+        "pin": "16282",
+        "own_name": "Damascus Baptist Church"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54997,
+          39.08084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00045",
+        "address": "4017 Prospect Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK SOUTHWEST",
+        "council_district": "3",
+        "pin": "29825",
+        "own_name": "Kp3 Unity House II Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55374,
+          39.05284
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00178",
+        "address": "9201 Raytown Rd",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "HIGHVIEW ESTATES",
+        "council_district": "5",
+        "pin": "67731",
+        "own_name": "Williams Charles E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.46577,
+          38.95697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00105",
+        "address": "3806 Myrtle Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "PALESTINE EAST",
+        "council_district": "3",
+        "pin": "28202",
+        "own_name": "Esparza Laura Elena"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53758,
+          39.05671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00056",
+        "address": "1618 Brooklyn",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "12503",
+        "own_name": "Port Authority of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55641,
+          39.09229
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00331",
+        "address": "6910 E 114th St",
+        "status": "Ongoing Case",
+        "neighborhood": "RUSKIN HEIGHTS",
+        "council_district": "6",
+        "pin": "60441",
+        "own_name": "Home Access LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50991,
+          38.91686
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00157",
+        "address": "6032 E 12th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "6377",
+        "own_name": "Briones Azael"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51072,
+          39.09659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00288",
+        "address": "911 E Linwood Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH HYDE PARK",
+        "council_district": "4",
+        "pin": "128145",
+        "own_name": "Linwood Equity Investment LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57349,
+          39.06874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00121",
+        "address": "5312 Smart Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "44984",
+        "own_name": "Fusco Christopher"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51936,
+          39.10886
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00354",
+        "address": "628 Cambridge Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SHEFFIELD",
+        "council_district": "4",
+        "pin": "5099",
+        "own_name": "Madrigal Evangilina & Leticia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50169,
+          39.10336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00065",
+        "address": "5207 Independence Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "7492",
+        "own_name": "KC Kasanova LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52067,
+          39.10528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00450",
+        "address": "4144 N Mersington Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "CHAUMIERE",
+        "council_district": "1",
+        "pin": "77847",
+        "own_name": "Hegeb LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53401,
+          39.16967
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00273",
+        "address": "5524 Eastern Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "COACHLIGHT SQUARE",
+        "council_district": "5",
+        "pin": "54639",
+        "own_name": "Reed Dorothy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49964,
+          39.02384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00281",
+        "address": "6464 NW 70th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LINDEN PARK",
+        "council_district": "2",
+        "pin": "163246",
+        "own_name": "Casals, Donald J"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.65558,
+          39.21979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00027",
+        "address": "8609 E 99th St",
+        "status": "Ongoing Case",
+        "neighborhood": "ROBANDEE SOUTH",
+        "council_district": "5",
+        "pin": "70108",
+        "own_name": "Grayson Clevon D"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.4891,
+          38.94433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00273",
+        "address": "1517 Winchester Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "7274",
+        "own_name": "Lopez Ester Cristina"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50108,
+          39.09288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00163",
+        "address": "1122 Askew Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "9952",
+        "own_name": "Abbott Anthony & Barbara"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53988,
+          39.09873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00201",
+        "address": "2934 E 30th St",
+        "status": "Rehab By Owner In Progress",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24890",
+        "own_name": "Shelton Renauld L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54747,
+          39.0715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00033",
+        "address": "2325 Monroe Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "17157",
+        "own_name": "McDonald Denise"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53946,
+          39.08289
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00321",
+        "address": "4810 E 7th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "7897",
+        "own_name": "Ramirez Karlos Camilo & Lugo Pricilla"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52523,
+          39.10356
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00018",
+        "address": "6711 Independence Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SHEFFIELD",
+        "council_district": "4",
+        "pin": "294958",
+        "own_name": "Independence Avenue Revitalization LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50325,
+          39.10465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00015",
+        "address": "5424 Olive St",
+        "status": "Ongoing Case",
+        "neighborhood": "BLUE HILLS",
+        "council_district": "5",
+        "pin": "146054",
+        "own_name": "Giles Noel R"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55744,
+          39.02757
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00279",
+        "address": "6821 N Mokane Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LINDEN PARK",
+        "council_district": "2",
+        "pin": "163150",
+        "own_name": "Scenic Creek Management LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.65609,
+          39.2186
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00172",
+        "address": "5209 Independence Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "7491",
+        "own_name": "Missouri Elite Realty Holdings LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52055,
+          39.10528
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00166",
+        "address": "1825 E 81st St",
+        "status": "Ongoing Case",
+        "neighborhood": "MARLBOROUGH HEIGHTS/MARLBOROUGH PRIDE",
+        "council_district": "5",
+        "pin": "117345",
+        "own_name": "Topstone Inv MCI 1 LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5659,
+          38.9799
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00297",
+        "address": "5329 Brooklyn Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "BLUE HILLS",
+        "council_district": "5",
+        "pin": "145890",
+        "own_name": "Ibarra & Browne LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55966,
+          39.02925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00122",
+        "address": "1307 Belmont Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "6202",
+        "own_name": "Palaamo Lagituaiva F"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51008,
+          39.0953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00227",
+        "address": "526 Benton",
+        "status": "Ongoing Case",
+        "neighborhood": "SCARRITT POINT",
+        "council_district": "4",
+        "pin": "41298",
+        "own_name": "Jones Adam"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54461,
+          39.10676
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00019",
+        "address": "6910 Monroe Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SELF HELP NEIGHBORHOOD COUNCIL",
+        "council_district": "5",
+        "pin": "2466",
+        "own_name": "Moore Brenda"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54393,
+          39.00062
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00125",
+        "address": "2628 Lawn Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "19847",
+        "own_name": "Lopez Rivera Wilver A & Esquivel Enma L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52882,
+          39.07703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00167",
+        "address": "2911 Monroe Ave",
+        "status": "Rehab By Owner In Progress",
+        "neighborhood": "INGLESIDE",
+        "council_district": "3",
+        "pin": "24064",
+        "own_name": "Gardner Adriene"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54007,
+          39.07225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00072",
+        "address": "3024 Bellefontaine Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24756",
+        "own_name": "Mithra Properties Series1 LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54701,
+          39.07023
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00270",
+        "address": "813 E 31st Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH HYDE PARK",
+        "council_district": "4",
+        "pin": "128024",
+        "own_name": "Mullins Richard W & Catherine Micala"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57465,
+          39.06957
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00171",
+        "address": "632 E 115th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "RED BRIDGE SOUTH",
+        "council_district": "6",
+        "pin": "156887",
+        "own_name": "KC Coach House LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58607,
+          38.9172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00146",
+        "address": "909 Wyandotte St",
+        "status": "Ongoing Case",
+        "neighborhood": "CBD-DOWNTOWN",
+        "council_district": "4",
+        "pin": "219850",
+        "own_name": "9wy LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58541,
+          39.10344
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00022",
+        "address": "2525 Spruce Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "19670",
+        "own_name": "Marshall Celia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5329,
+          39.07915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00287",
+        "address": "2119 Tracy Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "BEACON HILLS",
+        "council_district": "3",
+        "pin": "13355",
+        "own_name": "Western Baptist Bible College of KCMO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56788,
+          39.08661
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00178",
+        "address": "1512 Kensington Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM NORTH",
+        "council_district": "3",
+        "pin": "8536",
+        "own_name": "Chay Contractors LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53106,
+          39.09337
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00028",
+        "address": "114 Spruce Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "44139",
+        "own_name": "Shopb LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53154,
+          39.11223
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00380",
+        "address": "4209 E Linwood Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "22981",
+        "own_name": "Ingram Andrea R"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53421,
+          39.06744
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00160",
+        "address": "6412 E 15th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "6659",
+        "own_name": "Velasco Alvaro Emmaneul"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50721,
+          39.09285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00115",
+        "address": "3819 Wyoming St",
+        "status": "Ongoing Case",
+        "neighborhood": "VOLKER",
+        "council_district": "4",
+        "pin": "130325",
+        "own_name": "Smith Adam A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.60368,
+          39.05793
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00004",
+        "address": "4023 South Benton Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK SOUTHWEST",
+        "council_district": "3",
+        "pin": "29723",
+        "own_name": "Portillo Jaime"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55028,
+          39.05242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00056",
+        "address": "917 Benton",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "10999",
+        "own_name": "Vault Investment LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54432,
+          39.10164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00298",
+        "address": "1510 E 19th St",
+        "status": "On Hold",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "13251",
+        "own_name": "City of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56371,
+          39.08986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00019",
+        "address": "7409 E 49th St",
+        "status": "Ongoing Case",
+        "neighborhood": "EASTWOOD HILLS EAST",
+        "council_district": "3",
+        "pin": "50694",
+        "own_name": "Johnson James"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49807,
+          39.03444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00033",
+        "address": "6001 E 93rd St",
+        "status": "Ongoing Case",
+        "neighborhood": "LOMA VISTA",
+        "council_district": "5",
+        "pin": "56360",
+        "own_name": "Realty Acquisition LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51895,
+          38.95648
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00147",
+        "address": "8200 Hickman Mills Dr",
+        "status": "Ongoing Case",
+        "neighborhood": "MARLBOROUGH EAST",
+        "council_district": "5",
+        "pin": "5013",
+        "own_name": "Helpful Production LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55706,
+          38.9779
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00165",
+        "address": "3237 E 10th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "10911",
+        "own_name": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54256,
+          39.10094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00119",
+        "address": "805 Olive St.",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11656",
+        "own_name": "Olive Park Village MO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55355,
+          39.10362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00239",
+        "address": "3026 E 59th St",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "5",
+        "pin": "36846",
+        "own_name": "Burns David A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55011,
+          39.0191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00140",
+        "address": "3019 E 31st St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "25018",
+        "own_name": "Trust Agreement of Robinson And Partners Trust"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54725,
+          39.0697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00144",
+        "address": "2216 E 74th St",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST MEYER 7",
+        "council_district": "5",
+        "pin": "115494",
+        "own_name": "Cunningham & Son Properties LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5609,
+          38.99275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00213",
+        "address": "3831 South Benton Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "28851",
+        "own_name": "Next Door Trust"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55011,
+          39.0559
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00183",
+        "address": "4407 Jarboe St",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST PLAZA",
+        "council_district": "4",
+        "pin": "140647",
+        "own_name": "Duff Michael J & Mary Lee"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59942,
+          39.04775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00311",
+        "address": "5208 E 24th St",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "20347",
+        "own_name": "Big Properties KC LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52184,
+          39.08159
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00014",
+        "address": "1541 Euclid",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "12498",
+        "own_name": "Port Authority of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55856,
+          39.09309
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00342",
+        "address": "4025 E Linwood Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "PALESTINE EAST",
+        "council_district": "3",
+        "pin": "25938",
+        "own_name": "Turnkey Brrrr LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53587,
+          39.06748
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00008",
+        "address": "9513 E 47th St",
+        "status": "Ongoing Case",
+        "neighborhood": "STAYTON MEADOWS",
+        "council_district": "3",
+        "pin": "50199",
+        "own_name": "MO Builder LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.46783,
+          39.03684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00190",
+        "address": "525 E 54th St",
+        "status": "Ongoing Case",
+        "neighborhood": "CRESTWOOD",
+        "council_district": "4",
+        "pin": "143290",
+        "own_name": "Rapp Revocable Trust"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58058,
+          39.02865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00086",
+        "address": "3737 Main St",
+        "status": "Ongoing Case",
+        "neighborhood": "HANOVER PLACE",
+        "council_district": "4",
+        "pin": "132432",
+        "own_name": "Crestwood Hills LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58598,
+          39.05888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00064",
+        "address": "2313 Lawndale Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH BLUE VALLEY",
+        "council_district": "3",
+        "pin": "20130",
+        "own_name": "Canady Mandolin"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51647,
+          39.08241
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00034",
+        "address": "2952 Victor St",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24289",
+        "own_name": "Vineyard Acquisitions LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54652,
+          39.07354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00346",
+        "address": "5221 Wilburn Ct",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "42945",
+        "own_name": "Seymour Anthony & Shannon"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51912,
+          39.11475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00299",
+        "address": "1815 Paseo",
+        "status": "Ongoing Case",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "13253",
+        "own_name": "City of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56414,
+          39.09076
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00202",
+        "address": "1315 W 23rd St",
+        "status": "Ongoing Case",
+        "neighborhood": "WESTSIDE SOUTH",
+        "council_district": "4",
+        "pin": "124176",
+        "own_name": "Zamora Pedro A & Helen T"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6005,
+          39.08487
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00310",
+        "address": "10427 Richmond Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "HICKMAN MILLS SOUTH",
+        "council_district": "6",
+        "pin": "70599",
+        "own_name": "Abm2 LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50174,
+          38.93408
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00050",
+        "address": "6646 Indiana Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SWOPE PARK CAMPUS",
+        "council_district": "5",
+        "pin": "1871",
+        "own_name": "Beason Clark P Jr"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54716,
+          39.00573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00003",
+        "address": "3001 Spruce Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "22628",
+        "own_name": "Alvarez Tepetzi Arturo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53316,
+          39.07117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00088",
+        "address": "5840 Swope Pkwy",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "5",
+        "pin": "37129",
+        "own_name": "Land Bank of Kansas City Missouri"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54187,
+          39.01946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00110",
+        "address": "8202 E Bannister Rd",
+        "status": "Ongoing Case",
+        "neighborhood": "FAIRWOOD AND ROBANDEE",
+        "council_district": "5",
+        "pin": "68780",
+        "own_name": "Commodity Express LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49238,
+          38.95234
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00204",
+        "address": "4400 E 24th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "19328",
+        "own_name": "Dunn Ronald Wayne & Tammie Ralee"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53155,
+          39.08221
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00167",
+        "address": "4126 Montgall Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK SOUTHWEST",
+        "council_district": "3",
+        "pin": "30068",
+        "own_name": "LDB Capital LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55268,
+          39.0508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00127",
+        "address": "7827 Donnelly Ave",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "PARK FARMS",
+        "council_district": "5",
+        "pin": "53448",
+        "own_name": "Waldram Megan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49082,
+          38.98247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00117",
+        "address": "3719 Wayne Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LINWOOD HOMEOWNERS-IVANHOE",
+        "council_district": "3",
+        "pin": "135175",
+        "own_name": "McGee Kenneth S"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56499,
+          39.05868
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00091",
+        "address": "418 NE 103rd St",
+        "status": "Ongoing Case",
+        "neighborhood": "NEW MARK",
+        "council_district": "1",
+        "pin": "286437",
+        "own_name": "Township Homes KC LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57357,
+          39.28102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00133",
+        "address": "759 Park",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11703",
+        "own_name": "Olive Park Village MO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55459,
+          39.10402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00200",
+        "address": "3736 Broadway Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "VALENTINE",
+        "council_district": "4",
+        "pin": "129911",
+        "own_name": "Arthur Fels Company"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5912,
+          39.05998
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00400",
+        "address": "2746 Brooklyn Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26685",
+        "own_name": "Coa Enterprises LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55718,
+          39.07559
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00114",
+        "address": "2630 Lockridge Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24506",
+        "own_name": "Phillips Richard E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55109,
+          39.07596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00084",
+        "address": "3406 College Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "25737",
+        "own_name": "Camisanti 6 LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54507,
+          39.06397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00252",
+        "address": "5300 E 24th St",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH BLUE VALLEY",
+        "council_district": "3",
+        "pin": "20374",
+        "own_name": "Community Loan Servicing LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52092,
+          39.08145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00002",
+        "address": "3224 Lister Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "22887",
+        "own_name": "Marshall Giovanni"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52892,
+          39.0661
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00051",
+        "address": "317 NE 86th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "SHERRYDALE",
+        "council_district": "2",
+        "pin": "92824",
+        "own_name": "Mead Jeremiah"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57644,
+          39.25004
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00123",
+        "address": "3240 College Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "25100",
+        "own_name": "Anand Trust Dated 07/16/2015"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54496,
+          39.06622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00343",
+        "address": "1910 E 15th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "12498",
+        "own_name": "Port Authority of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55932,
+          39.09405
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00100",
+        "address": "10928 McKinley St",
+        "status": "Ongoing Case",
+        "neighborhood": "RUSKIN HILLS",
+        "council_district": "6",
+        "pin": "71595",
+        "own_name": "Merrick Carol E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.48899,
+          38.92486
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00165",
+        "address": "4015 Prospect Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK SOUTHWEST",
+        "council_district": "3",
+        "pin": "29826",
+        "own_name": null
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55373,
+          39.05293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00174",
+        "address": "7342 Olive St",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST MEYER 7",
+        "council_district": "5",
+        "pin": "115456",
+        "own_name": "Brown Teryiaka"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55948,
+          38.99296
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00182",
+        "address": "3202 E 12th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "221281",
+        "own_name": "Caldwell Amanda"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54412,
+          39.09858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00041",
+        "address": "1525 W 31st St",
+        "status": "Ongoing Case",
+        "neighborhood": "COLEMAN HIGHLANDS",
+        "council_district": "4",
+        "pin": "129085",
+        "own_name": "Pmudo KCMO LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.60371,
+          39.07116
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00150",
+        "address": "910 Cleveland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "10016",
+        "own_name": "McGrew Aubrey"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53745,
+          39.1015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00144",
+        "address": "13001 Wornall Rd",
+        "status": "Ongoing Case",
+        "neighborhood": "WOODBRIDGE",
+        "council_district": "6",
+        "pin": "158824",
+        "own_name": "Bambam Trust Dated 02/23/2023"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59415,
+          38.89091
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00029",
+        "address": "4303 Jefferson St",
+        "status": "Ongoing Case",
+        "neighborhood": "PLAZA WESTPORT",
+        "council_district": "4",
+        "pin": "251960",
+        "own_name": "Westport Today of Kansas City LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59408,
+          39.04926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00102",
+        "address": "147 N Oakley Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "43208",
+        "own_name": "Gomez Raul"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51624,
+          39.11407
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00006",
+        "address": "3117 Peery Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "10984",
+        "own_name": "Seti Maniraguha"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54517,
+          39.09952
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00325",
+        "address": "2611 Monroe Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "WASHINGTON WHEATLEY",
+        "council_district": "3",
+        "pin": "17351",
+        "own_name": "Frazier Christina"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53977,
+          39.07804
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00194",
+        "address": "3910 Flora Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "IVANHOE SOUTHWEST",
+        "council_district": "3",
+        "pin": "135497",
+        "own_name": "Brockman Curtis"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56635,
+          39.05547
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00115",
+        "address": "1600 Topping Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "9335",
+        "own_name": "Torres Raquel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51478,
+          39.09261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00082",
+        "address": "8237 President CT",
+        "status": "Ongoing Case",
+        "neighborhood": "MARLBOROUGH HEIGHTS/MARLBOROUGH PRIDE",
+        "council_district": "5",
+        "pin": "116737",
+        "own_name": "The Village Holding LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57352,
+          38.97816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00085",
+        "address": "621 W 101st Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "LEA MANOR",
+        "council_district": "6",
+        "pin": "153127",
+        "own_name": "Revct Three Fountains Owner LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59949,
+          38.94312
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00137",
+        "address": "1517 Winchester",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "7274",
+        "own_name": "Lopez Ester Cristina"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50108,
+          39.09288
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00001",
+        "address": "5215 E 24th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "20244",
+        "own_name": "Wilmington Savings Fund Society Fsb"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52154,
+          39.08154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00003",
+        "address": "5632 E 11th St",
+        "status": "Ongoing Case",
+        "neighborhood": "SHEFFIELD",
+        "council_district": "4",
+        "pin": "7629",
+        "own_name": "Morton Barry"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51522,
+          39.09885
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00209",
+        "address": "5500 Woodland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "BLUE HILLS",
+        "council_district": "5",
+        "pin": "146855",
+        "own_name": "Brown Linda D"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56448,
+          39.02666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00136",
+        "address": "8728 Grande Pas Rd",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE HILLS",
+        "council_district": "6",
+        "pin": "149783",
+        "own_name": "Sunby Steven"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58723,
+          38.96951
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00036",
+        "address": "6626 NW Waukomis Dr",
+        "status": "Ongoing Case",
+        "neighborhood": "LINE CREEK AND NORTHERN HEIGHTS",
+        "council_district": "2",
+        "pin": "164658",
+        "own_name": "Viers, Blain Dee & Phyllis Kay"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6138,
+          39.2139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00059",
+        "address": "4200 E 67th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "FOXTOWN EAST",
+        "council_district": "5",
+        "pin": "4417",
+        "own_name": "Jolly & Associates LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53782,
+          39.00351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00039",
+        "address": "409 E 74th St",
+        "status": "Ongoing Case",
+        "neighborhood": "TOWER HOMES",
+        "council_district": "6",
+        "pin": "113452",
+        "own_name": "Dwight Tina"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58427,
+          38.99373
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00132",
+        "address": "3703 N Lydia Ave",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "RIVER VIEW",
+        "council_district": "4",
+        "pin": "85890",
+        "own_name": "Acree Amanda L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56303,
+          39.16145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00312",
+        "address": "515 Drury",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "45337",
+        "own_name": "Larios Bojorquez Martha A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51786,
+          39.1064
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00148",
+        "address": "6204 E 15th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "6710",
+        "own_name": "Guzman Manuel Cerritos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50992,
+          39.0929
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00210",
+        "address": "2315 Askew Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "17193",
+        "own_name": "Fuentes Romero Julio Santos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54053,
+          39.08332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00088",
+        "address": "8503 Wilson Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "NORTH BLUE RIDGE",
+        "council_district": "4",
+        "pin": "46793",
+        "own_name": "Costal Current LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.48271,
+          39.10937
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00062",
+        "address": "3235 Peery Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "10831",
+        "own_name": "Peery Place LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54284,
+          39.09943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00034",
+        "address": "4306 Paseo",
+        "status": "Ongoing Case",
+        "neighborhood": "MANHEIM PARK",
+        "council_district": "3",
+        "pin": "137840",
+        "own_name": "CNC Investing LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56792,
+          39.04845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00067",
+        "address": "4517 E 40th St",
+        "status": "Ongoing Case",
+        "neighborhood": "VINEYARD",
+        "council_district": "3",
+        "pin": "31673",
+        "own_name": "Byas Nathaniel & Antha"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53119,
+          39.05289
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00110",
+        "address": "1527 E 49th ter",
+        "status": "Ongoing Case",
+        "neighborhood": "BLUE HILLS",
+        "council_district": "3",
+        "pin": "138327",
+        "own_name": "SP Property Partners LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56566,
+          39.0369
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00250",
+        "address": "3909 N Jackson Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WINNWOOD",
+        "council_district": "1",
+        "pin": "78860",
+        "own_name": "Heineken Shane Arthur"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53112,
+          39.16442
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00282",
+        "address": "2931 Wabash Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26884",
+        "own_name": "McAfee Marnique"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55389,
+          39.07224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00147",
+        "address": "2619 Prospect Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WASHINGTON WHEATLEY",
+        "council_district": "3",
+        "pin": "16438",
+        "own_name": "Lee Brian L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55242,
+          39.07819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00161",
+        "address": "6020 E 16th St",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "6586",
+        "own_name": "Sondergard Rita A Trust"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51151,
+          39.09208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00323",
+        "address": "2049 Oakley Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "CENTRAL BLUE VALLEY AND PARK TOWER GARDENS",
+        "council_district": "3",
+        "pin": "18076",
+        "own_name": "Land Bank of Kansas City Missouri"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51749,
+          39.08519
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00232",
+        "address": "1120 W 76th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "WARD PARKWAY",
+        "council_district": "6",
+        "pin": "119972",
+        "own_name": "Woods Jeffrey D & Laura B"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.60317,
+          38.99107
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00301",
+        "address": "3855 Woodland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LINWOOD HOMEOWNERS-IVANHOE",
+        "council_district": "3",
+        "pin": "134120",
+        "own_name": "Metric General Contracting LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56284,
+          39.05595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00263",
+        "address": "2805 Tracy Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "BEACON HILLS",
+        "council_district": "3",
+        "pin": "27216",
+        "own_name": "Taylor Ressie L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56846,
+          39.07565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00341",
+        "address": "4321 E 27th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "22456",
+        "own_name": "Turner Katherine"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53205,
+          39.07645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00130",
+        "address": "4824 E 8th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "7950",
+        "own_name": "Lopez Pedro Soriano"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52454,
+          39.10259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00073",
+        "address": "423 Hardesty",
+        "status": "Notice to Proceed Issued (Asbestos Removal)",
+        "neighborhood": "SOUTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "45418",
+        "own_name": "Navarro Norbelis"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51841,
+          39.11689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00188",
+        "address": "2922 Spruce Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "22486",
+        "own_name": "Vivid Properties LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53312,
+          39.07186
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00078",
+        "address": "6838 E Truman Rd",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "6899",
+        "own_name": "Blue Valley Machine & Mfg Co"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50194,
+          39.09366
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00250",
+        "address": "7604 Sycamore Ave",
+        "status": "Notice to Proceed Issued (Asbestos Removal)",
+        "neighborhood": "PARK FARMS",
+        "council_district": "5",
+        "pin": "53562",
+        "own_name": "Land Bank of Kansas City Missouri"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49527,
+          38.9861
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00302",
+        "address": "3410 College Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "25736",
+        "own_name": "Low Income Property LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54508,
+          39.06377
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00066",
+        "address": "3816 Walnut St",
+        "status": "Ongoing Case",
+        "neighborhood": "HANOVER PLACE",
+        "council_district": "4",
+        "pin": "132442",
+        "own_name": "DPRP LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58484,
+          39.05764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00116",
+        "address": "4746 Fairmount Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST PLAZA",
+        "council_district": "4",
+        "pin": "141864",
+        "own_name": "Peter E Boos Trust Dated 05/21/2021"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.60441,
+          39.04105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00249",
+        "address": "7744 E 55th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EASTWOOD HILLS EAST",
+        "council_district": "3",
+        "pin": "51600",
+        "own_name": "Francis John F"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49258,
+          39.02429
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00038",
+        "address": "430 Donnelly Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH BLUE RIDGE",
+        "council_district": "4",
+        "pin": "46764",
+        "own_name": "Tatys Property Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.48434,
+          39.1082
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024=00239",
+        "address": "5713 Bales Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "5",
+        "pin": "37174",
+        "own_name": "Angel Aristeo Antonio Del"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54518,
+          39.0217
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00271",
+        "address": "9301 Bales Dr",
+        "status": "Ongoing Case",
+        "neighborhood": "HIDDEN VALLEY",
+        "council_district": "5",
+        "pin": "55903",
+        "own_name": "KC Canyon Creek Apartments LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5464,
+          38.95676
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00141",
+        "address": "2518 Summit St",
+        "status": "Ongoing Case",
+        "neighborhood": "WESTSIDE SOUTH",
+        "council_district": "4",
+        "pin": "124447",
+        "own_name": "Mad Studios LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59432,
+          39.08164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00133",
+        "address": "9736 E 50th St",
+        "status": "Ongoing Case",
+        "neighborhood": "STAYTON MEADOWS",
+        "council_district": "3",
+        "pin": "50237",
+        "own_name": "Trifkovic Barbara J"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.46299,
+          39.03227
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00186",
+        "address": "11701 Holiday Dr",
+        "status": "Ongoing Case",
+        "neighborhood": "CROSSGATES",
+        "council_district": "6",
+        "pin": "74461",
+        "own_name": "Gatehouse Apartments LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51245,
+          38.91134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00153",
+        "address": "5300 E 26th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SOUTH BLUE VALLEY",
+        "council_district": "3",
+        "pin": "20431",
+        "own_name": "Palode Fantia L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52047,
+          39.07788
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00161",
+        "address": "5517 Hardesty Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "BROWN ESTATES",
+        "council_district": "5",
+        "pin": "38140",
+        "own_name": "Varnel Jason"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52196,
+          39.02468
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00172",
+        "address": "11211 McGee St",
+        "status": "Ongoing Case",
+        "neighborhood": "RED BRIDGE SOUTH",
+        "council_district": "6",
+        "pin": "155335",
+        "own_name": "Coach Lamp Assoc LTD"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58984,
+          38.92293
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00111",
+        "address": "8756 B Blue Ridge Blvd",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "LOMA VISTA",
+        "council_district": "5",
+        "pin": "66094",
+        "own_name": "Loma Vista Associates L L C"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49943,
+          38.96477
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00171",
+        "address": "2548 Prospect Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "14614",
+        "own_name": "Townsend James"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55238,
+          39.07905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00087",
+        "address": "8220 Hickman Mills Dr",
+        "status": "Ongoing Case",
+        "neighborhood": "MARLBOROUGH EAST",
+        "council_district": "5",
+        "pin": "5015",
+        "own_name": "Hickman Place LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55698,
+          38.97692
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00075",
+        "address": "2212 Chelsea Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM NORTH",
+        "council_district": "3",
+        "pin": "18849",
+        "own_name": "World of Vw Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52652,
+          39.08475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00145",
+        "address": "2300 E 9th Street",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11651",
+        "own_name": "Olive Park Village MO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55406,
+          39.10304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00180",
+        "address": "4836 E 9th St",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "255871",
+        "own_name": "Cabrera-Monjaras Jose & Ruiz-Cabrera Graciela"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52427,
+          39.10165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00176",
+        "address": "3015 Quincy Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "21908",
+        "own_name": "Nickens Clayonna"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52404,
+          39.0701
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00063",
+        "address": "5726 Park Ave",
+        "status": "Notice to Proceed Issued (Asbestos Removal)",
+        "neighborhood": "BLUE HILLS",
+        "council_district": "5",
+        "pin": "148340",
+        "own_name": "Green Courtney"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55897,
+          39.02176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00177",
+        "address": "1701 Woodland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "12502",
+        "own_name": "Port Authority of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56106,
+          39.09199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00151",
+        "address": "2635 Cypress Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "19516",
+        "own_name": "De Leon-Robles Adela"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53091,
+          39.07682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00113",
+        "address": "3016 E 69th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SELF HELP NEIGHBORHOOD COUNCIL",
+        "council_district": "5",
+        "pin": "2802",
+        "own_name": "Americasa Sterling LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55105,
+          39.00139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00069",
+        "address": "2083 E 37th St",
+        "status": "Ongoing Case",
+        "neighborhood": "IVANHOE NORTHEAST",
+        "council_district": "3",
+        "pin": "134093",
+        "own_name": "Ivanhoe Gardens Apartments LP"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55884,
+          39.05952
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00210",
+        "address": "4000 E 24th St",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "16951",
+        "own_name": "Macias Masiel Diaz"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53573,
+          39.08215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00120",
+        "address": "4142 Cleveland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK SOUTHEAST",
+        "council_district": "3",
+        "pin": "30779",
+        "own_name": "Thorpe Perry Jr"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54005,
+          39.04979
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00237",
+        "address": "3534 Askew Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "PALESTINE WEST AND OAK PARK NORTHEAST",
+        "council_district": "3",
+        "pin": "27895",
+        "own_name": "Rou LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54176,
+          39.06102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00228",
+        "address": "436 N Bellaire Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH INDIAN MOUND",
+        "council_district": "4",
+        "pin": "45559",
+        "own_name": "Mejia Hugo Alexaner & Argueta Martinez Erika Yaneth"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51261,
+          39.11721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00387",
+        "address": "2626 E 28th St",
+        "status": "On Hold",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24533",
+        "own_name": "Leroy Satchel Paige Family Home Corp Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55122,
+          39.07485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00175",
+        "address": "2542 Prospect Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "14613",
+        "own_name": "Townsend James"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55272,
+          39.07933
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00271",
+        "address": "7810 E 67th St",
+        "status": "Notice to Proceed Issued (Demolition)",
+        "neighborhood": "EAST SWOPE HIGHLANDS",
+        "council_district": "5",
+        "pin": "52621",
+        "own_name": "Dickerson Kortnie"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49517,
+          39.00282
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00009",
+        "address": "3212 E 52nd St",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "5",
+        "pin": "35989",
+        "own_name": "Lewis Jesse & Dorothy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54726,
+          39.03167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00256",
+        "address": "220 N Clinton Pl",
+        "status": "Ongoing Case",
+        "neighborhood": "SCARRITT POINT",
+        "council_district": "4",
+        "pin": "40652",
+        "own_name": "220 N Clinton Place LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53411,
+          39.11475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00356",
+        "address": "3120 Highland Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LINWOOD HOMEOWNERS-IVANHOE",
+        "council_district": "3",
+        "pin": "125531",
+        "own_name": "Bishop Rickey E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56328,
+          39.06942
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00281",
+        "address": "11009 N Lewis Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "SHOAL CREEK",
+        "council_district": "1",
+        "pin": "99079",
+        "own_name": "Lammers Property Services LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.47445,
+          39.29192
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00068",
+        "address": "5931 Agnes Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SOUTH TOWN FORK CREEK",
+        "council_district": "5",
+        "pin": "1012",
+        "own_name": "Silvestre Alejandro"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5512,
+          39.0181
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00097",
+        "address": "3552 N Bales",
+        "status": "Ongoing Case",
+        "neighborhood": "COOLEY HIGHLANDS S",
+        "council_district": "1",
+        "pin": "78048",
+        "own_name": "Crigger Elizabeth & Verlyn"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53934,
+          39.15928
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00143",
+        "address": "3417 E 12th Street",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "11439",
+        "own_name": "Second Mile Ministries"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54152,
+          39.0985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00095",
+        "address": "10409 E 42nd St",
+        "status": "Ongoing Case",
+        "neighborhood": "RISS LAKE",
+        "council_district": "3",
+        "pin": "48622",
+        "own_name": "Stonegate Meadows Apartments LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.45668,
+          39.0466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00040",
+        "address": "3726 Fuller Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LEEDS",
+        "council_district": "3",
+        "pin": "32607",
+        "own_name": "Rice Paul & Yolanda"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50857,
+          39.0564
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00359",
+        "address": "5512 E 18th St",
+        "status": "Ongoing Case",
+        "neighborhood": "CENTRAL BLUE VALLEY AND PARK TOWER GARDENS",
+        "council_district": "3",
+        "pin": "17732",
+        "own_name": "Brill Melissa J"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51806,
+          39.08953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00306",
+        "address": "4200 E 20th Ter",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM NORTH",
+        "council_district": "3",
+        "pin": "18675",
+        "own_name": "Clark Dominic Andre Sr & Rushonda Denise"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5334,
+          39.08663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00083",
+        "address": "8015 Michigan Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "MARLBOROUGH HEIGHTS/MARLBOROUGH PRIDE",
+        "council_district": "5",
+        "pin": "117117",
+        "own_name": "Olivares Rafael"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5658,
+          38.98139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00198",
+        "address": "4145 Forest Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "MANHEIM PARK",
+        "council_district": "3",
+        "pin": "135895",
+        "own_name": "Drummond Bill"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57112,
+          39.05079
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00511",
+        "address": "5546 Garfield Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "BLUE HILLS",
+        "council_district": "5",
+        "pin": "147796",
+        "own_name": "Road House LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56109,
+          39.02508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00316",
+        "address": "3022 Bellefontaine Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24757",
+        "own_name": "Roof4al MCI 1 LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54701,
+          39.07032
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00016",
+        "address": "5315 NE 47TH ST",
+        "status": "Ongoing Case",
+        "neighborhood": "WINNWOOD GARDENS",
+        "council_district": "1",
+        "pin": "75417",
+        "own_name": "Whiteley Coetta"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51718,
+          39.179
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00098",
+        "address": "5500 E 30th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH BLUE VALLEY",
+        "council_district": "3",
+        "pin": "22017",
+        "own_name": "Bland Naieemah"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51918,
+          39.07019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00318",
+        "address": "5829 Bellefontaine Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "5",
+        "pin": "36828",
+        "own_name": "Sheppard Gunbie"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54989,
+          39.01976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00111",
+        "address": "6420 N Washington St",
+        "status": "Ongoing Case",
+        "neighborhood": "TANGLEWOOD AND REGENCY NORTH",
+        "council_district": "2",
+        "pin": "96547",
+        "own_name": "Valley KC Construction LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58655,
+          39.21127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00361",
+        "address": "2855 E 6th St",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "10555",
+        "own_name": "Michaels Jeffery K"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54633,
+          39.10521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00245",
+        "address": "4401 Agnes Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK SOUTHWEST",
+        "council_district": "3",
+        "pin": "34429",
+        "own_name": "Culclager Willie & Vivian"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54946,
+          39.04605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00330",
+        "address": "629 W 39th St",
+        "status": "Ongoing Case",
+        "neighborhood": "OLD WESTPORT",
+        "council_district": "4",
+        "pin": "131103",
+        "own_name": "647 W 39th Street Holdings LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5945,
+          39.05689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00176",
+        "address": "1748 Euclid",
+        "status": "Ongoing Case",
+        "neighborhood": "18TH AND VINE AND DOWNTOWN EAST",
+        "council_district": "3",
+        "pin": "12501",
+        "own_name": "Port Authority of Kansas City"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55874,
+          39.09171
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00271",
+        "address": "3518 E 70th St",
+        "status": "Ongoing Case",
+        "neighborhood": "SELF HELP NEIGHBORHOOD COUNCIL",
+        "council_district": "5",
+        "pin": "2491",
+        "own_name": "Valdes Ana Luisa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54535,
+          38.99985
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00350",
+        "address": "2008 E 30th St",
+        "status": "Ongoing Case",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26779",
+        "own_name": "Byers Julie J"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55918,
+          39.0719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00057",
+        "address": "5101 E 30th St",
+        "status": "Ongoing Case",
+        "neighborhood": "KNOCHES PARK",
+        "council_district": "3",
+        "pin": "21902",
+        "own_name": "Montoya Antonio"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52381,
+          39.07077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00265",
+        "address": "2110 Kansas Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "WASHINGTON WHEATLEY",
+        "council_district": "3",
+        "pin": "15574",
+        "own_name": "Johnson Charlena"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54859,
+          39.08617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00239",
+        "address": "8209 E 114th St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "RUSKIN HILLS",
+        "council_district": "6",
+        "pin": "72946",
+        "own_name": "Illyrian Residential 1 LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.49581,
+          38.91641
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00133",
+        "address": "5209 E 12th St",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "9095",
+        "own_name": "Tronco-Tamez Esmeralda"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52161,
+          39.09784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00060",
+        "address": "7110 Forest Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EAST MEYER 6",
+        "council_district": "5",
+        "pin": "114547",
+        "own_name": "Burrow Sharon"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57421,
+          38.99825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00504",
+        "address": "8421 Olive St",
+        "status": "Notice to Proceed Issued (Asbestos Removal)",
+        "neighborhood": "MARLBOROUGH HEIGHTS/MARLBOROUGH PRIDE",
+        "council_district": "5",
+        "pin": "122016",
+        "own_name": "Norstar Realty LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56045,
+          38.97328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00110",
+        "address": "4008 E 68th Ter",
+        "status": "Ongoing Case",
+        "neighborhood": "FOXTOWN EAST",
+        "council_district": "5",
+        "pin": "2113",
+        "own_name": "Junaid Rashid & Kameelah"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54,
+          39.00178
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00063",
+        "address": "329 Benton Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "SCARRITT POINT",
+        "council_district": "4",
+        "pin": "40934",
+        "own_name": "Damian Rodolfo & Rosa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5444,
+          39.11042
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2023-00150",
+        "address": "4447 Mersington Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "VINEYARD NORTHWEST",
+        "council_district": "3",
+        "pin": "33709",
+        "own_name": "Jones Jimmy"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53917,
+          39.0442
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00149",
+        "address": "3018 Wabash Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "KEY COALITION",
+        "council_district": "3",
+        "pin": "26950",
+        "own_name": "LCKC 31p Development Partners LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55397,
+          39.07092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00155",
+        "address": "6238 E 16th Ter",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST BLUE VALLEY",
+        "council_district": "3",
+        "pin": "223359",
+        "own_name": "Evatt James E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50862,
+          39.0911
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00053",
+        "address": "10101 NE 28th St",
+        "status": "Ongoing Case",
+        "neighborhood": "BIRMINGHAM BOTTOMS",
+        "council_district": "1",
+        "pin": "97343",
+        "own_name": "Graham Margaret E"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.45552,
+          39.14392
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00135",
+        "address": "1228 College Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "3",
+        "pin": "11049",
+        "own_name": "Gualtieri Holdings LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54339,
+          39.09743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00282",
+        "address": "427 Marsh Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH BLUE RIDGE",
+        "council_district": "4",
+        "pin": "46774",
+        "own_name": "Doan Jennifer"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.4855,
+          39.10836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00043",
+        "address": "5107 E 23rd St",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "20310",
+        "own_name": "Hernandez Juan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.52296,
+          39.08338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00237",
+        "address": "2510 Jackson Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "EAST COMMUNITY TEAM SOUTH",
+        "council_district": "3",
+        "pin": "17527",
+        "own_name": "BR Homes KCMO LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.53394,
+          39.07972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00197",
+        "address": "607 Hardesty Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "LYKINS",
+        "council_district": "4",
+        "pin": "261236",
+        "own_name": "Planned Industrial Expansion Auth of KC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51832,
+          39.11852
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00113",
+        "address": "2623 E 27th St",
+        "status": "Ongoing Case",
+        "neighborhood": "SANTA FE",
+        "council_district": "3",
+        "pin": "24473",
+        "own_name": "West III Robert F & Lewis Cottry W"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55126,
+          39.07706
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00103",
+        "address": "3009 Jarboe St",
+        "status": "Ongoing Case",
+        "neighborhood": "WESTSIDE SOUTH",
+        "council_district": "4",
+        "pin": "128845",
+        "own_name": "Steward Edward Jr"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59796,
+          39.07295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2024-00275",
+        "address": "10213 Newton Ave",
+        "status": "Pre-Bid Process Ongoing",
+        "neighborhood": "FAIRLANE",
+        "council_district": "5",
+        "pin": "58386",
+        "own_name": "Escamilla Oscar A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.51316,
+          38.93883
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00098",
+        "address": "700 Olive",
+        "status": "Ongoing Case",
+        "neighborhood": "INDEPENDENCE PLAZA",
+        "council_district": "3",
+        "pin": "11703",
+        "own_name": "Olive Park Village MO"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.55352,
+          39.1044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00030",
+        "address": "8174 NW Prairie View Rd",
+        "status": "Ongoing Case",
+        "neighborhood": "PLATTE RIDGE",
+        "council_district": "2",
+        "pin": "169216",
+        "own_name": "Wiltgens of Missouri, Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.65922,
+          39.24304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00106",
+        "address": "3639 Benton Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "28493",
+        "own_name": "Thomas Theresa Yvonne"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5465,
+          39.05915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00287",
+        "address": "10810 Cambridge Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "STRATFORD ESTATES",
+        "council_district": "6",
+        "pin": "59418",
+        "own_name": "Pope Douglas M & Karah K"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.50975,
+          38.92564
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00272",
+        "address": "3501 E 26th St",
+        "status": "Ongoing Case",
+        "neighborhood": "WASHINGTON WHEATLEY",
+        "council_district": "3",
+        "pin": "17382",
+        "own_name": "Colt 2024-Inv3"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54191,
+          39.07853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00002",
+        "address": "1702 E 41st St",
+        "status": "Ongoing Case",
+        "neighborhood": "IVANHOE SOUTHWEST",
+        "council_district": "3",
+        "pin": "135414",
+        "own_name": "HBPKC LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5639,
+          39.05217
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2021-00295",
+        "address": "1511 E 18th St",
+        "status": "On Hold",
+        "neighborhood": "WENDELL PHILLIPS",
+        "council_district": "3",
+        "pin": "13242",
+        "own_name": "Kansas City Area Transportation Authority"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56387,
+          39.09124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00203",
+        "address": "5731 Lydia Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "EASTERN 49-63",
+        "council_district": "5",
+        "pin": "147373",
+        "own_name": "Higgs Veminy B"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.56939,
+          39.02236
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00080",
+        "address": "900 E 42nd St",
+        "status": "Ongoing Case",
+        "neighborhood": "SOUTH HYDE PARK",
+        "council_district": "4",
+        "pin": "133490",
+        "own_name": "Houze Consulting Inc"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57459,
+          39.05075
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2022-00202",
+        "address": "3204 E 49th St",
+        "status": "Ongoing Case",
+        "neighborhood": "NORTH TOWN FORK CREEK",
+        "council_district": "3",
+        "pin": "35010",
+        "own_name": "3000 E 49th Hj LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54925,
+          39.03716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2025-00327",
+        "address": "3802 Bellefontaine Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "29215",
+        "own_name": "Stevenson Chadwick L"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54779,
+          39.05685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00153",
+        "address": "8122 Summit St",
+        "status": "Ongoing Case",
+        "neighborhood": "WEST WALDO",
+        "council_district": "6",
+        "pin": "121023",
+        "own_name": "Rogers Hannah"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59941,
+          38.98051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00108",
+        "address": "3637 Benton Blvd",
+        "status": "Ongoing Case",
+        "neighborhood": "OAK PARK NORTHWEST",
+        "council_district": "3",
+        "pin": "28494",
+        "own_name": "Gladney Jim A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5465,
+          39.05921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "case_number": "2026-00076",
+        "address": "3837 Walnut Ave",
+        "status": "Ongoing Case",
+        "neighborhood": "HANOVER PLACE",
+        "council_district": "4",
+        "pin": "132460",
+        "own_name": "Ella Valley Homes LLC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58488,
+          39.05694
+        ]
+      }
+    }
+  ]
+}
