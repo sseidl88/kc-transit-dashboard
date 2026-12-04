@@ -17,11 +17,12 @@ agencies: KCATA and RideKC Johnson County Transit (Kansas City metro).
     (`api.goswift.ly/real-time/kcata/...`) and returns `401 Unauthorized`
     hit directly — but **Transitland already holds an authorized key** and
     re-serves it through a cached REST pass-through, confirmed working with
-    the existing `TRANSITLAND_API_KEY`. This became the live streetcar
-    tracker, kept as its own additive module (`kc_streetcar_realtime.py`,
-    `streetcar-live-section` — see its own section below) rather than
-    retrofitted into the scheduled-service metrics elsewhere on this page,
-    per the plan when this was still hypothetical.
+    the existing `TRANSITLAND_API_KEY`. This became the live vehicle
+    tracker (streetcar, later extended to frequent bus routes too), kept
+    as its own additive module (`kc_streetcar_realtime.py`, the Streetcar/
+    Bus mode tabs — see its own section below) rather than retrofitted
+    into the scheduled-service metrics elsewhere on this page, per the
+    plan when this was still hypothetical.
   - Ridership and on-time-performance figures are published as monthly PDF
     "Key Performance Indicator" reports at `ridekc.org/planning/dashboard` —
     system-wide aggregates, not a per-route daily API, and not worth scraping
@@ -63,8 +64,9 @@ Agency GTFS static zips → kc_transit_update.py --agency {kcata,jocounty} (dail
                          → docs/index.html fetches both agencies' data and merges client-side
 
 KCATA real-time feed (via Transitland pass-through) → kc_streetcar_realtime.py (~every 15 min cron)
-                         → streetcar_live.json / streetcar_delays.json committed to docs/data/
-                         → docs/index.html polls those every 60s — see "Live streetcar tracker" below
+                         → streetcar_live/delays.json + bus_live/delays.json committed to docs/data/
+                         → docs/index.html polls those every 60s, split into Streetcar/Bus tabs
+                           — see "Live vehicle tracker" below
 ```
 
 - No build step — vanilla JS inline in `docs/index.html`, Leaflet loaded via CDN
@@ -667,7 +669,7 @@ land exactly on that route), and confirmed the output's ride time matched
 
 ---
 
-## Live streetcar tracker (`kc_streetcar_realtime.py`, `streetcar-live-section`)
+## Live vehicle tracker (`kc_streetcar_realtime.py`, mode tabs)
 
 **Real-time data turned out to be available after all** — the "Key rules"
 section above's real-time gap (401 from `api.goswift.ly` without a bearer
@@ -677,8 +679,11 @@ cached REST pass-through
 (`transit.land/api/v2/rest/feeds/f-kcata~rt/download_latest_rt/{type}.json`),
 fetched and cached once per minute. Confirmed working with the project's
 existing `TRANSITLAND_API_KEY` — no new secret, no agency contact needed.
-Scoped to the KC Streetcar specifically (route_id `601` in KCATA's feed, GTFS
-route_type `0`), not the full bus fleet, per what was actually asked for.
+**Originally scoped to the KC Streetcar only** (route_id `601`, GTFS
+route_type `0`); later extended to cover frequent bus routes too (own
+section below) — same feed, same script, no second API call needed, since
+Transitland's vehicle-positions response already includes the whole fleet
+and the original build was just filtering it down to one route_id.
 
 **Why this can't just run in the browser**: GitHub Pages is static-only, and
 embedding the API key in client-side JS would expose it to anyone who views
@@ -740,14 +745,26 @@ live-icon { background: transparent !important; border: none !important; }`
 in `style.css`. A `null` bearing (not every GTFS-RT ping includes one) falls
 back to pointing north rather than omitting the icon.
 
-**`docs/data/streetcar_schedule.json`** — a small addition to the *daily*
-pipeline (`kc_transit_update.py`, gated behind `streetcar_route_id` /
-`STREETCAR_ROUTE_ID = "601"`, only passed for the `kcata` agency): for every
-streetcar trip running **today** (not the representative weekday date used
-for the rest of the metrics — see the bug below), the full stop-by-stop
-schedule (`stop_sequence`, `stop_id`, `scheduled_seconds`). This is what lets
-the live tracker compute delay without re-parsing the whole GTFS zip every
-5 minutes.
+**`docs/data/realtime_schedule.json`** (originally `streetcar_schedule.json`,
+renamed when bus tracking was added) — a small addition to the *daily*
+pipeline (`kc_transit_update.py`, via the new `extract_realtime_schedule()`
+function, gated behind `streetcar_route_id` / `STREETCAR_ROUTE_ID = "601"`,
+only passed for the `kcata` agency): for every tracked route's trips running
+**today** (not the representative weekday date used for the rest of the
+metrics — see the bug below), the full stop-by-stop schedule
+(`stop_sequence`, `stop_id`, `scheduled_seconds`, now also `route_id` since
+more than one route is tracked). This is what lets the live tracker compute
+delay without re-parsing the whole GTFS zip every ~15 minutes. "Tracked"
+means the streetcar plus whichever bus routes are *currently* frequent
+(`headway_minutes <= 15`, determined fresh from `routes_out` every run, not
+a hardcoded list — PMAX/route 3 and route 31 as of this writing, but that
+set changes whenever KCATA revises schedules). `build_dataset()`'s main
+single-pass loop was simplified back to its pre-streetcar-feature form;
+`extract_realtime_schedule()` does its own separate pass over `trips_rows`
+(already in memory) and a fresh `stream_csv(zf, "stop_times.txt")` call,
+since re-opening a GTFS zip entry mid-script is cheap and this keeps the
+today-anchored logic cleanly isolated from the main weekday/Saturday/Sunday
+loop instead of threading extra branches through it.
 
 **A real, load-bearing bug caught before this shipped**: the daily pipeline's
 `pick_representative_dates()` deliberately anchors the regular weekday/
@@ -770,14 +787,15 @@ fixture with two same-route trips on two different service patterns
 (Wednesday-only vs. Friday-only) specifically built to catch a regression
 back to the representative-date anchor.
 
-**`docs/data/streetcar_delays.json`** — a rolling log of *observed* schedule
-adherence, appended to each run and trimmed to the last 3 days (the frontend
-only ever shows today; the buffer just avoids an empty view right after
-midnight). Deliberately built from actual observed stop arrivals — a vehicle
-position entity showing `currentStatus == STOPPED_AT` at a stop, compared
-against that trip's scheduled time — not from GTFS-RT's `trip_updates`
-arrival *predictions* for stops not yet reached, which shift run to run and
-would make for a moving, not-quite-honest "how did it do" record. Deduped by
+**`docs/data/streetcar_delays.json`** (and `bus_delays.json`, same shape —
+see bus section below) — a rolling log of *observed* schedule adherence,
+appended to each run and trimmed to `DELAY_RETENTION_DAYS` (180, bumped up
+from an original 3 — see the delay-trends entry further down for why).
+Deliberately built from actual observed stop arrivals — a vehicle position
+entity showing `currentStatus == STOPPED_AT` at a stop, compared against
+that trip's scheduled time — not from GTFS-RT's `trip_updates` arrival
+*predictions* for stops not yet reached, which shift run to run and would
+make for a moving, not-quite-honest "how did it do" record. Deduped by
 `(service_date, trip_id, stop_id)` so the same stop isn't recorded twice
 across consecutive polls.
 
@@ -831,6 +849,67 @@ above. With only a few days of real data so far, both charts and the note
 above them say so plainly (a growing dataset that sharpens over time) rather
 than presenting a 4-point chart as if it were a settled pattern.
 
+**Extended to frequent bus routes, then the page was split into mode tabs.**
+Per explicit user request: the real-time tracker now also covers whichever
+KCATA bus routes currently run `<=15 min` headway (PMAX/route 3 and route 31
+as of this writing), and the page gained a **Streetcar / Bus** tab switcher
+(`.mode-tabs`, `initModeTabs()`) so the two genuinely different networks
+don't compete for space.
+
+- **One fetch, two modes.** `kc_streetcar_realtime.py` (kept its original
+  filename despite the broader scope, to avoid also having to rename the
+  still-working GitHub Actions workflow's `run:` line) fetches Transitland's
+  vehicle-positions payload once per run and calls a shared `process_mode()`
+  helper twice — once for `{"601"}` (streetcar), once for whatever
+  `realtime_schedule.json`'s own `tracked_route_ids` contains minus the
+  streetcar (bus). Writes `bus_live.json`/`bus_delays.json` alongside the
+  existing `streetcar_live.json`/`streetcar_delays.json`, same shape, just
+  an added `route_id` field per vehicle/observation since bus mode spans
+  several routes at once.
+- **Frontend generalization, not duplication.** Every render function
+  (`renderLiveMap`, `renderDelayStats`, `renderDelayTable`,
+  `renderDirectionStats`, `renderHourChart`, `renderDayChart`, etc.) takes a
+  `mode` parameter and reads from `MODE_CONFIGS[mode]` (color, element-ID
+  prefix, which JSON files, whether to show a Route column) instead of two
+  near-identical copies of the same code — the only real per-mode behavior
+  difference is how delay observations get grouped/labeled: streetcar has
+  one line and two *named* directions (`STREETCAR_DIRECTION_LABELS`), while
+  bus mode spans several routes whose own `direction_id` 0/1 don't share a
+  real-world meaning across routes, so it groups/labels by `(route_id,
+  direction_id)` instead (`delayGroupKey`/`delayGroupLabel`) — e.g. "Route
+  PMAX · Dir 0" rather than a made-up directional name.
+- **Which bus routes are "frequent" is computed fresh every run, not
+  hardcoded** — both in the daily pipeline (`extract_realtime_schedule`'s
+  caller in `build_dataset()`) and in the frontend
+  (`currentFrequentBusRouteIds()`, filtering the already-loaded `routesData`
+  by `headway_minutes <= 15`), so this follows KCATA's own schedule changes
+  automatically rather than needing a manual update whenever the frequent
+  set shifts.
+- **Bus icon color (`--bus-live-color`, `#f97316`, a true orange)** is a new
+  categorical slot, chosen to be distinct from gold (hub/walkshed/trip-time)
+  and from streetcar green at a glance, same "never reuse a color already
+  meaning something else" discipline as every other layer on this page.
+- **Site reorganization scope**: the user asked to "reorganize the whole
+  site" into bus/streetcar tabs. In practice, only the real-time tracking
+  sections (live map, on-time table, stop ranking, delay trends) and the
+  streetcar-specific historic/studies/funding content moved into tabs —
+  the main map, design tool, trip-time tool, and the citywide analyses (TOD
+  zones, transit-need priority, council-district coverage, 2020-vs-today
+  comparison) stayed shared/outside the tabs, since those already treat
+  both modes together by design (the frequent-network definition driving
+  TOD/need-priority genuinely means "any mode," and the map's own route
+  filter already lets someone view "streetcar only" without a second map
+  instance). Noted here so a future pass can revisit this scope call if
+  the user wants the equity/trending/comparison tables mode-split too.
+
+**Most and least delayed stops today** (`renderStopRanking()`, both modes):
+a plain ranked list, not a chart — naming specific stops is what was asked
+for, and a bar chart names them worse than a list does. Requires `>= 2`
+observations at a stop before it's eligible for either end of the ranking,
+same "don't let one noisy reading dominate" discipline as the delay-trends
+charts; shows "not enough repeat observations yet" rather than a misleading
+one-observation "winner" when the day's sample is still thin.
+
 ---
 
 ## Testing
@@ -842,16 +921,18 @@ discontinued/reconciliation logic, the stops/hubs layers (frequent-flag
 correctness, the 3-route hub threshold), `simplify_polyline()` (collapses
 collinear points, keeps real corners, leaves short lines untouched),
 `avg_speed_mph` (checked against the fixture's known stop-to-stop trip
-time), `AGENCIES` config sanity, `streetcar_schedule.json` extraction
-(including the representative-date regression test described above), and an
-end-to-end `build_dataset()` pass against small synthetic GTFS zips built
-in-memory. The frontend's point-in-polygon logic and the live tracker's
-render functions (`renderStreetcarLiveMap`, `renderStreetcarDelayStats`,
-etc.) aren't covered here (pure JS, no Python equivalent) — validated ad hoc
-against real captured data via a small mock-DOM Node harness before shipping,
-not via an automated test. `kc_streetcar_realtime.py` itself was run
-end-to-end locally against the real live feed (using a user-supplied
-Transitland key) before shipping, including verifying delay computation
+time), `AGENCIES` config sanity, `realtime_schedule.json` extraction
+(including the representative-date regression test described above, and a
+dedicated test confirming the frequent-bus sweep-in correctly includes a
+<=15-min bus route while excluding an infrequent one), and an end-to-end
+`build_dataset()` pass against small synthetic GTFS zips built in-memory.
+The frontend's point-in-polygon logic and the live tracker's render
+functions (`renderLiveMap`, `renderDelayStats`, etc.) aren't covered here
+(pure JS, no Python equivalent) — validated ad hoc against real captured
+data via a small mock-DOM Node harness before shipping, not via an
+automated test. `kc_streetcar_realtime.py` itself was run end-to-end
+locally against the real live feed (using a user-supplied Transitland key)
+before shipping, including verifying delay computation
 actually produces sane, correctly-signed values against real vehicle data.
 
 Separately: the `kc-metro.com` feed host was unreachable from the sandboxed dev

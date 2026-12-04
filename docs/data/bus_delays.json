@@ -1,0 +1,79 @@
+[
+  {
+    "route_id": "3",
+    "service_date": "20261204",
+    "trip_id": "403487",
+    "direction_id": 0,
+    "stop_id": "7100043",
+    "stop_sequence": 11,
+    "scheduled_time_local": "2026-12-04T14:35:17-06:00",
+    "observed_time_local": "2026-12-04T14:42:03-06:00",
+    "delay_minutes": 6.8
+  },
+  {
+    "route_id": "3",
+    "service_date": "20261204",
+    "trip_id": "403488",
+    "direction_id": 0,
+    "stop_id": "752019",
+    "stop_sequence": 1,
+    "scheduled_time_local": "2026-12-04T14:40:00-06:00",
+    "observed_time_local": "2026-12-04T14:42:05-06:00",
+    "delay_minutes": 2.1
+  },
+  {
+    "route_id": "31",
+    "service_date": "20261204",
+    "trip_id": "403845",
+    "direction_id": 1,
+    "stop_id": "2800127",
+    "stop_sequence": 27,
+    "scheduled_time_local": "2026-12-04T14:42:00-06:00",
+    "observed_time_local": "2026-12-04T14:42:02-06:00",
+    "delay_minutes": 0.0
+  },
+  {
+    "route_id": "31",
+    "service_date": "20261204",
+    "trip_id": "403779",
+    "direction_id": 0,
+    "stop_id": "3100044",
+    "stop_sequence": 1,
+    "scheduled_time_local": "2026-12-04T14:51:00-06:00",
+    "observed_time_local": "2026-12-04T14:42:04-06:00",
+    "delay_minutes": -8.9
+  },
+  {
+    "route_id": "31",
+    "service_date": "20261204",
+    "trip_id": "403777",
+    "direction_id": 0,
+    "stop_id": "3100090",
+    "stop_sequence": 28,
+    "scheduled_time_local": "2026-12-04T14:42:13-06:00",
+    "observed_time_local": "2026-12-04T14:42:05-06:00",
+    "delay_minutes": -0.1
+  },
+  {
+    "route_id": "31",
+    "service_date": "20261204",
+    "trip_id": "403844",
+    "direction_id": 1,
+    "stop_id": "3100034",
+    "stop_sequence": 50,
+    "scheduled_time_local": "2026-12-04T14:41:48-06:00",
+    "observed_time_local": "2026-12-04T14:42:06-06:00",
+    "delay_minutes": 0.3
+  },
+  {
+    "route_id": "31",
+    "service_date": "20261204",
+    "trip_id": "403846",
+    "direction_id": 1,
+    "stop_id": "31001",
+    "stop_sequence": 1,
+    "scheduled_time_local": "2026-12-04T14:40:00-06:00",
+    "observed_time_local": "2026-12-04T14:42:06-06:00",
+    "delay_minutes": 2.1
+  }
+]

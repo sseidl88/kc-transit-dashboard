@@ -314,6 +314,50 @@ def test_streetcar_schedule_uses_todays_date_not_representative_weekday():
     assert streetcar_schedule["TFRI"]["stops"][0]["scheduled_seconds"] == 7 * 3600
 
 
+def test_realtime_schedule_sweeps_in_frequent_bus_routes():
+    """Real-time tracking isn't streetcar-only: build_dataset() also sweeps in
+    whichever bus routes are *currently* frequent (<=15 min headway), since
+    KCATA's real-time feed covers the whole fleet, not just the streetcar.
+    An infrequent bus route must NOT be swept in, so polling stays focused on
+    routes actually worth tracking live."""
+    files = {
+        "routes.txt": "route_id,route_short_name,route_long_name,route_type\n"
+                      "601,STCR,Streetcar,0\n"
+                      "10,FREQ,Frequent Bus,3\n"
+                      "20,SLOW,Infrequent Bus,3\n",
+        "calendar.txt": "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n"
+                        "WD,1,1,1,1,1,0,0,20260101,20261231\n",
+        "calendar_dates.txt": "service_id,date,exception_type\n",
+        "shapes.txt": "",
+        "trips.txt": "route_id,service_id,trip_id,direction_id,shape_id\n"
+                     "601,WD,S0,0,\n601,WD,S1,0,\n601,WD,S2,0,\n"
+                     "10,WD,F0,0,\n10,WD,F1,0,\n10,WD,F2,0,\n"
+                     "20,WD,X0,0,\n20,WD,X1,0,\n",
+        "stop_times.txt": "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
+                          "S0,06:00:00,06:00:00,STOP,1\n"
+                          "S1,06:10:00,06:10:00,STOP,1\n"
+                          "S2,06:20:00,06:20:00,STOP,1\n"
+                          "F0,06:00:00,06:00:00,STOP,1\n"
+                          "F1,06:12:00,06:12:00,STOP,1\n"
+                          "F2,06:24:00,06:24:00,STOP,1\n"
+                          "X0,06:00:00,06:00:00,STOP,1\n"
+                          "X1,07:00:00,07:00:00,STOP,1\n",
+    }
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf_write:
+        for name, content in files.items():
+            zf_write.writestr(name, content)
+    buf.seek(0)
+    zf = zipfile.ZipFile(buf)
+
+    *_, realtime_schedule = kctu.build_dataset(zf, date(2026, 8, 5), streetcar_route_id="601")  # a Wednesday
+
+    assert set(realtime_schedule.keys()) == {"S0", "S1", "S2", "F0", "F1", "F2"}, (
+        "infrequent bus trips (X0, X1) should not be swept in")
+    assert {v["route_id"] for v in realtime_schedule.values()} == {"601", "10"}
+    assert realtime_schedule["F0"]["route_id"] == "10"
+
+
 def test_build_dataset_stops_and_hubs_layers():
     """A stop served only by an infrequent route shouldn't be flagged
     'frequent'; a stop served by 3+ routes should show up as a transfer hub;

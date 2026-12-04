@@ -99,6 +99,36 @@
     <div id="design-comparison"></div>
   </section>
 
+  <section id="trip-section">
+    <h2>How much longer does the bus actually take?</h2>
+    <p class="section-note">
+      Click two points on the map above — a start and an end — to compare estimated transit time against
+      driving. Transit time is walk-to-stop + average wait (half the route's headway) + ride + walk-from-stop,
+      using each route's own scheduled speed; driving comes from OSRM. This only considers a single
+      <strong>direct</strong> route with no transfer — if nothing serves both points within a half-mile walk,
+      it says so rather than guessing at a transfer. A real trip planner this is not; a rough sense of the
+      gap, it is.
+    </p>
+    <div class="design-controls">
+      <button class="theme-toggle" id="trip-toggle" type="button">Start comparing on the map above</button>
+      <button class="theme-toggle" id="trip-clear" type="button" disabled>Clear</button>
+      <span class="design-hint" id="trip-hint"></span>
+    </div>
+    <div class="stat-row" id="trip-stats" style="display:none"></div>
+    <p class="section-note" id="trip-detail"></p>
+  </section>
+
+  <div class="mode-tabs" id="mode-tabs" role="tablist">
+    <button class="mode-tab" data-mode="streetcar" role="tab" type="button">Streetcar</button>
+    <button class="mode-tab" data-mode="bus" role="tab" type="button">Bus</button>
+  </div>
+  <p class="section-note">
+    Live tracking, on-time estimates, and delay trends below are split by mode since they're genuinely
+    different networks (one streetcar line vs. several bus routes) — the map, design tool, trip-time
+    comparison, and route tables above cover both together, same as before.
+  </p>
+
+  <div class="mode-panel" data-mode-panel="streetcar">
   <section id="streetcar-live-section">
     <h2>Where's the streetcar right now? <span class="live-badge">Live</span></h2>
     <p class="section-note">
@@ -134,6 +164,13 @@
       </table>
     </div>
 
+    <h3 class="subhead">Most and least delayed stops today</h3>
+    <p class="section-note">
+      Ranked by average observed delay at that stop today — requires at least 2 observations to qualify,
+      so a single noisy reading can't dominate the list.
+    </p>
+    <div class="ranking-cols" id="streetcar-stop-ranking"></div>
+
     <h3 class="subhead">Delay trends</h3>
     <p class="section-note" id="streetcar-trend-note"></p>
     <div class="stat-row" id="streetcar-direction-stats"></div>
@@ -147,25 +184,6 @@
     <div id="streetcar-hour-chart"></div>
     <h4 class="chart-title">Average delay by day</h4>
     <div id="streetcar-day-chart"></div>
-  </section>
-
-  <section id="trip-section">
-    <h2>How much longer does the bus actually take?</h2>
-    <p class="section-note">
-      Click two points on the map above — a start and an end — to compare estimated transit time against
-      driving. Transit time is walk-to-stop + average wait (half the route's headway) + ride + walk-from-stop,
-      using each route's own scheduled speed; driving comes from OSRM. This only considers a single
-      <strong>direct</strong> route with no transfer — if nothing serves both points within a half-mile walk,
-      it says so rather than guessing at a transfer. A real trip planner this is not; a rough sense of the
-      gap, it is.
-    </p>
-    <div class="design-controls">
-      <button class="theme-toggle" id="trip-toggle" type="button">Start comparing on the map above</button>
-      <button class="theme-toggle" id="trip-clear" type="button" disabled>Clear</button>
-      <span class="design-hint" id="trip-hint"></span>
-    </div>
-    <div class="stat-row" id="trip-stats" style="display:none"></div>
-    <p class="section-note" id="trip-detail"></p>
   </section>
 
   <section id="historic-section">
@@ -250,6 +268,66 @@
       </div>
     </div>
   </section>
+  </div>
+
+  <div class="mode-panel" data-mode-panel="bus" style="display:none">
+  <section id="bus-live-section">
+    <h2>Where are the frequent buses right now? <span class="live-badge">Live</span></h2>
+    <p class="section-note">
+      Covers whichever KCATA bus routes currently run every 15 minutes or better — determined fresh each
+      day from the schedule, not a fixed list, so this follows KCATA's own service changes automatically.
+      Same real-time feed, same 15-minute-target background refresh, and the same honesty about GitHub's
+      scheduler as the streetcar tracker above.
+    </p>
+    <p class="section-note" id="bus-route-list"></p>
+    <div id="bus-live-map"></div>
+    <p class="section-note" id="bus-live-note"></p>
+    <h3 class="subhead">Today's on-time tracking</h3>
+    <p class="section-note">
+      This dashboard's own estimate, not official KCATA on-time performance. Computed by comparing each
+      vehicle's actual observed arrival at a stop against that trip's published static schedule — a
+      <strong>sample</strong>, not a complete record, for the same reason as the streetcar: most stops on
+      most trips are never caught mid-dwell by a poll that realistically lands every 15-45 minutes. No
+      reason code for why a trip was early or late — GTFS-RT doesn't carry one.
+    </p>
+    <div class="stat-row" id="bus-delay-stats"></div>
+    <div class="table-card" style="margin-top:0.75rem">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Route</th>
+            <th>Direction</th>
+            <th>Stop</th>
+            <th>Delay</th>
+          </tr>
+        </thead>
+        <tbody id="bus-delay-tbody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="subhead">Most and least delayed stops today</h3>
+    <p class="section-note">
+      Ranked by average observed delay at that stop today, across all tracked bus routes — requires at
+      least 2 observations to qualify.
+    </p>
+    <div class="ranking-cols" id="bus-stop-ranking"></div>
+
+    <h3 class="subhead">Delay trends</h3>
+    <p class="section-note" id="bus-trend-note"></p>
+    <div class="stat-row" id="bus-direction-stats"></div>
+    <div class="trend-legend">
+      <span class="trend-legend-item"><span class="trend-swatch delay-good"></span>Within 2 min</span>
+      <span class="trend-legend-item"><span class="trend-swatch delay-warning"></span>2–5 min</span>
+      <span class="trend-legend-item"><span class="trend-swatch delay-serious"></span>5–10 min</span>
+      <span class="trend-legend-item"><span class="trend-swatch delay-critical"></span>10+ min</span>
+    </div>
+    <h4 class="chart-title">Average delay by hour of day <span class="chart-subtitle">(early below the line, late above)</span></h4>
+    <div id="bus-hour-chart"></div>
+    <h4 class="chart-title">Average delay by day</h4>
+    <div id="bus-day-chart"></div>
+  </section>
+  </div>
 
   <section id="need-section" style="display:none">
     <h2>Where should KC invest next?</h2>
@@ -1756,29 +1834,49 @@ function renderTodStats(todGeojson) {
     parcels may already be parks, churches, or schools rather than vacant/redevelopable land.`;
 }
 
-// --- Live streetcar tracker. GitHub Pages is static-only, so the browser
-// can't safely poll Transitland directly (that would expose the API key) --
-// instead a background job (.github/workflows/streetcar-realtime.yml,
-// targeting every 15 min -- GitHub doesn't reliably honor cron intervals
-// under ~15 min on lower-traffic repos, confirmed by watching real run
-// gaps land anywhere from 25-45+ min even under a */5 schedule) writes
-// small static JSON snapshots, and this just polls those, same "JSON files
-// are the database" pattern as everything else on this page. STREETCAR_LIVE_COLOR intentionally distinct
-// from every other categorical color already in use (frequency blue, study
-// violet, design magenta, historic sepia, TOD aqua, hub/walkshed gold, stop
-// density red) -- a true green reads unambiguously as "live" and won't be
-// mistaken for any of those.
-const STREETCAR_LIVE_COLOR = "#22c55e";
+// --- Live vehicle tracker: streetcar (one line) and frequent bus routes
+// (however many currently run <=15 min headway -- a changing set, not a
+// fixed list). GitHub Pages is static-only, so the browser can't safely
+// poll Transitland directly (that would expose the API key) -- instead a
+// background job (.github/workflows/streetcar-realtime.yml, targeting
+// every 15 min -- GitHub doesn't reliably honor cron intervals under ~15
+// min on lower-traffic repos, confirmed by watching real run gaps land
+// anywhere from 25-45+ min even under a */5 schedule) writes small static
+// JSON snapshots, and this just polls those, same "JSON files are the
+// database" pattern as everything else on this page. Both modes render
+// through the same generalized functions below (MODE_CONFIGS), parked in
+// separate tabs because they're genuinely different networks, not because
+// the code is different.
 const STREETCAR_ROUTE_ID = "601";
-// Verified against live vehicle data, not assumed: direction_id 0's stop_sequence
-// increases with latitude (Union Station area -> River Market), direction_id 1
-// is the reverse.
-const STREETCAR_DIRECTION_LABELS = { 0: "River Market-bound", 1: "Union Station-bound" };
-const STREETCAR_STATUS_LABELS = { IN_TRANSIT_TO: "en route to", STOPPED_AT: "stopped at", INCOMING_AT: "approaching" };
 const STREETCAR_LIVE_REFRESH_MS = 60000; // background job realistically updates every 15-45 min; polling
                                           // every 60s just means most polls see unchanged data, cheap either way
-let streetcarLiveMap = null;
-let streetcarLiveMarkers = null;
+// Verified against live vehicle data, not assumed: direction_id 0's stop_sequence
+// increases with latitude (Union Station area -> River Market), direction_id 1
+// is the reverse. Only meaningful for the streetcar's single line -- a bus
+// route's direction_id 0/1 doesn't mean the same real-world direction from
+// one route to the next, so bus mode groups/labels by route *and* direction
+// instead (see delayGroupKey/delayGroupLabel below).
+const STREETCAR_DIRECTION_LABELS = { 0: "River Market-bound", 1: "Union Station-bound" };
+const VEHICLE_STATUS_LABELS = { IN_TRANSIT_TO: "en route to", STOPPED_AT: "stopped at", INCOMING_AT: "approaching" };
+
+// MODE_CONFIGS.color intentionally distinct from every other categorical
+// color already in use (frequency blue, study violet, design magenta,
+// historic sepia, TOD aqua, hub/walkshed gold, stop density red) and from
+// each other -- streetcar green reads unambiguously as "live," bus orange
+// is a true orange, not confusable with gold or red at a glance.
+const MODE_CONFIGS = {
+  streetcar: {
+    noun: "streetcar", pluralNoun: "streetcars", color: "#22c55e", iconClass: "streetcar-live-icon",
+    liveFile: "data/streetcar_live.json", delaysFile: "data/streetcar_delays.json",
+    showRouteColumn: false,
+  },
+  bus: {
+    noun: "bus", pluralNoun: "buses", color: "#f97316", iconClass: "bus-live-icon",
+    liveFile: "data/bus_live.json", delaysFile: "data/bus_delays.json",
+    showRouteColumn: true,
+  },
+};
+const liveTrackerState = {}; // mode -> { map, markers }
 
 function chicagoTodayServiceDate() {
   // GTFS service_date convention (YYYYMMDD), anchored to the feed's own
@@ -1801,56 +1899,79 @@ function formatDelay(delayMinutes) {
   return delayMinutes > 0 ? `${delayMinutes.toFixed(1)} min late` : `${Math.abs(delayMinutes).toFixed(1)} min early`;
 }
 
-// Small top-down streetcar silhouette (body + two window bands) with a
+function routeShortNameById(routeId) {
+  const r = routesData.find(r => r.agency_id === "kcata" && r.route_id === routeId);
+  return (r && r.route_short_name) || routeId;
+}
+
+// Streetcar has one fixed, named direction pair; bus mode covers several
+// routes at once, so it groups/labels by (route, direction) instead --
+// "Route 3 · Dir 0" isn't as friendly as "River Market-bound," but a bus
+// route's own direction_id doesn't correspond to a shared real-world
+// direction the way the streetcar's single line does.
+function delayGroupKey(mode, r) {
+  return mode === "streetcar" ? r.direction_id : `${r.route_id}|${r.direction_id}`;
+}
+function delayGroupLabel(mode, key) {
+  if (mode === "streetcar") return STREETCAR_DIRECTION_LABELS[key] || `Direction ${key}`;
+  const [routeId, dir] = key.split("|");
+  return `Route ${routeShortNameById(routeId)} · Dir ${dir}`;
+}
+
+// Small top-down vehicle silhouette (body + two window bands) with a
 // triangular nose pointing "up" (north) by default, then rotated by the
 // vehicle's own GTFS-RT bearing (0-360, clockwise from north) so the icon
 // itself shows which way it's headed -- not just a plain dot. Rotation is
 // applied to an inner wrapper div, not the outer div Leaflet positions,
 // since rotating Leaflet's own positioning transform would break placement.
-function streetcarDivIcon(bearing) {
+function vehicleDivIcon(bearing, color, iconClass) {
   const rot = bearing == null ? 0 : bearing;
   const svg = `
     <svg viewBox="0 0 24 24" width="26" height="26">
-      <path d="M12 0 L17.5 7.5 L6.5 7.5 Z" fill="${STREETCAR_LIVE_COLOR}" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
-      <rect x="6.5" y="6.5" width="11" height="16.5" rx="3.5" fill="${STREETCAR_LIVE_COLOR}" stroke="#ffffff" stroke-width="1.4"/>
+      <path d="M12 0 L17.5 7.5 L6.5 7.5 Z" fill="${color}" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="6.5" y="6.5" width="11" height="16.5" rx="3.5" fill="${color}" stroke="#ffffff" stroke-width="1.4"/>
       <rect x="8.7" y="10" width="6.6" height="3.2" rx="1" fill="#ffffff" fill-opacity="0.6"/>
       <rect x="8.7" y="15.5" width="6.6" height="3.2" rx="1" fill="#ffffff" fill-opacity="0.6"/>
     </svg>`;
   return L.divIcon({
-    className: "streetcar-live-icon",
+    className: iconClass,
     html: `<div style="transform: rotate(${rot}deg); transform-origin: 50% 50%;">${svg}</div>`,
     iconSize: [26, 26],
     iconAnchor: [13, 13],
   });
 }
 
-function renderStreetcarLiveMap(live) {
-  if (!streetcarLiveMarkers) return;
-  streetcarLiveMarkers.clearLayers();
+function renderLiveMap(mode, live) {
+  const state = liveTrackerState[mode];
+  if (!state || !state.markers) return;
+  const config = MODE_CONFIGS[mode];
+  state.markers.clearLayers();
   for (const v of live.vehicles || []) {
     if (v.lat == null || v.lon == null) continue;
-    const dir = STREETCAR_DIRECTION_LABELS[v.direction_id] || "";
-    const statusLabel = STREETCAR_STATUS_LABELS[v.current_status] || v.current_status || "";
+    const dir = mode === "streetcar" ? (STREETCAR_DIRECTION_LABELS[v.direction_id] || "") : "";
+    const routeLabel = mode === "bus" ? `Route ${routeShortNameById(v.route_id)}` : `${config.noun[0].toUpperCase()}${config.noun.slice(1)}`;
+    const statusLabel = VEHICLE_STATUS_LABELS[v.current_status] || v.current_status || "";
     const occ = v.occupancy_status ? v.occupancy_status.replaceAll("_", " ").toLowerCase() : null;
-    const marker = L.marker([v.lat, v.lon], { icon: streetcarDivIcon(v.bearing) });
+    const marker = L.marker([v.lat, v.lon], { icon: vehicleDivIcon(v.bearing, config.color, config.iconClass) });
     marker.bindPopup(`
-      <b>Streetcar ${v.vehicle_id || "—"}</b>${dir ? ` — ${dir}` : ""}
+      <b>${routeLabel} ${v.vehicle_id || "—"}</b>${dir ? ` — ${dir}` : ""}
       <div class="study-popup">
         ${statusLabel} stop ${v.stop_id || "—"}<br>
         Speed: ${v.speed_mph != null ? v.speed_mph + " mph" : "—"}<br>
         ${occ ? `Occupancy: ${occ}${v.occupancy_percentage != null ? ` (${v.occupancy_percentage}%)` : ""}<br>` : ""}
       </div>`);
-    marker.addTo(streetcarLiveMarkers);
+    marker.addTo(state.markers);
   }
 }
 
-function renderStreetcarLiveNote(live) {
-  const el = document.getElementById("streetcar-live-note");
+function renderLiveNote(mode, live) {
+  const config = MODE_CONFIGS[mode];
+  const el = document.getElementById(`${mode}-live-note`);
   const count = (live.vehicles || []).length;
   const ageMin = live.generated_at ? Math.round((Date.now() - new Date(live.generated_at)) / 60000) : null;
   let text = count === 0
-    ? "No streetcars currently running (outside service hours, or between trips)."
-    : `${count} streetcar${count === 1 ? "" : "s"} running, positions updated ${ageMin != null ? ageMin + " min ago" : "recently"}.`;
+    ? `No ${config.pluralNoun} currently running (outside service hours, between trips, or no currently-frequent route).`
+    : `${count} ${count === 1 ? config.noun : config.pluralNoun} running, positions updated ${ageMin != null ? ageMin + " min ago" : "recently"}.`;
   if (ageMin != null && ageMin > 90) {
     // 90min, not the ~15min cron target -- GitHub's scheduler doesn't reliably
     // honor short cron intervals on lower-traffic repos (confirmed by watching
@@ -1861,20 +1982,21 @@ function renderStreetcarLiveNote(live) {
   el.textContent = text;
 }
 
-async function refreshStreetcarLive() {
+async function refreshLivePositions(mode) {
+  const config = MODE_CONFIGS[mode];
   try {
-    const live = await loadJSON("data/streetcar_live.json");
-    renderStreetcarLiveMap(live);
-    renderStreetcarLiveNote(live);
+    const live = await loadJSON(config.liveFile);
+    renderLiveMap(mode, live);
+    renderLiveNote(mode, live);
   } catch (err) {
-    console.warn("Streetcar live data unavailable:", err);
-    document.getElementById("streetcar-live-note").textContent =
-      "Live streetcar data isn't available yet — the background tracker may not have run yet.";
+    console.warn(`${mode} live data unavailable:`, err);
+    document.getElementById(`${mode}-live-note`).textContent =
+      `Live ${config.noun} data isn't available yet — the background tracker may not have run yet.`;
   }
 }
 
-function renderStreetcarDelayStats(records) {
-  const el = document.getElementById("streetcar-delay-stats");
+function renderDelayStats(mode, records) {
+  const el = document.getElementById(`${mode}-delay-stats`);
   if (records.length === 0) {
     el.innerHTML = `<div class="stat-tile"><div class="value">—</div>
       <div class="label">No observations recorded yet today</div></div>`;
@@ -1892,14 +2014,17 @@ function renderStreetcarDelayStats(records) {
   ).join("");
 }
 
-function renderStreetcarDelayTable(records) {
-  const tbody = document.getElementById("streetcar-delay-tbody");
+function renderDelayTable(mode, records) {
+  const config = MODE_CONFIGS[mode];
+  const tbody = document.getElementById(`${mode}-delay-tbody`);
   const sorted = [...records].sort((a, b) => b.observed_time_local.localeCompare(a.observed_time_local));
   tbody.innerHTML = sorted.map(r => {
     const time = new Date(r.observed_time_local).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-    const dir = STREETCAR_DIRECTION_LABELS[r.direction_id] || "";
+    const dir = mode === "streetcar" ? (STREETCAR_DIRECTION_LABELS[r.direction_id] || "") : `Dir ${r.direction_id}`;
+    const routeCell = config.showRouteColumn ? `<td>${routeShortNameById(r.route_id)}</td>` : "";
     return `<tr>
       <td>${time}</td>
+      ${routeCell}
       <td>${dir}</td>
       <td>${r.stop_id}</td>
       <td class="${delaySeverityClass(r.delay_minutes)}">${formatDelay(r.delay_minutes)}</td>
@@ -1907,8 +2032,35 @@ function renderStreetcarDelayTable(records) {
   }).join("");
 }
 
+// --- Most/least delayed stops today: a simple ranking, not a chart -- the
+// job here is "name the specific stops," which a bar chart does worse than
+// a plain list. Requires >=2 observations per stop so one noisy reading
+// can't dominate either end of the ranking.
+function renderStopRanking(mode, records) {
+  const el = document.getElementById(`${mode}-stop-ranking`);
+  const groups = groupBy(records, r => r.stop_id);
+  const ranked = [...groups.entries()]
+    .filter(([, vals]) => vals.length >= 2)
+    .map(([stopId, vals]) => ({ stopId, avg: vals.reduce((a, b) => a + b, 0) / vals.length, n: vals.length }))
+    .sort((a, b) => b.avg - a.avg);
+
+  if (ranked.length === 0) {
+    el.innerHTML = `<p class="trend-chart-empty">Not enough repeat observations at any single stop yet today.</p>`;
+    return;
+  }
+  const renderList = (items) => `<ul class="ranking-list">${items.map(r => `
+    <li><span class="ranking-stop">Stop ${r.stopId} (n=${r.n})</span>
+    <span class="${delaySeverityClass(r.avg)}">${formatDelay(r.avg)}</span></li>`).join("")}</ul>`;
+
+  const most = ranked.slice(0, 5);
+  const least = ranked.slice(-5).reverse();
+  el.innerHTML = `
+    <div class="ranking-col"><h5>Most delayed</h5>${renderList(most)}</div>
+    <div class="ranking-col"><h5>Least delayed / earliest</h5>${renderList(least)}</div>`;
+}
+
 // --- Delay trends: aggregates ALL retained history (not just today, unlike
-// the panel above), so this genuinely improves as more days accumulate --
+// the panels above), so this genuinely improves as more days accumulate --
 // kc_streetcar_realtime.py retains 180 days for exactly this purpose. A
 // plain hand-rolled diverging SVG bar chart (no charting library, same
 // zero-dependency approach as the rest of this page): bar position (above/
@@ -1959,8 +2111,8 @@ function groupBy(records, keyFn) {
   return groups;
 }
 
-function renderStreetcarTrendNote(records) {
-  const el = document.getElementById("streetcar-trend-note");
+function renderTrendNote(mode, records) {
+  const el = document.getElementById(`${mode}-trend-note`);
   if (records.length === 0) {
     el.textContent = "No delay observations recorded yet — check back once the tracker has been running a while.";
     return;
@@ -1972,14 +2124,18 @@ function renderStreetcarTrendNote(records) {
     + `growing dataset — it started small and sharpens the longer the tracker keeps running.`;
 }
 
-function renderStreetcarDirectionStats(records) {
-  const el = document.getElementById("streetcar-direction-stats");
-  const tiles = [0, 1].map(dir => {
-    const vals = records.filter(r => r.direction_id === dir).map(r => r.delay_minutes);
-    if (!vals.length) return null;
+function renderDirectionStats(mode, records) {
+  const el = document.getElementById(`${mode}-direction-stats`);
+  const groups = new Map();
+  for (const r of records) {
+    const k = delayGroupKey(mode, r);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r.delay_minutes);
+  }
+  const tiles = [...groups.entries()].map(([key, vals]) => {
     const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
-    return { label: STREETCAR_DIRECTION_LABELS[dir] || `Direction ${dir}`, value: avg, n: vals.length };
-  }).filter(Boolean);
+    return { label: delayGroupLabel(mode, key), value: avg, n: vals.length };
+  }).sort((a, b) => a.label.localeCompare(b.label));
   el.innerHTML = tiles.length === 0 ? "" : tiles.map(t => `
     <div class="stat-tile">
       <div class="value ${delaySeverityClass(t.value)}">${formatDelay(t.value)}</div>
@@ -1987,8 +2143,8 @@ function renderStreetcarDirectionStats(records) {
     </div>`).join("");
 }
 
-function renderStreetcarHourChart(records) {
-  const el = document.getElementById("streetcar-hour-chart");
+function renderHourChart(mode, records) {
+  const el = document.getElementById(`${mode}-hour-chart`);
   if (records.length === 0) {
     el.innerHTML = `<p class="trend-chart-empty">Not enough data yet.</p>`;
     return;
@@ -1997,7 +2153,8 @@ function renderStreetcarHourChart(records) {
   // America/Chicago local time from kc_streetcar_realtime.py), not via
   // Date.getHours() -- that would read in the *viewer's* local timezone
   // instead, wrong for anyone checking this page from outside Central time.
-  const groups = groupBy(records, r => parseInt(r.observed_time_local.slice(11, 13), 10));
+  const groups = groupBy(records.map(r => ({ delay_minutes: r.delay_minutes, h: parseInt(r.observed_time_local.slice(11, 13), 10) })),
+                          r => r.h);
   const bars = [];
   for (let h = 0; h < 24; h++) {
     const vals = groups.get(h) || [];
@@ -2011,8 +2168,8 @@ function renderStreetcarHourChart(records) {
   el.innerHTML = svgDivergingBarChart(bars, { width: 640, height: 140 });
 }
 
-function renderStreetcarDayChart(records) {
-  const el = document.getElementById("streetcar-day-chart");
+function renderDayChart(mode, records) {
+  const el = document.getElementById(`${mode}-day-chart`);
   if (records.length === 0) {
     el.innerHTML = `<p class="trend-chart-empty">Not enough data yet.</p>`;
     return;
@@ -2028,51 +2185,91 @@ function renderStreetcarDayChart(records) {
   el.innerHTML = svgDivergingBarChart(bars, { width: Math.max(320, bars.length * 40), height: 140 });
 }
 
-async function refreshStreetcarDelays() {
+async function refreshDelays(mode) {
+  const config = MODE_CONFIGS[mode];
   try {
-    const delays = await loadJSON("data/streetcar_delays.json");
+    const delays = await loadJSON(config.delaysFile);
     const today = chicagoTodayServiceDate();
     const todays = delays.filter(d => d.service_date === today);
-    renderStreetcarDelayStats(todays);
-    renderStreetcarDelayTable(todays);
-    renderStreetcarTrendNote(delays);
-    renderStreetcarDirectionStats(delays);
-    renderStreetcarHourChart(delays);
-    renderStreetcarDayChart(delays);
+    renderDelayStats(mode, todays);
+    renderDelayTable(mode, todays);
+    renderStopRanking(mode, todays);
+    renderTrendNote(mode, delays);
+    renderDirectionStats(mode, delays);
+    renderHourChart(mode, delays);
+    renderDayChart(mode, delays);
   } catch (err) {
-    console.warn("Streetcar delay data unavailable:", err);
+    console.warn(`${mode} delay data unavailable:`, err);
   }
 }
 
-function initStreetcarLiveTracker(mergedRouteGeojson) {
-  const container = document.getElementById("streetcar-live-map");
+function currentFrequentBusRouteIds() {
+  return new Set(routesData
+    .filter(r => r.agency_id === "kcata" && r.route_id !== STREETCAR_ROUTE_ID
+      && r.headway_minutes != null && r.headway_minutes <= 15)
+    .map(r => r.route_id));
+}
+
+function initLiveTracker(mode, mergedRouteGeojson) {
+  const mapId = `${mode}-live-map`;
+  const container = document.getElementById(mapId);
   if (!container) return;
 
-  streetcarLiveMap = L.map("streetcar-live-map", { scrollWheelZoom: false });
+  const map = L.map(mapId, { scrollWheelZoom: false });
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
-  }).addTo(streetcarLiveMap);
+  }).addTo(map);
 
-  const streetcarFeatures = (mergedRouteGeojson.features || [])
-    .filter(f => f.properties.route_id === STREETCAR_ROUTE_ID && f.properties.agency_id === "kcata");
-  if (streetcarFeatures.length) {
-    const lineLayer = L.geoJSON({ type: "FeatureCollection", features: streetcarFeatures }, {
+  const trackedIds = mode === "streetcar" ? new Set([STREETCAR_ROUTE_ID]) : currentFrequentBusRouteIds();
+  if (mode === "bus") {
+    const names = [...trackedIds].map(routeShortNameById).sort();
+    const el = document.getElementById("bus-route-list");
+    if (el) {
+      el.textContent = names.length
+        ? `Currently-frequent routes tracked: ${names.join(", ")}.`
+        : "No KCATA bus route currently meets the <=15 min frequent-network threshold.";
+    }
+  }
+  const features = (mergedRouteGeojson.features || [])
+    .filter(f => trackedIds.has(f.properties.route_id) && f.properties.agency_id === "kcata");
+  if (features.length) {
+    const lineLayer = L.geoJSON({ type: "FeatureCollection", features }, {
       style: () => ({ color: "#2a78d6", weight: 3, opacity: 0.5 }),
-    }).addTo(streetcarLiveMap);
-    streetcarLiveMap.fitBounds(lineLayer.getBounds(), { padding: [20, 20] });
+    }).addTo(map);
+    map.fitBounds(lineLayer.getBounds(), { padding: [20, 20] });
   } else {
-    streetcarLiveMap.setView([39.09, -94.58], 13); // downtown KC fallback if the route line hasn't loaded
+    map.setView([39.09, -94.58], 13); // downtown KC fallback if the route line hasn't loaded
   }
 
-  streetcarLiveMarkers = L.layerGroup().addTo(streetcarLiveMap);
+  liveTrackerState[mode] = { map, markers: L.layerGroup().addTo(map) };
 
-  refreshStreetcarLive();
-  refreshStreetcarDelays();
+  refreshLivePositions(mode);
+  refreshDelays(mode);
   setInterval(() => {
-    refreshStreetcarLive();
-    refreshStreetcarDelays();
+    refreshLivePositions(mode);
+    refreshDelays(mode);
   }, STREETCAR_LIVE_REFRESH_MS);
+}
+
+function initModeTabs() {
+  const tabs = document.querySelectorAll(".mode-tab");
+  if (!tabs.length) return;
+  const applyMode = (mode) => {
+    tabs.forEach(btn => btn.classList.toggle("active", btn.dataset.mode === mode));
+    document.querySelectorAll(".mode-panel").forEach(panel => {
+      panel.style.display = panel.dataset.modePanel === mode ? "" : "none";
+    });
+    setUrlParam("mode", mode === "streetcar" ? null : mode); // streetcar is the default, stays out of the URL
+    // Leaflet maps initialized while their container was display:none have
+    // a wrong cached size until told to recheck -- same class of issue the
+    // 1952-vs-today slider's pane sizing already works around.
+    const state = liveTrackerState[mode];
+    if (state && state.map) setTimeout(() => state.map.invalidateSize(), 0);
+  };
+  tabs.forEach(btn => btn.addEventListener("click", () => applyMode(btn.dataset.mode)));
+  const params = new URLSearchParams(location.search);
+  applyMode(params.get("mode") === "bus" ? "bus" : "streetcar");
 }
 
 function renderStudyCards(studiesGeojson) {
@@ -2263,9 +2460,11 @@ async function init() {
     renderMap(mergedGeojson, mergedHubs, mergedStops, studiesGeojson, historicGeojson, todGeojson);
     renderTodStats(todGeojson);
     try {
-      initStreetcarLiveTracker(mergedGeojson);
+      initLiveTracker("streetcar", mergedGeojson);
+      initLiveTracker("bus", mergedGeojson);
+      initModeTabs();
     } catch (err) {
-      console.warn("Streetcar live tracker failed to initialize:", err);
+      console.warn("Live vehicle tracker failed to initialize:", err);
     }
     initRouteFilter();
     initDesignTool(studiesGeojson, mergedStops);

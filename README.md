@@ -12,13 +12,16 @@ the people who need it most?
 Built from each agency's public GTFS static feed (routes, stops, shapes, schedules),
 pulled daily by GitHub Actions, plus one genuinely real-time piece (see below):
 
-- **Where's the streetcar right now?** — live KC Streetcar positions, speed, and
-  occupancy, refreshed periodically (targeting every 15 minutes) via KCATA's
-  real-time feed (routed through Transitland's cached API, since GitHub Pages
-  can't safely call it directly).
-  Paired with a same-day on-time tracker built from actually-observed stop
-  arrivals vs. the published schedule — explicitly a sample, not official KCATA
-  performance data, and there's no way to know *why* a trip is running late
+- **Where's the streetcar/bus right now?** — a Streetcar/Bus tab switcher, each
+  with live positions, speed, and occupancy, refreshed periodically (targeting
+  every 15 minutes) via KCATA's real-time feed (routed through Transitland's
+  cached API, since GitHub Pages can't safely call it directly). Bus mode covers
+  whichever routes currently run every 15 minutes or better — a changing set,
+  not a fixed list. Each tab pairs that with a same-day on-time tracker built
+  from actually-observed stop arrivals vs. the published schedule (explicitly a
+  sample, not official KCATA performance data, with no way to know *why* a trip
+  is running late), a most/least-delayed-stops-today ranking, and delay trends
+  by hour of day, by day, and by direction
 - A map of every weekday route across both agencies, colored by scheduled frequency
   (opens showing just the frequent network by default — full network is one click
   away), with toggles for transfer hubs (stops served by 3+ routes), a frequent-network
@@ -107,10 +110,11 @@ network, the script falls back to each agency's direct feed with no key needed.
 See [CLAUDE.md](CLAUDE.md) for details, including why Unified Government Transit
 and IndeBus aren't included.
 
-The live streetcar tracker runs separately (`python kc_streetcar_realtime.py`,
-requires `TRANSITLAND_API_KEY` — no fallback, since there's no direct real-time
-feed to fall back to) and only makes sense to run after `kc_transit_update.py
---agency kcata` has produced `docs/data/streetcar_schedule.json` at least once.
+The live vehicle tracker (streetcar + currently-frequent bus routes) runs
+separately (`python kc_streetcar_realtime.py`, requires `TRANSITLAND_API_KEY`
+— no fallback, since there's no direct real-time feed to fall back to) and
+only makes sense to run after `kc_transit_update.py --agency kcata` has
+produced `docs/data/realtime_schedule.json` at least once.
 
 ## Tests
 

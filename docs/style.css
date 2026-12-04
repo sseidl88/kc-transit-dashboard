@@ -17,6 +17,7 @@
   --critical:       #d03b3b;
   --study-color:    #4a3aa7;
   --live-color:     #22c55e;
+  --bus-live-color: #f97316;
   --card-shadow:    0 1px 2px rgba(11,11,11,0.06);
 }
 @media (prefers-color-scheme: dark) {
@@ -38,6 +39,7 @@
     --critical:       #d03b3b;
     --study-color:    #9085e9;
     --live-color:     #22c55e;
+    --bus-live-color: #f97316;
     --card-shadow:    0 1px 2px rgba(0,0,0,0.4);
   }
 }
@@ -55,6 +57,7 @@
   --good-text:      #0ca30c;
   --study-color:    #9085e9;
   --live-color:     #22c55e;
+  --bus-live-color: #f97316;
   --card-shadow:    0 1px 2px rgba(0,0,0,0.4);
 }
 
@@ -479,6 +482,83 @@ footer a { color: var(--text-muted); }
   color: var(--text-muted);
   padding: 0.5rem 0 1rem;
 }
+
+/* Bus live tracker reuses every rule above (#streetcar-live-map,
+   .streetcar-live-icon, .delay-*, .trend-*) -- only the marker/badge color
+   differs, via --bus-live-color, since bus and streetcar tracking render
+   through the same generalized JS functions. */
+#bus-live-map {
+  height: 420px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  margin-bottom: 0.75rem;
+}
+.bus-live-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Mode tabs (Streetcar / Bus) */
+.mode-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.4rem 0 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.mode-tab {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.55rem 0.2rem;
+  margin-right: 1rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.mode-tab:hover { color: var(--text-primary); }
+.mode-tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--series-1);
+}
+.mode-panel { margin-top: 0.4rem; }
+
+/* Most/least delayed stops ranking */
+.ranking-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.ranking-col h5 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  margin: 0 0 0.4rem;
+}
+.ranking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.ranking-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.6rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.ranking-list .ranking-stop { color: var(--text-secondary); }
 
 .stale-banner {
   margin-top: 0.75rem;

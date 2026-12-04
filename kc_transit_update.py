@@ -321,6 +321,50 @@ def frequency_tier(headway_minutes):
 # Core pipeline
 # ---------------------------------------------------------------------------
 
+def extract_realtime_schedule(zf, trips_rows, calendar_rows, calendar_dates_rows, today, tracked_route_ids):
+    """Full stop-by-stop schedule for every trip running *today* (not the
+    representative weekday/Saturday/Sunday date used for the rest of this
+    file's metrics -- see pick_representative_dates and the regression test
+    this distinction was built to satisfy) on any of tracked_route_ids.
+    Powers kc_streetcar_realtime.py's delay computation for the streetcar and
+    whichever bus routes are currently frequent, without re-parsing the whole
+    GTFS zip every ~15 minutes. A separate pass from build_dataset()'s main
+    loop since real-time trip_ids are tied to today's actual service_id, a
+    different anchor than the rest of this file uses.
+    """
+    if not tracked_route_ids:
+        return {}
+    today_service_ids = active_service_ids(calendar_rows, calendar_dates_rows, today)
+    trip_route = {}  # trip_id -> (route_id, direction_id), for tracked routes running today
+    for row in trips_rows:
+        route_id = row.get("route_id")
+        service_id = row.get("service_id")
+        trip_id = row.get("trip_id")
+        if route_id in tracked_route_ids and service_id in today_service_ids:
+            trip_route[trip_id] = (route_id, row.get("direction_id") or "0")
+
+    schedule = defaultdict(list)
+    for row in stream_csv(zf, "stop_times.txt"):
+        trip_id = row.get("trip_id")
+        if trip_id not in trip_route:
+            continue
+        try:
+            seq = int(row.get("stop_sequence", ""))
+        except ValueError:
+            continue
+        t = gtfs_time_to_seconds(row.get("departure_time") or row.get("arrival_time"))
+        stop_id = row.get("stop_id")
+        if stop_id and t is not None:
+            schedule[trip_id].append({"stop_sequence": seq, "stop_id": stop_id, "scheduled_seconds": t})
+
+    out = {}
+    for trip_id, stops in schedule.items():
+        stops.sort(key=lambda s: s["stop_sequence"])
+        route_id, direction_id = trip_route[trip_id]
+        out[trip_id] = {"route_id": route_id, "direction_id": direction_id, "stops": stops}
+    return out
+
+
 def build_dataset(zf, today, streetcar_route_id=None):
     routes_rows = read_csv(zf, "routes.txt")
     trips_rows = read_csv(zf, "trips.txt")
@@ -349,17 +393,6 @@ def build_dataset(zf, today, streetcar_route_id=None):
     saturday_ids = dates["saturday"][1]
     sunday_ids = dates["sunday"][1]
 
-    # The representative weekday/Saturday/Sunday dates above are deliberately
-    # NOT "today" -- they're the nearest upcoming date of each type, chosen
-    # for stable, comparable metrics regardless of what day the pipeline
-    # happens to run on (see pick_representative_dates). That's the wrong
-    # anchor for the streetcar's live-tracking schedule, though: real-time
-    # trip_ids are tied to *today's* actual service_id, which can be a
-    # completely different, non-overlapping trip_id range than whatever the
-    # representative Wednesday uses. So this gets its own, separately-anchored
-    # service_id lookup for the literal current date.
-    today_service_ids = active_service_ids(calendar_rows, calendar_dates_rows, today) if streetcar_route_id else set()
-
     # trip_id -> (route_id, direction_id, shape_id) for weekday service only
     trip_info = {}
     trips_weekday_count = Counter()
@@ -367,7 +400,6 @@ def build_dataset(zf, today, streetcar_route_id=None):
     trips_sunday_count = Counter()
     route_shape_votes = defaultdict(Counter)
     route_direction_votes = defaultdict(Counter)
-    streetcar_trip_direction = {}  # trip_id -> direction_id, for streetcar trips actually running today
 
     for row in trips_rows:
         route_id = row.get("route_id")
@@ -389,20 +421,18 @@ def build_dataset(zf, today, streetcar_route_id=None):
             trips_saturday_count[route_id] += 1
         elif service_id in sunday_ids:
             trips_sunday_count[route_id] += 1
-        if route_id == streetcar_route_id and service_id in today_service_ids:
-            streetcar_trip_direction[trip_id] = row.get("direction_id") or "0"
 
-    # Stream stop_times.txt once, only tracking weekday trips (plus today's
-    # actual streetcar trips, tracked separately -- see above).
+    # Stream stop_times.txt once, only tracking weekday trips. Real-time
+    # tracking's own schedule needs (the streetcar plus whichever bus routes
+    # are currently frequent) are extracted separately, below, once routes_out
+    # and headway_minutes are known -- see extract_realtime_schedule().
     trip_bounds = {}  # trip_id -> [min_seq, min_time, max_seq, max_time]
     route_stops = defaultdict(set)
     stop_routes = defaultdict(set)  # stop_id -> set of route_id, for transfer-hub detection
-    streetcar_schedule = defaultdict(list)  # trip_id -> [{stop_sequence, stop_id, scheduled_seconds}], streetcar only
     for row in stream_csv(zf, "stop_times.txt"):
         trip_id = row.get("trip_id")
         info = trip_info.get(trip_id)
-        is_streetcar_today = trip_id in streetcar_trip_direction
-        if info is None and not is_streetcar_today:
+        if info is None:
             continue
         try:
             seq = int(row.get("stop_sequence", ""))
@@ -410,21 +440,17 @@ def build_dataset(zf, today, streetcar_route_id=None):
             continue
         t = gtfs_time_to_seconds(row.get("departure_time") or row.get("arrival_time"))
         stop_id = row.get("stop_id")
-        if info is not None:
-            if stop_id:
-                route_stops[info["route_id"]].add(stop_id)
-                stop_routes[stop_id].add(info["route_id"])
-            bounds = trip_bounds.get(trip_id)
-            if bounds is None:
-                trip_bounds[trip_id] = [seq, t, seq, t]
-            else:
-                if seq < bounds[0]:
-                    bounds[0], bounds[1] = seq, t
-                if seq > bounds[2]:
-                    bounds[2], bounds[3] = seq, t
-        if is_streetcar_today and stop_id and t is not None:
-            streetcar_schedule[trip_id].append(
-                {"stop_sequence": seq, "stop_id": stop_id, "scheduled_seconds": t})
+        if stop_id:
+            route_stops[info["route_id"]].add(stop_id)
+            stop_routes[stop_id].add(info["route_id"])
+        bounds = trip_bounds.get(trip_id)
+        if bounds is None:
+            trip_bounds[trip_id] = [seq, t, seq, t]
+        else:
+            if seq < bounds[0]:
+                bounds[0], bounds[1] = seq, t
+            if seq > bounds[2]:
+                bounds[2], bounds[3] = seq, t
 
     # Aggregate start times + one-way trip durations per route, restricted to
     # each route's dominant direction (a mixed-direction average would be
@@ -591,15 +617,23 @@ def build_dataset(zf, today, streetcar_route_id=None):
     hubs_geojson = {"type": "FeatureCollection", "features": hub_features}
     stops_geojson = {"type": "FeatureCollection", "features": stop_features}
 
-    streetcar_schedule_out = {}
-    for trip_id, stops in streetcar_schedule.items():
-        stops.sort(key=lambda s: s["stop_sequence"])
-        streetcar_schedule_out[trip_id] = {
-            "direction_id": streetcar_trip_direction[trip_id],
-            "stops": stops,
+    # Real-time tracking covers the streetcar plus whichever bus routes are
+    # *currently* frequent (<=15 min headway) -- determined fresh from
+    # routes_out every run, not a hardcoded list, since the frequent set can
+    # change whenever KCATA revises schedules. Only meaningful for kcata
+    # (streetcar_route_id is None for jocounty, which has no RT feed anyway).
+    realtime_schedule = {}
+    if streetcar_route_id:
+        frequent_bus_ids = {
+            r["route_id"] for r in routes_out
+            if r["headway_minutes"] is not None and r["headway_minutes"] <= 15
+            and r["route_id"] != streetcar_route_id
         }
+        tracked_route_ids = {streetcar_route_id} | frequent_bus_ids
+        realtime_schedule = extract_realtime_schedule(
+            zf, trips_rows, calendar_rows, calendar_dates_rows, today, tracked_route_ids)
 
-    return routes_out, geojson, hubs_geojson, stops_geojson, meta, streetcar_schedule_out
+    return routes_out, geojson, hubs_geojson, stops_geojson, meta, realtime_schedule
 
 
 # ---------------------------------------------------------------------------
@@ -741,7 +775,7 @@ def main():
 
     streetcar_route_id = STREETCAR_ROUTE_ID if args.agency == "kcata" else None
     with zipfile.ZipFile(io.BytesIO(content)) as zf:
-        routes_out, geojson, hubs_geojson, stops_geojson, meta, streetcar_schedule = build_dataset(
+        routes_out, geojson, hubs_geojson, stops_geojson, meta, realtime_schedule = build_dataset(
             zf, as_of, streetcar_route_id=streetcar_route_id)
 
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -765,13 +799,14 @@ def main():
     (out_dir / "hubs.geojson").write_text(json.dumps(hubs_geojson), encoding="utf-8")
     (out_dir / "stops.geojson").write_text(json.dumps(stops_geojson), encoding="utf-8")
 
-    if streetcar_route_id:
-        (out_dir / "streetcar_schedule.json").write_text(json.dumps({
+    if realtime_schedule:
+        tracked_ids = sorted({v["route_id"] for v in realtime_schedule.values()}, key=lambda r: (len(r), r))
+        (out_dir / "realtime_schedule.json").write_text(json.dumps({
             "generated_at": now_iso,
-            "route_id": streetcar_route_id,
-            "trips": streetcar_schedule,
+            "tracked_route_ids": tracked_ids,
+            "trips": realtime_schedule,
         }, indent=2), encoding="utf-8")
-        log(f"Wrote streetcar_schedule.json ({len(streetcar_schedule)} trips)")
+        log(f"Wrote realtime_schedule.json ({len(realtime_schedule)} trips across routes {tracked_ids})")
 
     history, trending_up, trending_down, added, discontinued = update_history(
         routes_out, as_of.isoformat(), last_modified, out_dir / "history.json")
