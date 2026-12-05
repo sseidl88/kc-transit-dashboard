@@ -18858,5 +18858,38 @@
     "scheduled_time_local": "2026-12-04T22:43:00-06:00",
     "observed_time_local": "2026-12-04T22:36:09-06:00",
     "delay_minutes": -6.8
+  },
+  {
+    "route_id": "601",
+    "service_date": "20261205",
+    "trip_id": "404775",
+    "direction_id": 0,
+    "stop_id": "1811",
+    "stop_sequence": 8,
+    "scheduled_time_local": "2026-12-05T15:39:00-06:00",
+    "observed_time_local": "2026-12-05T15:40:07-06:00",
+    "delay_minutes": 1.1
+  },
+  {
+    "route_id": "601",
+    "service_date": "20261205",
+    "trip_id": "404777",
+    "direction_id": 0,
+    "stop_id": "1630",
+    "stop_sequence": 1,
+    "scheduled_time_local": "2026-12-05T15:44:00-06:00",
+    "observed_time_local": "2026-12-05T15:40:06-06:00",
+    "delay_minutes": -3.9
+  },
+  {
+    "route_id": "601",
+    "service_date": "20261205",
+    "trip_id": "404776",
+    "direction_id": 0,
+    "stop_id": "1815",
+    "stop_sequence": 4,
+    "scheduled_time_local": "2026-12-05T15:40:00-06:00",
+    "observed_time_local": "2026-12-05T15:40:03-06:00",
+    "delay_minutes": 0.1
   }
 ]
