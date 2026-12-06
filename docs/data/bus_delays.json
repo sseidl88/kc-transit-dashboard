@@ -350,5 +350,27 @@
     "scheduled_time_local": "2026-12-05T20:55:28-06:00",
     "observed_time_local": "2026-12-05T20:46:02-06:00",
     "delay_minutes": -9.4
+  },
+  {
+    "route_id": "3",
+    "service_date": "20261206",
+    "trip_id": "403393",
+    "direction_id": 0,
+    "stop_id": "752019",
+    "stop_sequence": 1,
+    "scheduled_time_local": "2026-12-06T13:44:00-06:00",
+    "observed_time_local": "2026-12-06T13:25:13-06:00",
+    "delay_minutes": -18.8
+  },
+  {
+    "route_id": "31",
+    "service_date": "20261206",
+    "trip_id": "403698",
+    "direction_id": 0,
+    "stop_id": "3100044",
+    "stop_sequence": 1,
+    "scheduled_time_local": "2026-12-06T13:56:00-06:00",
+    "observed_time_local": "2026-12-06T13:25:13-06:00",
+    "delay_minutes": -30.8
   }
 ]
