@@ -29,27 +29,30 @@
     <div class="stat-row" id="stat-row"></div>
   </section>
 
-  <section id="map-section">
-    <h2>Route network</h2>
-    <p class="section-note">Every weekday route drawn from its scheduled shape, colored by how frequently it runs.</p>
+  <div class="mode-tabs" id="mode-tabs" role="tablist">
+    <button class="mode-tab" data-mode="streetcar" role="tab" type="button">Streetcar</button>
+    <button class="mode-tab" data-mode="bus" role="tab" type="button">Bus</button>
+    <button class="mode-tab" data-mode="land" role="tab" type="button">Vacant Land</button>
+    <button class="mode-tab" data-mode="buildings" role="tab" type="button">Vacant Buildings</button>
+  </div>
+  <p class="section-note">
+    Everything below is split by mode — the streetcar and bus networks get their own maps, tools, and
+    tables entirely. A few analyses (transfer hubs, the frequent-network walkshed/density overlays, TOD
+    zones, the transit-need priority ranking, council-district coverage) are genuinely about the *combined*
+    frequent network regardless of mode — those show the same citywide figures under each tab rather than a
+    fabricated mode-specific recount, noted plainly where that applies. Vacant Land and Vacant Buildings are
+    a different kind of thing entirely — a one-time, static look at who owns vacant property citywide —
+    parked in the same tab switcher because that's what was asked for, not because they're related to
+    transit tracking.
+  </p>
+
+  <div class="mode-panel" data-mode-panel="streetcar">
+  <section id="streetcar-map-section">
+    <h2>Streetcar route network</h2>
+    <p class="section-note">The KC Streetcar's scheduled shape — one line, always frequent.</p>
     <div class="map-controls">
-      <div class="route-filter">
-        <button class="route-filter-btn" id="route-filter-toggle" type="button" aria-expanded="false">
-          Routes: <span id="route-filter-summary">All</span> ▾
-        </button>
-        <div class="route-filter-panel" id="route-filter-panel" hidden>
-          <input class="search-input" id="route-filter-search" type="search" placeholder="Search routes…" style="max-width:none; margin-bottom:0.5rem">
-          <div class="route-filter-actions">
-            <button type="button" data-action="all">All</button>
-            <button type="button" data-action="none">None</button>
-            <button type="button" data-action="streetcar">Streetcar only</button>
-          </div>
-          <div class="route-filter-list" id="route-filter-list"></div>
-        </div>
-      </div>
-      <label><input type="checkbox" id="frequent-only-toggle"> Frequent network only (≤15 min)</label>
       <label class="map-overlay-picker">Overlay:
-        <select id="overlay-select">
+        <select id="streetcar-overlay-select">
           <option value="none">None</option>
           <option value="hubs">Transfer hubs (3+ routes)</option>
           <option value="walkshed">Frequent-network walkshed (¼ mi)</option>
@@ -57,25 +60,26 @@
           <option value="tod">TOD opportunity zones (exclusionary zoning near frequent transit)</option>
         </select>
       </label>
-      <label><input type="checkbox" id="studies-toggle"> Show proposed extensions (under study)</label>
-      <label><input type="checkbox" id="historic-toggle"> Show 1952 streetcar network</label>
-      <button class="theme-toggle" id="slider-toggle" type="button">Compare 1952 ↔ Today</button>
+      <label><input type="checkbox" id="streetcar-studies-toggle"> Show proposed extensions (under study)</label>
+      <label><input type="checkbox" id="streetcar-historic-toggle"> Show 1952 streetcar network</label>
+      <button class="theme-toggle" id="streetcar-slider-toggle" type="button">Compare 1952 ↔ Today</button>
     </div>
-    <div id="map"></div>
-    <p class="section-note" id="slider-hint" style="display:none; margin-top:0.4rem">
+    <div id="streetcar-map" class="main-map"></div>
+    <p class="section-note" id="streetcar-slider-hint" style="display:none; margin-top:0.4rem">
       Drag the vertical line — 1952's network on the left, today's on the right. Both shown as plain lines
       here (no frequency coloring) so the comparison itself stays the focus.
     </p>
-    <div class="legend-row" id="legend-row"></div>
-    <p class="section-note" id="walkshed-note" style="display:none; margin-top:0.5rem">
+    <div class="legend-row" id="streetcar-legend-row"></div>
+    <p class="section-note" id="streetcar-walkshed-note" style="display:none; margin-top:0.5rem">
       Shaded circles approximate a quarter-mile walk from any stop on a ≤15-min route — a rough
       "frequent-network walkshed," not a true street-network isochrone. Gaps in the shading are the
-      closest thing here to a transit-desert map.
+      closest thing here to a transit-desert map. This reflects the combined bus+streetcar frequent
+      network, not the streetcar alone.
     </p>
-    <p class="section-note" id="tod-note" style="margin-top:0.5rem"></p>
+    <p class="section-note" id="streetcar-tod-note" style="margin-top:0.5rem"></p>
   </section>
 
-  <section id="design-section">
+  <section id="streetcar-design-section">
     <h2>Design your own extension</h2>
     <p class="section-note">
       Click the map above to sketch a hypothetical route — it snaps to real streets, then estimates
@@ -99,40 +103,23 @@
     <div id="design-comparison"></div>
   </section>
 
-  <section id="trip-section">
-    <h2>How much longer does the bus actually take?</h2>
+  <section id="streetcar-trip-section">
+    <h2>How much longer does the streetcar actually take?</h2>
     <p class="section-note">
-      Click two points on the map above — a start and an end — to compare estimated transit time against
-      driving. Transit time is walk-to-stop + average wait (half the route's headway) + ride + walk-from-stop,
-      using each route's own scheduled speed; driving comes from OSRM. This only considers a single
-      <strong>direct</strong> route with no transfer — if nothing serves both points within a half-mile walk,
-      it says so rather than guessing at a transfer. A real trip planner this is not; a rough sense of the
-      gap, it is.
+      Click two points on the map above — a start and an end — to compare estimated transit time via the
+      streetcar against driving. Transit time is walk-to-stop + average wait (half the headway) + ride +
+      walk-from-stop; driving comes from OSRM. Only the streetcar is considered here — if it doesn't reach
+      both points within a half-mile walk, it says so rather than guessing at a transfer to a bus route.
     </p>
     <div class="design-controls">
-      <button class="theme-toggle" id="trip-toggle" type="button">Start comparing on the map above</button>
-      <button class="theme-toggle" id="trip-clear" type="button" disabled>Clear</button>
-      <span class="design-hint" id="trip-hint"></span>
+      <button class="theme-toggle" id="streetcar-trip-toggle" type="button">Start comparing on the map above</button>
+      <button class="theme-toggle" id="streetcar-trip-clear" type="button" disabled>Clear</button>
+      <span class="design-hint" id="streetcar-trip-hint"></span>
     </div>
-    <div class="stat-row" id="trip-stats" style="display:none"></div>
-    <p class="section-note" id="trip-detail"></p>
+    <div class="stat-row" id="streetcar-trip-stats" style="display:none"></div>
+    <p class="section-note" id="streetcar-trip-detail"></p>
   </section>
 
-  <div class="mode-tabs" id="mode-tabs" role="tablist">
-    <button class="mode-tab" data-mode="streetcar" role="tab" type="button">Streetcar</button>
-    <button class="mode-tab" data-mode="bus" role="tab" type="button">Bus</button>
-    <button class="mode-tab" data-mode="land" role="tab" type="button">Vacant Land</button>
-    <button class="mode-tab" data-mode="buildings" role="tab" type="button">Vacant Buildings</button>
-  </div>
-  <p class="section-note">
-    Live tracking, on-time estimates, and delay trends are split by mode since they're genuinely different
-    networks (one streetcar line vs. several bus routes) — the map, design tool, trip-time comparison, and
-    route tables above cover both together, same as before. Vacant Land and Vacant Buildings are a different
-    kind of thing entirely — a one-time, static look at who owns vacant property citywide — parked in the
-    same tab switcher because that's what was asked for, not because they're related to transit tracking.
-  </p>
-
-  <div class="mode-panel" data-mode-panel="streetcar">
   <section id="streetcar-live-section">
     <h2>Where's the streetcar right now? <span class="live-badge">Live</span></h2>
     <p class="section-note">
@@ -272,9 +259,227 @@
       </div>
     </div>
   </section>
+
+  <section id="streetcar-need-section" style="display:none">
+    <h2>Where should KC invest next?</h2>
+    <p class="section-note">
+      Bus fares returned June 1, 2026 after roughly six years free — so where the service actually shows up
+      matters more than ever. A block group is flagged <strong>priority</strong> here if it's both above the
+      median share of car-free households <em>and</em> more than half a mile from the frequent (≤15 min)
+      network — a plain, explainable rule, not a hidden weighted score. This reflects the <strong>combined
+      bus+streetcar</strong> frequent network, not the streetcar alone — a true streetcar-only version of this
+      analysis would need to re-run the underlying Census household-vehicle data with just streetcar stops as
+      the reference network, which isn't available pre-computed. Population and vehicle-access figures are
+      2022 Census ACS data for Jackson &amp; Clay counties (MO) and Wyandotte county (KS).
+    </p>
+    <div class="stat-row" id="streetcar-need-stats"></div>
+    <h3 class="subhead">Do the corridors under study match the need?</h3>
+    <p class="section-note">
+      For each corridor above, the share of its own block groups that are priority zones, compared to the
+      citywide rate. Not a verdict on why a corridor was chosen — plenty of good reasons (ridership, economic
+      development, cost, connectivity) aren't captured by this metric — just what the need data alone says.
+    </p>
+    <div class="table-card">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Corridor</th>
+            <th class="num">Priority block groups</th>
+            <th class="num">Priority rate</th>
+            <th>Vs. citywide rate</th>
+          </tr>
+        </thead>
+        <tbody id="streetcar-need-corridor-tbody"></tbody>
+      </table>
+    </div>
+    <h3 class="subhead">Top priority areas citywide</h3>
+    <div class="table-card" style="margin-top:0.6rem">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th class="num">Population</th>
+            <th class="num">Car-free households</th>
+            <th class="num">Distance to frequent network</th>
+          </tr>
+        </thead>
+        <tbody id="streetcar-need-top-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="streetcar-district-section" style="display:none">
+    <h2>Frequent-network access by council district</h2>
+    <p class="section-note">
+      Kansas City, MO's 6 council districts only — Johnson County Transit's service area falls outside
+      them. Reflects the combined bus+streetcar frequent network, not the streetcar alone. Boundaries from
+      <a href="https://data.kcmo.org/GIS/City-Council-Districts-Shapefile-Effective-2023/5qar-bf4m" target="_blank" rel="noopener">Open Data KC</a>.
+    </p>
+    <div class="table-card">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>District</th>
+            <th class="num">Frequent-network stops</th>
+            <th class="num">All stops</th>
+            <th class="num">Share frequent</th>
+          </tr>
+        </thead>
+        <tbody id="streetcar-district-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="streetcar-trending-section">
+    <h2>What changed since our last check</h2>
+    <p class="section-note">
+      KCATA revises schedules a few times a year, not daily — most days this will be empty.
+      It only fills in when a real schedule change is detected in the feed.
+    </p>
+    <div class="trend-cols" id="streetcar-trend-cols-daily">
+      <div class="trend-col">
+        <h3>Service increased</h3>
+        <div id="streetcar-trend-up"></div>
+      </div>
+      <div class="trend-col">
+        <h3>Service decreased</h3>
+        <div id="streetcar-trend-down"></div>
+      </div>
+    </div>
+    <div class="trend-cols" id="streetcar-trend-cols-daily-addrem" style="margin-top:0.75rem"></div>
+  </section>
+
+  <section id="streetcar-historical-section" style="display:none">
+    <h2 id="streetcar-historical-heading">Network change: then vs. now</h2>
+    <p class="section-note" id="streetcar-historical-note"></p>
+    <div class="stat-row" id="streetcar-historical-stats"></div>
+    <div class="trend-cols" style="margin-top:0.9rem">
+      <div class="trend-col">
+        <h3>Added since then</h3>
+        <div id="streetcar-historical-added"></div>
+      </div>
+      <div class="trend-col">
+        <h3>Discontinued since then</h3>
+        <div id="streetcar-historical-discontinued"></div>
+      </div>
+    </div>
+    <div class="trend-cols" style="margin-top:0.75rem">
+      <div class="trend-col">
+        <h3>Frequency increased</h3>
+        <div id="streetcar-historical-up"></div>
+      </div>
+      <div class="trend-col">
+        <h3>Frequency decreased</h3>
+        <div id="streetcar-historical-down"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="streetcar-equity-section">
+    <h2>Weekday vs. weekend service</h2>
+    <p class="section-note">
+      The streetcar is one route, so this table has one row — shown for consistency, not because a single
+      route can reveal much about an equity gap. The bus tab's version is where this analysis actually says
+      something.
+    </p>
+    <div class="stat-row" id="streetcar-equity-stats"></div>
+    <div class="table-card" style="margin-top:0.9rem">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th class="num">Weekday trips</th>
+            <th class="num">Saturday trips</th>
+            <th class="num">Sunday trips</th>
+            <th class="num">Weekend/weekday ratio</th>
+          </tr>
+        </thead>
+        <tbody id="streetcar-equity-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="streetcar-table-section">
+    <h2>Streetcar route detail</h2>
+    <p class="section-note">Click a column header to sort.</p>
+    <div class="table-card">
+      <table class="routes" id="streetcar-routes-table">
+        <thead>
+          <tr>
+            <th data-key="route_short_name">Route</th>
+            <th data-key="route_long_name">Name</th>
+            <th data-key="agency">Agency</th>
+            <th data-key="route_type">Type</th>
+            <th class="num" data-key="trips_weekday">Weekday trips</th>
+            <th class="num" data-key="headway_minutes">Headway (min)</th>
+            <th data-key="span_start">Span</th>
+            <th class="num" data-key="stop_count">Stops</th>
+            <th class="num" data-key="route_length_miles">Length (mi)</th>
+          </tr>
+        </thead>
+        <tbody id="streetcar-routes-tbody"></tbody>
+      </table>
+    </div>
+  </section>
   </div>
 
   <div class="mode-panel" data-mode-panel="bus" style="display:none">
+  <section id="bus-map-section">
+    <h2>Bus route network</h2>
+    <p class="section-note">Every weekday bus route drawn from its scheduled shape, colored by how frequently it runs.</p>
+    <div class="map-controls">
+      <div class="route-filter">
+        <button class="route-filter-btn" id="bus-route-filter-toggle" type="button" aria-expanded="false">
+          Routes: <span id="bus-route-filter-summary">All</span> ▾
+        </button>
+        <div class="route-filter-panel" id="bus-route-filter-panel" hidden>
+          <input class="search-input" id="bus-route-filter-search" type="search" placeholder="Search routes…" style="max-width:none; margin-bottom:0.5rem">
+          <div class="route-filter-actions">
+            <button type="button" data-action="all">All</button>
+            <button type="button" data-action="none">None</button>
+          </div>
+          <div class="route-filter-list" id="bus-route-filter-list"></div>
+        </div>
+      </div>
+      <label><input type="checkbox" id="bus-frequent-only-toggle"> Frequent network only (≤15 min)</label>
+      <label class="map-overlay-picker">Overlay:
+        <select id="bus-overlay-select">
+          <option value="none">None</option>
+          <option value="hubs">Transfer hubs (3+ routes)</option>
+          <option value="walkshed">Frequent-network walkshed (¼ mi)</option>
+          <option value="density">Stop density</option>
+          <option value="tod">TOD opportunity zones (exclusionary zoning near frequent transit)</option>
+        </select>
+      </label>
+    </div>
+    <div id="bus-map" class="main-map"></div>
+    <div class="legend-row" id="bus-legend-row"></div>
+    <p class="section-note" id="bus-walkshed-note" style="display:none; margin-top:0.5rem">
+      Shaded circles approximate a quarter-mile walk from any stop on a ≤15-min route — a rough
+      "frequent-network walkshed," not a true street-network isochrone. This reflects the combined
+      bus+streetcar frequent network, not bus routes alone.
+    </p>
+    <p class="section-note" id="bus-tod-note" style="margin-top:0.5rem"></p>
+  </section>
+
+  <section id="bus-trip-section">
+    <h2>How much longer does the bus actually take?</h2>
+    <p class="section-note">
+      Click two points on the map above — a start and an end — to compare estimated transit time via a bus
+      route against driving. Transit time is walk-to-stop + average wait (half the route's headway) + ride +
+      walk-from-stop, using each route's own scheduled speed; driving comes from OSRM. Only bus routes are
+      considered here — if nothing serves both points within a half-mile walk, it says so rather than
+      guessing at a transfer. A real trip planner this is not; a rough sense of the gap, it is.
+    </p>
+    <div class="design-controls">
+      <button class="theme-toggle" id="bus-trip-toggle" type="button">Start comparing on the map above</button>
+      <button class="theme-toggle" id="bus-trip-clear" type="button" disabled>Clear</button>
+      <span class="design-hint" id="bus-trip-hint"></span>
+    </div>
+    <div class="stat-row" id="bus-trip-stats" style="display:none"></div>
+    <p class="section-note" id="bus-trip-detail"></p>
+  </section>
+
   <section id="bus-live-section">
     <h2>Where are the frequent buses right now? <span class="live-badge">Live</span></h2>
     <p class="section-note">
@@ -331,6 +536,177 @@
     <h4 class="chart-title">Average delay by day</h4>
     <div id="bus-day-chart"></div>
   </section>
+
+  <section id="bus-need-section" style="display:none">
+    <h2>Where should KC invest next?</h2>
+    <p class="section-note">
+      Bus fares returned June 1, 2026 after roughly six years free — so where the service actually shows up
+      matters more than ever. A block group is flagged <strong>priority</strong> here if it's both above the
+      median share of car-free households <em>and</em> more than half a mile from the frequent (≤15 min)
+      network — a plain, explainable rule, not a hidden weighted score. This reflects the <strong>combined
+      bus+streetcar</strong> frequent network, not bus routes alone — a true bus-only version of this analysis
+      would need to re-run the underlying Census household-vehicle data with just bus stops as the reference
+      network, which isn't available pre-computed. Population and vehicle-access figures are 2022 Census ACS
+      data for Jackson &amp; Clay counties (MO) and Wyandotte county (KS).
+    </p>
+    <div class="stat-row" id="bus-need-stats"></div>
+    <h3 class="subhead">Do the corridors under study match the need?</h3>
+    <p class="section-note">
+      For each corridor under study by KCATA/KC Streetcar Authority, the share of its own block groups that
+      are priority zones, compared to the citywide rate.
+    </p>
+    <div class="table-card">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Corridor</th>
+            <th class="num">Priority block groups</th>
+            <th class="num">Priority rate</th>
+            <th>Vs. citywide rate</th>
+          </tr>
+        </thead>
+        <tbody id="bus-need-corridor-tbody"></tbody>
+      </table>
+    </div>
+    <h3 class="subhead">Top priority areas citywide</h3>
+    <div class="table-card" style="margin-top:0.6rem">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th class="num">Population</th>
+            <th class="num">Car-free households</th>
+            <th class="num">Distance to frequent network</th>
+          </tr>
+        </thead>
+        <tbody id="bus-need-top-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="bus-district-section" style="display:none">
+    <h2>Frequent-network access by council district</h2>
+    <p class="section-note">
+      Kansas City, MO's 6 council districts only — Johnson County Transit's service area falls outside
+      them. Reflects the combined bus+streetcar frequent network, not bus routes alone. Boundaries from
+      <a href="https://data.kcmo.org/GIS/City-Council-Districts-Shapefile-Effective-2023/5qar-bf4m" target="_blank" rel="noopener">Open Data KC</a>.
+    </p>
+    <div class="table-card">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>District</th>
+            <th class="num">Frequent-network stops</th>
+            <th class="num">All stops</th>
+            <th class="num">Share frequent</th>
+          </tr>
+        </thead>
+        <tbody id="bus-district-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="bus-trending-section">
+    <h2>What changed since our last check</h2>
+    <p class="section-note">
+      KCATA revises schedules a few times a year, not daily — most days this will be empty.
+      It only fills in when a real schedule change is detected in the feed.
+    </p>
+    <div class="trend-cols" id="bus-trend-cols-daily">
+      <div class="trend-col">
+        <h3>Service increased</h3>
+        <div id="bus-trend-up"></div>
+      </div>
+      <div class="trend-col">
+        <h3>Service decreased</h3>
+        <div id="bus-trend-down"></div>
+      </div>
+    </div>
+    <div class="trend-cols" id="bus-trend-cols-daily-addrem" style="margin-top:0.75rem"></div>
+  </section>
+
+  <section id="bus-historical-section" style="display:none">
+    <h2 id="bus-historical-heading">Network change: then vs. now</h2>
+    <p class="section-note" id="bus-historical-note"></p>
+    <div class="stat-row" id="bus-historical-stats"></div>
+    <div class="trend-cols" style="margin-top:0.9rem">
+      <div class="trend-col">
+        <h3>Added since then</h3>
+        <div id="bus-historical-added"></div>
+      </div>
+      <div class="trend-col">
+        <h3>Discontinued since then</h3>
+        <div id="bus-historical-discontinued"></div>
+      </div>
+    </div>
+    <div class="trend-cols" style="margin-top:0.75rem">
+      <div class="trend-col">
+        <h3>Frequency increased</h3>
+        <div id="bus-historical-up"></div>
+      </div>
+      <div class="trend-col">
+        <h3>Frequency decreased</h3>
+        <div id="bus-historical-down"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bus-equity-section">
+    <h2>Weekday vs. weekend service</h2>
+    <p class="section-note">
+      Bus routes with solid weekday service but little or no weekend coverage — a common transit-equity gap
+      for anyone whose schedule doesn't match a 9-to-5 commute.
+    </p>
+    <div class="stat-row" id="bus-equity-stats"></div>
+    <div class="table-card" style="margin-top:0.9rem">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th class="num">Weekday trips</th>
+            <th class="num">Saturday trips</th>
+            <th class="num">Sunday trips</th>
+            <th class="num">Weekend/weekday ratio</th>
+          </tr>
+        </thead>
+        <tbody id="bus-equity-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="bus-table-section">
+    <h2>All bus routes</h2>
+    <p class="section-note">Click a column header to sort.</p>
+    <input class="search-input" id="bus-route-search" type="search" placeholder="Filter by route number or name…">
+    <div class="table-card">
+      <table class="routes" id="bus-routes-table">
+        <thead>
+          <tr>
+            <th data-key="route_short_name">Route</th>
+            <th data-key="route_long_name">Name</th>
+            <th data-key="agency">Agency</th>
+            <th data-key="route_type">Type</th>
+            <th class="num" data-key="trips_weekday">Weekday trips</th>
+            <th class="num" data-key="headway_minutes">Headway (min)</th>
+            <th data-key="span_start">Span</th>
+            <th class="num" data-key="stop_count">Stops</th>
+            <th class="num" data-key="route_length_miles">Length (mi)</th>
+          </tr>
+        </thead>
+        <tbody id="bus-routes-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="bus-compare-section">
+    <h2>Compare two routes</h2>
+    <p class="section-note">Same idea as a player comparison — pick two bus routes and see how their scheduled service stacks up.</p>
+    <div class="compare-picker">
+      <select id="bus-route-a"></select>
+      <select id="bus-route-b"></select>
+    </div>
+    <div class="compare-grid" id="bus-compare-grid"></div>
+  </section>
   </div>
 
   <div class="mode-panel" data-mode-panel="land" style="display:none">
@@ -386,176 +762,6 @@
     </div>
   </section>
   </div>
-
-  <section id="need-section" style="display:none">
-    <h2>Where should KC invest next?</h2>
-    <p class="section-note">
-      Bus fares returned June 1, 2026 after roughly six years free — so where the service actually shows up
-      matters more than ever. A block group is flagged <strong>priority</strong> here if it's both above the
-      median share of car-free households <em>and</em> more than half a mile from the frequent (≤15 min)
-      network — a plain, explainable rule, not a hidden weighted score. Population and vehicle-access figures
-      are 2022 Census ACS data for Jackson &amp; Clay counties (MO) and Wyandotte county (KS) — the same
-      three-county footprint used for the study corridors above, not the full two-agency service area.
-    </p>
-    <div class="stat-row" id="need-stats"></div>
-    <h3 class="subhead">Do the corridors under study match the need?</h3>
-    <p class="section-note">
-      For each corridor above, the share of its own block groups that are priority zones, compared to the
-      citywide rate. Not a verdict on why a corridor was chosen — plenty of good reasons (ridership, economic
-      development, cost, connectivity) aren't captured by this metric — just what the need data alone says.
-    </p>
-    <div class="table-card">
-      <table class="routes">
-        <thead>
-          <tr>
-            <th>Corridor</th>
-            <th class="num">Priority block groups</th>
-            <th class="num">Priority rate</th>
-            <th>Vs. citywide rate</th>
-          </tr>
-        </thead>
-        <tbody id="need-corridor-tbody"></tbody>
-      </table>
-    </div>
-    <h3 class="subhead">Top priority areas citywide</h3>
-    <div class="table-card" style="margin-top:0.6rem">
-      <table class="routes">
-        <thead>
-          <tr>
-            <th>Area</th>
-            <th class="num">Population</th>
-            <th class="num">Car-free households</th>
-            <th class="num">Distance to frequent network</th>
-          </tr>
-        </thead>
-        <tbody id="need-top-tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="district-section" style="display:none">
-    <h2>Frequent-network access by council district</h2>
-    <p class="section-note">
-      Kansas City, MO's 6 council districts only — Johnson County Transit's service area falls outside
-      them, so this table is necessarily KCMO-scoped, not full-region. Boundaries from
-      <a href="https://data.kcmo.org/GIS/City-Council-Districts-Shapefile-Effective-2023/5qar-bf4m" target="_blank" rel="noopener">Open Data KC</a>.
-    </p>
-    <div class="table-card">
-      <table class="routes">
-        <thead>
-          <tr>
-            <th>District</th>
-            <th class="num">Frequent-network stops</th>
-            <th class="num">All stops</th>
-            <th class="num">Share frequent</th>
-          </tr>
-        </thead>
-        <tbody id="district-tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="trending-section">
-    <h2>What changed since our last check</h2>
-    <p class="section-note">
-      KCATA revises schedules a few times a year, not daily — most days this will be empty.
-      It only fills in when a real schedule change is detected in the feed.
-    </p>
-    <div class="trend-cols" id="trend-cols-daily">
-      <div class="trend-col">
-        <h3>Service increased</h3>
-        <div id="trend-up"></div>
-      </div>
-      <div class="trend-col">
-        <h3>Service decreased</h3>
-        <div id="trend-down"></div>
-      </div>
-    </div>
-    <div class="trend-cols" id="trend-cols-daily-addrem" style="margin-top:0.75rem"></div>
-  </section>
-
-  <section id="historical-section" style="display:none">
-    <h2 id="historical-heading">Network change: then vs. now</h2>
-    <p class="section-note" id="historical-note"></p>
-    <div class="stat-row" id="historical-stats"></div>
-    <div class="trend-cols" style="margin-top:0.9rem">
-      <div class="trend-col">
-        <h3>Added since then</h3>
-        <div id="historical-added"></div>
-      </div>
-      <div class="trend-col">
-        <h3>Discontinued since then</h3>
-        <div id="historical-discontinued"></div>
-      </div>
-    </div>
-    <div class="trend-cols" style="margin-top:0.75rem">
-      <div class="trend-col">
-        <h3>Frequency increased</h3>
-        <div id="historical-up"></div>
-      </div>
-      <div class="trend-col">
-        <h3>Frequency decreased</h3>
-        <div id="historical-down"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="equity-section">
-    <h2>Weekday vs. weekend service</h2>
-    <p class="section-note">
-      Routes with solid weekday service but little or no weekend coverage — a common transit-equity gap
-      for anyone whose schedule doesn't match a 9-to-5 commute.
-    </p>
-    <div class="stat-row" id="equity-stats"></div>
-    <div class="table-card" style="margin-top:0.9rem">
-      <table class="routes">
-        <thead>
-          <tr>
-            <th>Route</th>
-            <th class="num">Weekday trips</th>
-            <th class="num">Saturday trips</th>
-            <th class="num">Sunday trips</th>
-            <th class="num">Weekend/weekday ratio</th>
-          </tr>
-        </thead>
-        <tbody id="equity-tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="table-section">
-    <h2>All routes</h2>
-    <p class="section-note">Click a column header to sort.</p>
-    <input class="search-input" id="route-search" type="search" placeholder="Filter by route number or name…">
-    <div class="table-card">
-      <table class="routes" id="routes-table">
-        <thead>
-          <tr>
-            <th data-key="route_short_name">Route</th>
-            <th data-key="route_long_name">Name</th>
-            <th data-key="agency">Agency</th>
-            <th data-key="route_type">Type</th>
-            <th class="num" data-key="trips_weekday">Weekday trips</th>
-            <th class="num" data-key="headway_minutes">Headway (min)</th>
-            <th data-key="span_start">Span</th>
-            <th class="num" data-key="stop_count">Stops</th>
-            <th class="num" data-key="route_length_miles">Length (mi)</th>
-          </tr>
-        </thead>
-        <tbody id="routes-tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="compare-section">
-    <h2>Compare two routes</h2>
-    <p class="section-note">Same idea as a player comparison — pick two routes and see how their scheduled service stacks up.</p>
-    <div class="compare-picker">
-      <select id="route-a"></select>
-      <select id="route-b"></select>
-    </div>
-    <div class="compare-grid" id="compare-grid"></div>
-  </section>
 
   <footer>
     <p>
@@ -668,19 +874,31 @@ function renderStats(routes, metas) {
   document.getElementById("updated-line").textContent = `Last pulled ${updated}`;
 }
 
-function renderLegend() {
-  document.getElementById("legend-row").innerHTML = FREQ_LEGEND.map(t => `
+function renderLegend(mode) {
+  document.getElementById(`${mode}-legend-row`).innerHTML = FREQ_LEGEND.map(t => `
     <span class="swatch"><i style="background:${t.color}"></i>${t.label}</span>
   `).join("");
 }
 
 const FREQUENT_MAX_HEADWAY = 15;
-let leafletMap, routeLayer, hubLayer, walkshedLayer, densityLayer, routeGeojson;
 
-// null = every route shown (the common case); otherwise a Set of "agency_id:route_id".
-let selectedRouteKeys = null;
+// Streetcar and bus each get their own fully independent Leaflet instance
+// and layer set -- not two views of one shared map -- per the site's mode
+// split. hubLayer/walkshedLayer/densityLayer/todLayer reuse the exact same
+// citywide GeoJSON under both tabs (transfer hubs, the frequent-network
+// walkshed, TOD zones): those genuinely measure the *combined* bus+streetcar
+// network, and recomputing them per mode would need re-running the Census
+// pipeline with a mode-restricted stop set, which isn't available
+// pre-built -- stated plainly in each tab's own copy rather than faking a
+// mode-specific number. Only the route *lines* drawn and the route-filter/
+// frequent-only controls are actually mode-specific.
+const mapState = {
+  streetcar: { map: null, routeLayer: null, hubLayer: null, walkshedLayer: null, densityLayer: null, todLayer: null, routeGeojson: null, selectedRouteKeys: null },
+  bus: { map: null, routeLayer: null, hubLayer: null, walkshedLayer: null, densityLayer: null, todLayer: null, routeGeojson: null, selectedRouteKeys: null },
+};
 
 function featureUid(p) { return `${p.agency_id}:${p.route_id}`; }
+function isStreetcarFeature(p) { return p.route_id === STREETCAR_ROUTE_ID && p.agency_id === "kcata"; }
 
 // Thinner lines for infrequent routes, thicker for frequent ones — a visual
 // hierarchy so ~39 same-weight overlapping lines don't all compete equally
@@ -692,13 +910,16 @@ function weightForHeadway(headwayMinutes) {
   return 2;
 }
 
-function buildRouteLayer(geojson, frequentOnly) {
-  if (routeLayer) leafletMap.removeLayer(routeLayer);
-  routeLayer = L.geoJSON(geojson, {
+function buildRouteLayer(mode, geojson, frequentOnly) {
+  const state = mapState[mode];
+  if (state.routeLayer) state.map.removeLayer(state.routeLayer);
+  state.routeLayer = L.geoJSON(geojson, {
     filter: (feature) => {
       const p = feature.properties;
+      if (mode === "streetcar" && !isStreetcarFeature(p)) return false;
+      if (mode === "bus" && isStreetcarFeature(p)) return false;
       if (frequentOnly && (p.headway_minutes ?? Infinity) > FREQUENT_MAX_HEADWAY) return false;
-      if (selectedRouteKeys && !selectedRouteKeys.has(featureUid(p))) return false;
+      if (state.selectedRouteKeys && !state.selectedRouteKeys.has(featureUid(p))) return false;
       return true;
     },
     style: (feature) => ({
@@ -722,11 +943,11 @@ function buildRouteLayer(geojson, frequentOnly) {
       lyr.on("mouseover", () => lyr.setStyle({ weight: baseWeight + 3, opacity: 1 }));
       lyr.on("mouseout", () => lyr.setStyle({ weight: baseWeight, opacity: 0.6 }));
     },
-  }).addTo(leafletMap);
+  }).addTo(state.map);
 }
 
-function buildHubLayer(hubsGeojson) {
-  hubLayer = L.layerGroup();
+function buildHubLayer(mode, hubsGeojson) {
+  const layer = L.layerGroup();
   for (const f of (hubsGeojson.features || [])) {
     const p = f.properties;
     const [lon, lat] = f.geometry.coordinates;
@@ -738,16 +959,17 @@ function buildHubLayer(hubsGeojson) {
       fillOpacity: 0.85,
     }).bindPopup(
       `<b>${p.stop_name}</b><br><span class="hub-routes">${p.agency ? p.agency + " — " : ""}${p.route_count} routes: ${p.routes.join(", ")}</span>`
-    ).addTo(hubLayer);
+    ).addTo(layer);
   }
+  mapState[mode].hubLayer = layer;
 }
 
 // Quarter-mile (~400m) circle around every stop on a frequent (<=15 min)
 // route. No street-network isochrone or real GIS lib involved — this is a
 // deliberately rough "walkshed" approximation. Where the shading DOESN'T
 // overlap is the closest thing here to a transit-desert map.
-function buildWalkshedLayer(stopsGeojson) {
-  walkshedLayer = L.layerGroup();
+function buildWalkshedLayer(mode, stopsGeojson) {
+  const layer = L.layerGroup();
   for (const f of (stopsGeojson.features || [])) {
     if (!f.properties.frequent) continue;
     const [lon, lat] = f.geometry.coordinates;
@@ -758,14 +980,15 @@ function buildWalkshedLayer(stopsGeojson) {
       fillOpacity: 0.12,
       renderer: L.canvas(),
       interactive: false,
-    }).addTo(walkshedLayer);
+    }).addTo(layer);
   }
+  mapState[mode].walkshedLayer = layer;
 }
 
 // All weekday stops as small low-opacity dots — a cheap density visualization
 // (denser overlap reads darker) without a real heatmap plugin.
-function buildDensityLayer(stopsGeojson) {
-  densityLayer = L.layerGroup();
+function buildDensityLayer(mode, stopsGeojson) {
+  const layer = L.layerGroup();
   for (const f of (stopsGeojson.features || [])) {
     const [lon, lat] = f.geometry.coordinates;
     L.circleMarker([lat, lon], {
@@ -775,8 +998,9 @@ function buildDensityLayer(stopsGeojson) {
       fillOpacity: 0.25,
       renderer: L.canvas(),
       interactive: false,
-    }).addTo(densityLayer);
+    }).addTo(layer);
   }
+  mapState[mode].densityLayer = layer;
 }
 
 // Parcels zoned for single-family-only development (KC's own R-80/R-20/R-10/
@@ -785,10 +1009,8 @@ function buildDensityLayer(stopsGeojson) {
 // frequent (<=15 min) stop — the classic "zoned against the transit
 // investment already there" TOD-opportunity pattern. Real Open Data KC
 // parcel geometry, fetched once (zoning changes rarely).
-let todLayer;
-
-function buildTodLayer(todGeojson) {
-  todLayer = L.geoJSON(todGeojson, {
+function buildTodLayer(mode, todGeojson) {
+  mapState[mode].todLayer = L.geoJSON(todGeojson, {
     style: () => ({
       color: "#1baf7a",
       weight: 1.5,
@@ -820,12 +1042,18 @@ let sliderMode = false;
 let sliderTodayLayer, sliderHistoricLayer, sliderDividerEl, sliderLabelEls = [];
 let historicGeojsonData = null;
 
+// Slider, studies, and historic-network overlays are streetcar-only (the
+// 1952 network, future extension studies, and this comparison all only
+// make sense for the one mode that has a historic/future streetcar story),
+// so these always operate on mapState.streetcar specifically rather than
+// taking a mode parameter.
 function onSliderPointerMove(e) {
-  const rect = leafletMap.getContainer().getBoundingClientRect();
+  const map = mapState.streetcar.map;
+  const rect = map.getContainer().getBoundingClientRect();
   const pct = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width) * 100));
   sliderDividerEl.style.left = pct + "%";
-  leafletMap.getPane("sliderHistoricPane").style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-  leafletMap.getPane("sliderTodayPane").style.clipPath = `inset(0 0 0 ${pct}%)`;
+  map.getPane("sliderHistoricPane").style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+  map.getPane("sliderTodayPane").style.clipPath = `inset(0 0 0 ${pct}%)`;
 }
 function onSliderPointerDown(e) {
   e.preventDefault();
@@ -836,9 +1064,10 @@ function onSliderPointerUp() {
 }
 
 function applySliderPaneSize() {
-  const size = leafletMap.getSize(); // {x, y} in pixels -- see enterSliderMode() for why not "100%"
+  const map = mapState.streetcar.map;
+  const size = map.getSize(); // {x, y} in pixels -- see enterSliderMode() for why not "100%"
   for (const name of ["sliderTodayPane", "sliderHistoricPane"]) {
-    const pane = leafletMap.getPane(name);
+    const pane = map.getPane(name);
     if (!pane) continue;
     pane.style.width = size.x + "px";
     pane.style.height = size.y + "px";
@@ -846,23 +1075,25 @@ function applySliderPaneSize() {
 }
 
 function enterSliderMode() {
-  if (!historicGeojsonData || !routeGeojson) return;
-  const container = leafletMap.getContainer();
+  const state = mapState.streetcar;
+  if (!historicGeojsonData || !state.routeGeojson) return;
+  const map = state.map;
+  const container = map.getContainer();
 
   // Clear away anything that would visually compete with the two comparison
   // layers -- this mode is meant to isolate the comparison, not add a 5th
   // thing on top of it.
-  if (routeLayer) leafletMap.removeLayer(routeLayer);
-  if (studiesLayer) leafletMap.removeLayer(studiesLayer);
-  if (historicLayer) leafletMap.removeLayer(historicLayer);
-  for (const layer of [hubLayer, walkshedLayer, densityLayer, todLayer]) {
-    if (layer) leafletMap.removeLayer(layer);
+  if (state.routeLayer) map.removeLayer(state.routeLayer);
+  if (studiesLayer) map.removeLayer(studiesLayer);
+  if (historicLayer) map.removeLayer(historicLayer);
+  for (const layer of [state.hubLayer, state.walkshedLayer, state.densityLayer, state.todLayer]) {
+    if (layer) map.removeLayer(layer);
   }
 
-  leafletMap.createPane("sliderTodayPane");
-  leafletMap.createPane("sliderHistoricPane");
-  const todayPane = leafletMap.getPane("sliderTodayPane");
-  const historicPane = leafletMap.getPane("sliderHistoricPane");
+  map.createPane("sliderTodayPane");
+  map.createPane("sliderHistoricPane");
+  const todayPane = map.getPane("sliderTodayPane");
+  const historicPane = map.getPane("sliderHistoricPane");
   todayPane.style.zIndex = 450;
   historicPane.style.zIndex = 451;
   // Leaflet panes are position:absolute with no explicit size -- their own
@@ -878,14 +1109,14 @@ function enterSliderMode() {
   applySliderPaneSize();
   window.addEventListener("resize", applySliderPaneSize);
 
-  sliderTodayLayer = L.geoJSON(routeGeojson, {
+  sliderTodayLayer = L.geoJSON(state.routeGeojson, {
     renderer: L.canvas({ pane: "sliderTodayPane" }),
     style: () => ({ color: "#2a78d6", weight: 2.5, opacity: 0.9 }),
-  }).addTo(leafletMap);
+  }).addTo(map);
   sliderHistoricLayer = L.geoJSON(historicGeojsonData, {
     renderer: L.canvas({ pane: "sliderHistoricPane" }),
     style: () => ({ color: "#8b5a2b", weight: 2.5, opacity: 0.9, dashArray: "4 4" }),
-  }).addTo(leafletMap);
+  }).addTo(map);
 
   sliderDividerEl = document.createElement("div");
   sliderDividerEl.className = "slider-divider";
@@ -906,13 +1137,15 @@ function enterSliderMode() {
 
   window.addEventListener("pointerup", onSliderPointerUp);
   sliderDividerEl.style.left = "50%";
-  leafletMap.getPane("sliderHistoricPane").style.clipPath = "inset(0 50% 0 0)";
-  leafletMap.getPane("sliderTodayPane").style.clipPath = "inset(0 0 0 50%)";
+  map.getPane("sliderHistoricPane").style.clipPath = "inset(0 50% 0 0)";
+  map.getPane("sliderTodayPane").style.clipPath = "inset(0 0 0 50%)";
 }
 
 function exitSliderMode() {
-  if (sliderTodayLayer) leafletMap.removeLayer(sliderTodayLayer);
-  if (sliderHistoricLayer) leafletMap.removeLayer(sliderHistoricLayer);
+  const state = mapState.streetcar;
+  const map = state.map;
+  if (sliderTodayLayer) map.removeLayer(sliderTodayLayer);
+  if (sliderHistoricLayer) map.removeLayer(sliderHistoricLayer);
   if (sliderDividerEl) sliderDividerEl.remove();
   sliderLabelEls.forEach((el) => el.remove());
   sliderLabelEls = [];
@@ -920,22 +1153,23 @@ function exitSliderMode() {
   window.removeEventListener("pointerup", onSliderPointerUp);
   window.removeEventListener("pointermove", onSliderPointerMove);
 
-  // Restore whatever the normal controls say should be visible.
-  const frequentOnly = document.getElementById("frequent-only-toggle").checked;
-  buildRouteLayer(routeGeojson, frequentOnly);
-  if (document.getElementById("studies-toggle").checked) studiesLayer.addTo(leafletMap);
-  if (document.getElementById("historic-toggle").checked) historicLayer.addTo(leafletMap);
-  const overlayValue = document.getElementById("overlay-select").value;
-  const overlayLookup = { hubs: hubLayer, walkshed: walkshedLayer, density: densityLayer, tod: todLayer };
-  if (overlayLookup[overlayValue]) overlayLookup[overlayValue].addTo(leafletMap);
+  // Restore whatever the normal controls say should be visible. The
+  // streetcar map has no frequent-only toggle (its one route is trivially
+  // always frequent) or route filter (nothing to filter among one route).
+  buildRouteLayer("streetcar", state.routeGeojson, false);
+  if (document.getElementById("streetcar-studies-toggle").checked) studiesLayer.addTo(map);
+  if (document.getElementById("streetcar-historic-toggle").checked) historicLayer.addTo(map);
+  const overlayValue = document.getElementById("streetcar-overlay-select").value;
+  const overlayLookup = { hubs: state.hubLayer, walkshed: state.walkshedLayer, density: state.densityLayer, tod: state.todLayer };
+  if (overlayLookup[overlayValue]) overlayLookup[overlayValue].addTo(map);
 }
 
 function initHistoricSlider() {
-  const btn = document.getElementById("slider-toggle");
+  const btn = document.getElementById("streetcar-slider-toggle");
   btn.addEventListener("click", () => {
     sliderMode = !sliderMode;
     btn.classList.toggle("active", sliderMode);
-    document.getElementById("slider-hint").style.display = sliderMode ? "" : "none";
+    document.getElementById("streetcar-slider-hint").style.display = sliderMode ? "" : "none";
     if (sliderMode) enterSliderMode(); else exitSliderMode();
   });
 }
@@ -1198,14 +1432,15 @@ function renderDesignComparison(stats) {
 }
 
 function updateDesignVisualization() {
-  if (designLineLayer) { leafletMap.removeLayer(designLineLayer); designLineLayer = null; }
-  if (designMarkersLayer) { leafletMap.removeLayer(designMarkersLayer); designMarkersLayer = null; }
+  const map = mapState.streetcar.map;
+  if (designLineLayer) { map.removeLayer(designLineLayer); designLineLayer = null; }
+  if (designMarkersLayer) { map.removeLayer(designMarkersLayer); designMarkersLayer = null; }
 
   designMarkersLayer = L.layerGroup();
   for (const p of designPoints) {
     L.circleMarker(p, { radius: 5, color: "#0b0b0b", weight: 1, fillColor: DESIGN_COLOR, fillOpacity: 1 }).addTo(designMarkersLayer);
   }
-  designMarkersLayer.addTo(leafletMap);
+  designMarkersLayer.addTo(map);
 
   document.getElementById("design-undo").disabled = designPoints.length === 0;
   document.getElementById("design-clear").disabled = designPoints.length === 0;
@@ -1225,7 +1460,7 @@ function updateDesignVisualization() {
 
   hint.textContent = "Routing…";
   fetchOsrmRoute(designPoints).then(({ coords, stepNames, crossesBridge }) => {
-    designLineLayer = L.polyline(coords, { color: DESIGN_COLOR, weight: 4, opacity: 0.9, dashArray: "1 6" }).addTo(leafletMap);
+    designLineLayer = L.polyline(coords, { color: DESIGN_COLOR, weight: 4, opacity: 0.9, dashArray: "1 6" }).addTo(map);
     renderDesignStats(computeDesignStats(coords), stepNames, crossesBridge);
     hint.textContent = "Click to add another point, or Undo/Clear.";
   }).catch((err) => {
@@ -1262,9 +1497,11 @@ function initDesignTool(studiesGeojson, stopsGeojson) {
     designMode = !designMode;
     toggleBtn.textContent = designMode ? "Stop designing" : "Start designing on the map above";
     toggleBtn.classList.toggle("active", designMode);
-    // Mutually exclusive with the trip-time tool -- both hijack map clicks.
-    if (designMode && tripTimeMode) document.getElementById("trip-toggle").click();
-    if (leafletMap) leafletMap.getContainer().style.cursor = designMode ? "crosshair" : "";
+    // Mutually exclusive with the streetcar trip-time tool -- both hijack streetcar map clicks.
+    if (designMode && tripTimeState.streetcar.mode) document.getElementById("streetcar-trip-toggle").click();
+    const map = mapState.streetcar.map;
+    const stillCrosshair = designMode || tripTimeState.streetcar.mode;
+    if (map) map.getContainer().style.cursor = stillCrosshair ? "crosshair" : "";
     document.getElementById("design-hint").textContent = designMode
       ? (designPoints.length === 0 ? "Click the map to place your first point." : "Click to add another point.")
       : "";
@@ -1304,10 +1541,10 @@ function initDesignTool(studiesGeojson, stopsGeojson) {
 const TRIP_WALK_SPEED_MPH = 3;
 const TRIP_WALK_THRESHOLD_MILES = 0.5;
 
-let tripTimeMode = false;
-let tripTimePoints = []; // [[lat,lon], [lat,lon]]
-let tripTimeMarkersLayer = null;
-let tripTimeRouteHighlight = null;
+const tripTimeState = {
+  streetcar: { mode: false, points: [], markersLayer: null, routeHighlight: null },
+  bus: { mode: false, points: [], markersLayer: null, routeHighlight: null },
+};
 
 function nearestPointOnLine(lat, lon, coordsLatLon) {
   let best = { dist: Infinity, arcLength: 0 };
@@ -1322,10 +1559,12 @@ function nearestPointOnLine(lat, lon, coordsLatLon) {
   return best;
 }
 
-function findBestDirectTransitOption(origin, destination) {
+function findBestDirectTransitOption(mode, origin, destination) {
   let best = null;
-  for (const feature of (routeGeojson?.features || [])) {
+  for (const feature of (mapState[mode].routeGeojson?.features || [])) {
     const p = feature.properties;
+    if (mode === "streetcar" && !isStreetcarFeature(p)) continue;
+    if (mode === "bus" && isStreetcarFeature(p)) continue;
     const coords = feature.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
     if (coords.length < 2) continue;
     const nearOrigin = nearestPointOnLine(origin[0], origin[1], coords);
@@ -1350,8 +1589,10 @@ function findBestDirectTransitOption(origin, destination) {
   return best;
 }
 
-function renderTripResults(driveMin, transitOption) {
-  const el = document.getElementById("trip-stats");
+function renderTripResults(mode, driveMin, transitOption) {
+  const state = tripTimeState[mode];
+  const map = mapState[mode].map;
+  const el = document.getElementById(`${mode}-trip-stats`);
   el.style.display = "";
   const tiles = [
     { label: "Driving (OSRM)", value: `${Math.round(driveMin)} min` },
@@ -1365,7 +1606,7 @@ function renderTripResults(driveMin, transitOption) {
   }
   el.innerHTML = tiles.map((t) => `<div class="stat-tile"><div class="value">${t.value}</div><div class="label">${t.label}</div></div>`).join("");
 
-  const detailEl = document.getElementById("trip-detail");
+  const detailEl = document.getElementById(`${mode}-trip-detail`);
   if (transitOption) {
     const r = transitOption.route;
     detailEl.textContent = `Via ${r.route_short_name || r.route_id} — ${r.route_long_name}: ` +
@@ -1373,49 +1614,53 @@ function renderTripResults(driveMin, transitOption) {
       `average wait (${r.headway_minutes} min headway) + ${Math.round(transitOption.rideMin)} min ride ` +
       `(${transitOption.rideMiles.toFixed(1)} mi at this route's own average scheduled speed) + ` +
       `${Math.round(transitOption.walkFromMin)} min walk from stop.`;
-    if (tripTimeRouteHighlight) leafletMap.removeLayer(tripTimeRouteHighlight);
-    tripTimeRouteHighlight = L.geoJSON(transitOption.feature, {
+    if (state.routeHighlight) map.removeLayer(state.routeHighlight);
+    state.routeHighlight = L.geoJSON(transitOption.feature, {
       style: () => ({ color: "#eda100", weight: 6, opacity: 0.7 }),
-    }).addTo(leafletMap);
+    }).addTo(map);
   } else {
-    detailEl.textContent = "No single route runs within a half-mile walk of both points — this tool " +
+    detailEl.textContent = (mode === "streetcar"
+      ? "The streetcar doesn't reach within a half-mile walk of both points — this tool "
+      : "No single bus route runs within a half-mile walk of both points — this tool ") +
       "doesn't model transfers, so it can't estimate this trip.";
-    if (tripTimeRouteHighlight) { leafletMap.removeLayer(tripTimeRouteHighlight); tripTimeRouteHighlight = null; }
+    if (state.routeHighlight) { map.removeLayer(state.routeHighlight); state.routeHighlight = null; }
   }
 }
 
-function updateTripTimeVisualization() {
-  if (tripTimeMarkersLayer) leafletMap.removeLayer(tripTimeMarkersLayer);
-  tripTimeMarkersLayer = L.layerGroup();
+function updateTripTimeVisualization(mode) {
+  const state = tripTimeState[mode];
+  const map = mapState[mode].map;
+  if (state.markersLayer) map.removeLayer(state.markersLayer);
+  state.markersLayer = L.layerGroup();
   const labels = ["A", "B"];
-  tripTimePoints.forEach((pt, i) => {
+  state.points.forEach((pt, i) => {
     L.marker(pt, {
       icon: L.divIcon({ className: "", html: `<div class="trip-point-marker">${labels[i]}</div>`, iconSize: [24, 24] }),
-    }).addTo(tripTimeMarkersLayer);
+    }).addTo(state.markersLayer);
   });
-  tripTimeMarkersLayer.addTo(leafletMap);
+  state.markersLayer.addTo(map);
 
-  const hint = document.getElementById("trip-hint");
-  document.getElementById("trip-clear").disabled = tripTimePoints.length === 0;
+  const hint = document.getElementById(`${mode}-trip-hint`);
+  document.getElementById(`${mode}-trip-clear`).disabled = state.points.length === 0;
 
-  if (tripTimePoints.length < 2) {
-    document.getElementById("trip-stats").style.display = "none";
-    document.getElementById("trip-detail").textContent = "";
-    if (tripTimeRouteHighlight) { leafletMap.removeLayer(tripTimeRouteHighlight); tripTimeRouteHighlight = null; }
-    hint.textContent = tripTimePoints.length === 0 ? "Click the map for a start point (A)." : "Click again for an end point (B).";
+  if (state.points.length < 2) {
+    document.getElementById(`${mode}-trip-stats`).style.display = "none";
+    document.getElementById(`${mode}-trip-detail`).textContent = "";
+    if (state.routeHighlight) { map.removeLayer(state.routeHighlight); state.routeHighlight = null; }
+    hint.textContent = state.points.length === 0 ? "Click the map for a start point (A)." : "Click again for an end point (B).";
     return;
   }
 
   hint.textContent = "Calculating…";
-  const [origin, destination] = tripTimePoints;
+  const [origin, destination] = state.points;
   const coordStr = `${origin[1]},${origin[0]};${destination[1]},${destination[0]}`;
   fetch(`https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=false`)
     .then((res) => res.json())
     .then((data) => {
       if (data.code !== "Ok" || !data.routes || !data.routes.length) throw new Error("No driving route");
       const driveMin = data.routes[0].duration / 60;
-      const transitOption = findBestDirectTransitOption(origin, destination);
-      renderTripResults(driveMin, transitOption);
+      const transitOption = findBestDirectTransitOption(mode, origin, destination);
+      renderTripResults(mode, driveMin, transitOption);
       hint.textContent = "Click to start over, or Clear.";
     })
     .catch((err) => {
@@ -1424,117 +1669,138 @@ function updateTripTimeVisualization() {
     });
 }
 
-function onMapClickForTripTime(e) {
-  if (!tripTimeMode) return;
-  if (tripTimePoints.length >= 2) tripTimePoints = [];
-  tripTimePoints.push([e.latlng.lat, e.latlng.lng]);
-  updateTripTimeVisualization();
+function onMapClickForTripTime(mode, e) {
+  const state = tripTimeState[mode];
+  if (!state.mode) return;
+  if (state.points.length >= 2) state.points = [];
+  state.points.push([e.latlng.lat, e.latlng.lng]);
+  updateTripTimeVisualization(mode);
 }
 
-function initTripTimeTool() {
-  const toggleBtn = document.getElementById("trip-toggle");
-  const designToggleBtn = document.getElementById("design-toggle");
+function initTripTimeTool(mode) {
+  const state = tripTimeState[mode];
+  const toggleBtn = document.getElementById(`${mode}-trip-toggle`);
 
   toggleBtn.addEventListener("click", () => {
-    tripTimeMode = !tripTimeMode;
-    toggleBtn.textContent = tripTimeMode ? "Stop comparing" : "Start comparing on the map above";
-    toggleBtn.classList.toggle("active", tripTimeMode);
-    // Mutually exclusive with the design tool -- both hijack map clicks.
-    if (tripTimeMode && designMode) designToggleBtn.click();
-    if (leafletMap) leafletMap.getContainer().style.cursor = tripTimeMode ? "crosshair" : (designMode ? "crosshair" : "");
-    document.getElementById("trip-hint").textContent = tripTimeMode
-      ? (tripTimePoints.length === 0 ? "Click the map for a start point (A)." : "Click again for an end point (B).")
+    state.mode = !state.mode;
+    toggleBtn.textContent = state.mode ? "Stop comparing" : "Start comparing on the map above";
+    toggleBtn.classList.toggle("active", state.mode);
+    const map = mapState[mode].map;
+    // Streetcar's trip-time tool is mutually exclusive with the design tool -- both hijack streetcar map clicks.
+    if (mode === "streetcar" && state.mode && designMode) document.getElementById("design-toggle").click();
+    const stillCrosshair = state.mode || (mode === "streetcar" && designMode);
+    if (map) map.getContainer().style.cursor = stillCrosshair ? "crosshair" : "";
+    document.getElementById(`${mode}-trip-hint`).textContent = state.mode
+      ? (state.points.length === 0 ? "Click the map for a start point (A)." : "Click again for an end point (B).")
       : "";
   });
 
-  document.getElementById("trip-clear").addEventListener("click", () => {
-    tripTimePoints = [];
-    updateTripTimeVisualization();
+  document.getElementById(`${mode}-trip-clear`).addEventListener("click", () => {
+    state.points = [];
+    updateTripTimeVisualization(mode);
   });
 }
 
-function renderMap(geojson, hubsGeojson, stopsGeojson, studiesGeojson, historicGeojson, todGeojson) {
-  routeGeojson = geojson;
-  leafletMap = L.map("map", { scrollWheelZoom: false, preferCanvas: true }).setView([39.0997, -94.5786], 11);
+// Builds one mode's independent Leaflet map (streetcar or bus). Both maps
+// share the same combined routes/hubs/stops/TOD data (filtered to the mode
+// for route lines; the overlay layers themselves stay citywide/combined --
+// see the "combined network, not recomputed per mode" note in the page copy).
+function initMap(mode, geojson, hubsGeojson, stopsGeojson, todGeojson) {
+  const state = mapState[mode];
+  state.routeGeojson = geojson;
+  state.map = L.map(`${mode}-map`, { scrollWheelZoom: false, preferCanvas: true }).setView([39.0997, -94.5786], 11);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(leafletMap);
-  leafletMap.on("click", onMapClickForDesign);
-  leafletMap.on("click", onMapClickForTripTime);
+  }).addTo(state.map);
+  if (mode === "streetcar") state.map.on("click", onMapClickForDesign);
+  state.map.on("click", (e) => onMapClickForTripTime(mode, e));
 
   if (!geojson || !geojson.features || geojson.features.length === 0) {
-    L.control.attribution({ prefix: false }).addTo(leafletMap);
+    L.control.attribution({ prefix: false }).addTo(state.map);
     return;
   }
 
-  // Default ON: opening with all ~39 routes at once was the single biggest
-  // source of map clutter. "?freq=0" opts back into the full network.
-  const startFrequentOnly = new URLSearchParams(location.search).get("freq") !== "0";
-  document.getElementById("frequent-only-toggle").checked = startFrequentOnly;
-  buildRouteLayer(geojson, startFrequentOnly);
-  leafletMap.fitBounds(routeLayer.getBounds(), { padding: [16, 16] });
+  let startFrequentOnly = false;
+  if (mode === "bus") {
+    // Default ON: opening with all ~39 routes at once was the single biggest
+    // source of map clutter. "?freq=0" opts back into the full network.
+    startFrequentOnly = new URLSearchParams(location.search).get("freq") !== "0";
+    document.getElementById("bus-frequent-only-toggle").checked = startFrequentOnly;
+  }
+  buildRouteLayer(mode, geojson, startFrequentOnly);
+  if (state.routeLayer.getLayers().length) state.map.fitBounds(state.routeLayer.getBounds(), { padding: [16, 16] });
 
-  buildHubLayer(hubsGeojson || emptyFC());
-  buildWalkshedLayer(stopsGeojson || emptyFC());
-  buildDensityLayer(stopsGeojson || emptyFC());
-  buildStudiesLayer(studiesGeojson || emptyFC());
-  buildHistoricLayer(historicGeojson || emptyFC());
-  buildTodLayer(todGeojson || emptyFC());
+  buildHubLayer(mode, hubsGeojson || emptyFC());
+  buildWalkshedLayer(mode, stopsGeojson || emptyFC());
+  buildDensityLayer(mode, stopsGeojson || emptyFC());
+  buildTodLayer(mode, todGeojson || emptyFC());
 
-  document.getElementById("frequent-only-toggle").addEventListener("change", (e) => {
-    buildRouteLayer(routeGeojson, e.target.checked);
-    // Checked is now the default, so only the *uncommon* choice (unchecked,
-    // "show everything") needs to show up in the URL.
-    setUrlParam("freq", e.target.checked ? null : "0");
-  });
+  if (mode === "bus") {
+    document.getElementById("bus-frequent-only-toggle").addEventListener("change", (e) => {
+      buildRouteLayer("bus", state.routeGeojson, e.target.checked);
+      // Checked is now the default, so only the *uncommon* choice (unchecked,
+      // "show everything") needs to show up in the URL.
+      setUrlParam("freq", e.target.checked ? null : "0");
+    });
+  }
 
-  document.getElementById("studies-toggle").addEventListener("change", (e) => {
-    if (e.target.checked) studiesLayer.addTo(leafletMap);
-    else leafletMap.removeLayer(studiesLayer);
-  });
-
-  document.getElementById("historic-toggle").addEventListener("change", (e) => {
-    if (e.target.checked) historicLayer.addTo(leafletMap);
-    else leafletMap.removeLayer(historicLayer);
-  });
-
-  // Only one extra overlay at a time (hubs / walkshed / density) — stacking
-  // all of them plus the route lines is exactly what made the map busy.
-  const overlayLayers = { hubs: hubLayer, walkshed: walkshedLayer, density: densityLayer, tod: todLayer };
-  const overlaySelect = document.getElementById("overlay-select");
+  // Only one extra overlay at a time (hubs / walkshed / density / TOD) --
+  // stacking all of them plus the route lines is exactly what made the map busy.
+  const overlayLayers = { hubs: state.hubLayer, walkshed: state.walkshedLayer, density: state.densityLayer, tod: state.todLayer };
+  const overlaySelect = document.getElementById(`${mode}-overlay-select`);
   overlaySelect.addEventListener("change", (e) => {
-    for (const layer of Object.values(overlayLayers)) leafletMap.removeLayer(layer);
-    document.getElementById("walkshed-note").style.display = e.target.value === "walkshed" ? "" : "none";
+    for (const layer of Object.values(overlayLayers)) state.map.removeLayer(layer);
+    document.getElementById(`${mode}-walkshed-note`).style.display = e.target.value === "walkshed" ? "" : "none";
     const chosen = overlayLayers[e.target.value];
-    if (chosen) chosen.addTo(leafletMap);
+    if (chosen) chosen.addTo(state.map);
   });
+
+  if (mode === "streetcar") {
+    document.getElementById("streetcar-studies-toggle").addEventListener("change", (e) => {
+      if (e.target.checked) studiesLayer.addTo(state.map);
+      else state.map.removeLayer(studiesLayer);
+    });
+
+    document.getElementById("streetcar-historic-toggle").addEventListener("change", (e) => {
+      if (e.target.checked) historicLayer.addTo(state.map);
+      else state.map.removeLayer(historicLayer);
+    });
+  }
 }
 
-// --- Route filter dropdown: "just show me the streetcar" and friends. Kept
+// --- Bus route filter dropdown: pick arbitrary individual bus routes. Kept
 // separate from the "Frequent network only" checkbox (a common single-click
-// preset) — this one is for picking arbitrary individual routes.
+// preset). Bus-only -- the streetcar tab has just one route, so a filter
+// dropdown (and the old "streetcar only" quick action) would be meaningless
+// there and was dropped from that tab entirely.
 function updateRouteFilterSummary() {
-  const summaryEl = document.getElementById("route-filter-summary");
-  if (selectedRouteKeys === null || selectedRouteKeys.size === routesData.length) summaryEl.textContent = "All";
-  else if (selectedRouteKeys.size === 0) summaryEl.textContent = "None";
-  else summaryEl.textContent = `${selectedRouteKeys.size} selected`;
+  const state = mapState.bus;
+  const busRoutes = routesData.filter((r) => !isStreetcarFeature(r));
+  const summaryEl = document.getElementById("bus-route-filter-summary");
+  if (state.selectedRouteKeys === null || state.selectedRouteKeys.size === busRoutes.length) summaryEl.textContent = "All";
+  else if (state.selectedRouteKeys.size === 0) summaryEl.textContent = "None";
+  else summaryEl.textContent = `${state.selectedRouteKeys.size} selected`;
 }
 
 function applyRouteFilter() {
-  buildRouteLayer(routeGeojson, document.getElementById("frequent-only-toggle").checked);
+  const state = mapState.bus;
+  buildRouteLayer("bus", state.routeGeojson, document.getElementById("bus-frequent-only-toggle").checked);
   updateRouteFilterSummary();
-  if (selectedRouteKeys === null || selectedRouteKeys.size === routesData.length) {
+  const busRoutes = routesData.filter((r) => !isStreetcarFeature(r));
+  if (state.selectedRouteKeys === null || state.selectedRouteKeys.size === busRoutes.length) {
     setUrlParam("routes", null);
   } else {
-    setUrlParam("routes", [...selectedRouteKeys].join(","));
+    setUrlParam("routes", [...state.selectedRouteKeys].join(","));
   }
 }
 
 function initRouteFilter() {
-  const list = document.getElementById("route-filter-list");
+  const state = mapState.bus;
+  const list = document.getElementById("bus-route-filter-list");
+  const busRoutes = routesData.filter((r) => !isStreetcarFeature(r));
   const byAgency = new Map();
-  for (const r of routesData) {
+  for (const r of busRoutes) {
     if (!byAgency.has(r.agency)) byAgency.set(r.agency, []);
     byAgency.get(r.agency).push(r);
   }
@@ -1560,45 +1826,41 @@ function initRouteFilter() {
     }
   }
 
-  selectedRouteKeys = startSelected;
+  state.selectedRouteKeys = startSelected;
   updateRouteFilterSummary();
 
   list.addEventListener("change", (e) => {
     if (e.target.tagName !== "INPUT") return;
-    if (selectedRouteKeys === null) selectedRouteKeys = new Set(routesData.map(routeUid));
-    if (e.target.checked) selectedRouteKeys.add(e.target.dataset.uid);
-    else selectedRouteKeys.delete(e.target.dataset.uid);
+    if (state.selectedRouteKeys === null) state.selectedRouteKeys = new Set(busRoutes.map(routeUid));
+    if (e.target.checked) state.selectedRouteKeys.add(e.target.dataset.uid);
+    else state.selectedRouteKeys.delete(e.target.dataset.uid);
     applyRouteFilter();
   });
 
-  document.getElementById("route-filter-search").addEventListener("input", (e) => {
+  document.getElementById("bus-route-filter-search").addEventListener("input", (e) => {
     const q = e.target.value.trim().toLowerCase();
     list.querySelectorAll(".route-filter-item").forEach(el => {
       el.style.display = !q || el.dataset.searchText.includes(q) ? "" : "none";
     });
   });
 
-  document.querySelectorAll(".route-filter-actions button").forEach(btn => {
+  document.querySelectorAll("#bus-map-section .route-filter-actions button").forEach(btn => {
     btn.addEventListener("click", () => {
       const action = btn.dataset.action;
       const checkboxes = list.querySelectorAll('input[type="checkbox"]');
       if (action === "all") {
         checkboxes.forEach(cb => cb.checked = true);
-        selectedRouteKeys = null;
+        state.selectedRouteKeys = null;
       } else if (action === "none") {
         checkboxes.forEach(cb => cb.checked = false);
-        selectedRouteKeys = new Set();
-      } else if (action === "streetcar") {
-        const streetcarUids = new Set(routesData.filter(r => r.route_type === "Streetcar").map(routeUid));
-        checkboxes.forEach(cb => cb.checked = streetcarUids.has(cb.dataset.uid));
-        selectedRouteKeys = streetcarUids;
+        state.selectedRouteKeys = new Set();
       }
       applyRouteFilter();
     });
   });
 
-  const toggleBtn = document.getElementById("route-filter-toggle");
-  const panel = document.getElementById("route-filter-panel");
+  const toggleBtn = document.getElementById("bus-route-filter-toggle");
+  const panel = document.getElementById("bus-route-filter-panel");
   toggleBtn.addEventListener("click", () => {
     const open = panel.hidden;
     panel.hidden = !open;
@@ -1625,17 +1887,17 @@ function trendItemHTML(entry, direction) {
   </div>`;
 }
 
-function renderTrending(trending) {
+function renderTrending(mode, trending) {
   const up = trending.up || [], down = trending.down || [];
-  document.getElementById("trend-up").innerHTML = up.length
+  document.getElementById(`${mode}-trend-up`).innerHTML = up.length
     ? up.map(e => trendItemHTML(e, "up")).join("")
     : `<div class="empty-state">No routes gained weekday trips since the last detected change.</div>`;
-  document.getElementById("trend-down").innerHTML = down.length
+  document.getElementById(`${mode}-trend-down`).innerHTML = down.length
     ? down.map(e => trendItemHTML(e, "down")).join("")
     : `<div class="empty-state">No routes lost weekday trips since the last detected change.</div>`;
 
   const added = trending.added || [], discontinued = trending.discontinued || [];
-  const addRemEl = document.getElementById("trend-cols-daily-addrem");
+  const addRemEl = document.getElementById(`${mode}-trend-cols-daily-addrem`);
   if (added.length === 0 && discontinued.length === 0) {
     addRemEl.innerHTML = "";
     return;
@@ -1708,27 +1970,29 @@ function computeHistoricalDiff(baselineRoutes, currentRoutes) {
   return { up, down, added: stillAdded, discontinued: stillDiscontinued };
 }
 
-function renderHistorical(baseline, kcataRoutes) {
+function renderHistorical(mode, baseline, kcataRoutes) {
   if (!baseline || !baseline.routes) return;
   // Deliberately KCATA-only: the 2020 archive never covered Johnson County
   // Transit, so diffing against the merged multi-agency routesData would
   // make every JCT route look like it was "added since 2020" — which is
   // just wrong, it's a different agency that was never part of this
-  // comparison in the first place.
+  // comparison in the first place. Shown under both tabs using this same
+  // KCATA-only diff (not a mode-specific recomputation) -- see the
+  // combined-network note repeated near the top of each tab.
   const diff = computeHistoricalDiff(baseline.routes, kcataRoutes);
-  const section = document.getElementById("historical-section");
+  const section = document.getElementById(`${mode}-historical-section`);
   section.style.display = "";
 
-  document.getElementById("historical-heading").textContent =
+  document.getElementById(`${mode}-historical-heading`).textContent =
     `Network change: ${baseline.label} → today (KCATA only)`;
-  document.getElementById("historical-note").textContent =
+  document.getElementById(`${mode}-historical-note`).textContent =
     `KCATA's schedule archive only goes back to a single point via the Internet Archive (no dense ` +
     `historical feed history is freely available), so this compares that one snapshot to today rather ` +
     `than a continuous timeline. Scoped to KCATA — the 2020 archive doesn't cover Johnson County Transit.`;
 
   const thenTrips = baseline.routes.reduce((s, r) => s + r.trips_weekday, 0);
   const nowTrips = kcataRoutes.reduce((s, r) => s + r.trips_weekday, 0);
-  document.getElementById("historical-stats").innerHTML = [
+  document.getElementById(`${mode}-historical-stats`).innerHTML = [
     { label: `Routes (${baseline.label})`, value: fmtNum(baseline.routes.length) },
     { label: "Routes (today)", value: fmtNum(kcataRoutes.length) },
     { label: `Weekday trips (${baseline.label})`, value: fmtNum(thenTrips) },
@@ -1739,20 +2003,20 @@ function renderHistorical(baseline, kcataRoutes) {
   const list = (items, empty) => items.length
     ? items.map(r => `<div class="trend-item"><span class="name">${routeName(r)}</span></div>`).join("")
     : `<div class="empty-state">${empty}</div>`;
-  document.getElementById("historical-added").innerHTML = list(diff.added, "No new routes.");
-  document.getElementById("historical-discontinued").innerHTML = list(diff.discontinued, "No routes were dropped.");
-  document.getElementById("historical-up").innerHTML = diff.up.length
+  document.getElementById(`${mode}-historical-added`).innerHTML = list(diff.added, "No new routes.");
+  document.getElementById(`${mode}-historical-discontinued`).innerHTML = list(diff.discontinued, "No routes were dropped.");
+  document.getElementById(`${mode}-historical-up`).innerHTML = diff.up.length
     ? diff.up.map(e => trendItemHTML(e, "up")).join("") : `<div class="empty-state">None.</div>`;
-  document.getElementById("historical-down").innerHTML = diff.down.length
+  document.getElementById(`${mode}-historical-down`).innerHTML = diff.down.length
     ? diff.down.map(e => trendItemHTML(e, "down")).join("") : `<div class="empty-state">None.</div>`;
 }
 
-function renderEquity() {
+function renderEquity(mode) {
   const withWeekday = routesData.filter(r => r.trips_weekday > 0);
   const noSaturday = withWeekday.filter(r => r.trips_saturday === 0).length;
   const noSunday = withWeekday.filter(r => r.trips_sunday === 0).length;
 
-  document.getElementById("equity-stats").innerHTML = [
+  document.getElementById(`${mode}-equity-stats`).innerHTML = [
     { label: "Routes with no Saturday service", value: fmtNum(noSaturday) },
     { label: "Routes with no Sunday service", value: fmtNum(noSunday) },
     { label: "Weekday routes, total", value: fmtNum(withWeekday.length) },
@@ -1763,7 +2027,7 @@ function renderEquity() {
     weekendRatio: ((r.trips_saturday + r.trips_sunday) / 2) / r.trips_weekday,
   })).sort((a, b) => a.weekendRatio - b.weekendRatio).slice(0, 10);
 
-  document.getElementById("equity-tbody").innerHTML = ranked.map(r => `
+  document.getElementById(`${mode}-equity-tbody`).innerHTML = ranked.map(r => `
     <tr>
       <td>${r.route_short_name || r.route_id} — ${r.route_long_name}</td>
       <td class="num">${fmtNum(r.trips_weekday)}</td>
@@ -1805,18 +2069,18 @@ function findDistrict(lat, lon, districtsGeojson) {
   return null;
 }
 
-function renderNeedAnalysis(need) {
+function renderNeedAnalysis(mode, need) {
   if (!need) return;
-  document.getElementById("need-section").style.display = "";
+  document.getElementById(`${mode}-need-section`).style.display = "";
 
-  document.getElementById("need-stats").innerHTML = [
+  document.getElementById(`${mode}-need-stats`).innerHTML = [
     { label: "Priority block groups", value: fmtNum(need.total_priority_block_groups) },
     { label: "People in priority areas", value: fmtNum(need.total_priority_population) },
     { label: "Car-free households in priority areas", value: fmtNum(need.total_priority_no_vehicle_households) },
     { label: "Citywide priority rate", value: `${Math.round(need.citywide_priority_rate * 100)}%` },
   ].map(t => `<div class="stat-tile"><div class="value">${t.value}</div><div class="label">${t.label}</div></div>`).join("");
 
-  document.getElementById("need-corridor-tbody").innerHTML = need.corridor_comparison.map(c => {
+  document.getElementById(`${mode}-need-corridor-tbody`).innerHTML = need.corridor_comparison.map(c => {
     const rateStr = c.priority_rate === null ? "—" : `${Math.round(c.priority_rate * 100)}%`;
     const above = c.priority_rate !== null && c.priority_rate > c.citywide_priority_rate;
     const verdictClass = c.priority_rate === null ? "" : (above ? "up" : "down");
@@ -1832,7 +2096,7 @@ function renderNeedAnalysis(need) {
       </tr>`;
   }).join("");
 
-  document.getElementById("need-top-tbody").innerHTML = need.top20.map(r => `
+  document.getElementById(`${mode}-need-top-tbody`).innerHTML = need.top20.map(r => `
     <tr>
       <td>${r.area_label || r.geoid}</td>
       <td class="num">${fmtNum(r.population)}</td>
@@ -1841,7 +2105,7 @@ function renderNeedAnalysis(need) {
     </tr>`).join("");
 }
 
-function renderDistrictCoverage(stopsGeojson, districtsGeojson) {
+function renderDistrictCoverage(mode, stopsGeojson, districtsGeojson) {
   if (!districtsGeojson || !districtsGeojson.features || districtsGeojson.features.length === 0) return;
   const counts = new Map(); // district -> { frequent, total }
   for (const f of (stopsGeojson.features || [])) {
@@ -1855,9 +2119,9 @@ function renderDistrictCoverage(stopsGeojson, districtsGeojson) {
   }
   if (counts.size === 0) return; // e.g. this deploy's stops are all outside KCMO
 
-  document.getElementById("district-section").style.display = "";
+  document.getElementById(`${mode}-district-section`).style.display = "";
   const rows = [...counts.entries()].sort((a, b) => b[1].frequent - a[1].frequent);
-  document.getElementById("district-tbody").innerHTML = rows.map(([district, c]) => `
+  document.getElementById(`${mode}-district-tbody`).innerHTML = rows.map(([district, c]) => `
     <tr>
       <td>${district}</td>
       <td class="num">${fmtNum(c.frequent)}</td>
@@ -1879,8 +2143,8 @@ function renderHistoricTable(historicGeojson) {
   }).join("");
 }
 
-function renderTodStats(todGeojson) {
-  const el = document.getElementById("tod-note");
+function renderTodStats(mode, todGeojson) {
+  const el = document.getElementById(`${mode}-tod-note`);
   if (!todGeojson || !todGeojson.meta) { el.textContent = ""; return; }
   const m = todGeojson.meta;
   el.innerHTML = `<strong>TOD opportunity zones</strong> (select the overlay above): ${fmtNum(m.opportunity_parcel_count)}
@@ -1889,7 +2153,8 @@ function renderTodStats(todGeojson) {
     ${fmtNum(m.total_exclusionary_acres_citywide)} exclusionary-zoned acres citywide. A small, specific
     finding, not a sweeping one: most of KC's low-density zoning simply isn't near the frequent network at
     all, which is its own kind of answer. Zoning classification, not current land use — some of these
-    parcels may already be parks, churches, or schools rather than vacant/redevelopable land.`;
+    parcels may already be parks, churches, or schools rather than vacant/redevelopable land. This reflects
+    the combined bus+streetcar frequent network, not ${mode === "streetcar" ? "the streetcar alone" : "bus alone"}.`;
 }
 
 // --- Live vehicle tracker: streetcar (one line) and frequent bus routes
@@ -2486,24 +2751,28 @@ function setUrlParam(key, value) {
   history.replaceState(null, "", url);
 }
 
-let sortState = { key: "trips_weekday", dir: -1 };
-let searchQuery = "";
+const sortState = {
+  streetcar: { key: "trips_weekday", dir: -1 },
+  bus: { key: "trips_weekday", dir: -1 },
+};
+let busSearchQuery = ""; // streetcar's table has no search box -- one route, nothing to filter
 
-function renderTable() {
-  const q = searchQuery.trim().toLowerCase();
+function renderTable(mode) {
+  const modeRoutes = routesData.filter((r) => mode === "streetcar" ? isStreetcarFeature(r) : !isStreetcarFeature(r));
+  const q = mode === "bus" ? busSearchQuery.trim().toLowerCase() : "";
   const filtered = q
-    ? routesData.filter(r => (r.route_short_name || "").toLowerCase().includes(q)
+    ? modeRoutes.filter(r => (r.route_short_name || "").toLowerCase().includes(q)
                            || (r.route_long_name || "").toLowerCase().includes(q))
-    : routesData;
+    : modeRoutes;
   const rows = [...filtered].sort((a, b) => {
-    const { key, dir } = sortState;
+    const { key, dir } = sortState[mode];
     let av = a[key], bv = b[key];
     if (av === null || av === undefined) av = -Infinity;
     if (bv === null || bv === undefined) bv = -Infinity;
     if (typeof av === "string") return av.localeCompare(bv) * dir;
     return (av - bv) * dir;
   });
-  document.getElementById("routes-tbody").innerHTML = rows.map(r => `
+  document.getElementById(`${mode}-routes-tbody`).innerHTML = rows.map(r => `
     <tr>
       <td>${r.route_short_name || r.route_id}</td>
       <td>${r.route_long_name}</td>
@@ -2517,18 +2786,20 @@ function renderTable() {
     </tr>`).join("");
 }
 
-function wireSorting() {
-  document.querySelectorAll("#routes-table th[data-key]").forEach(th => {
+function wireSorting(mode) {
+  document.querySelectorAll(`#${mode}-routes-table th[data-key]`).forEach(th => {
     th.addEventListener("click", () => {
       const key = th.dataset.key;
-      sortState = sortState.key === key ? { key, dir: -sortState.dir } : { key, dir: -1 };
-      renderTable();
+      sortState[mode] = sortState[mode].key === key ? { key, dir: -sortState[mode].dir } : { key, dir: -1 };
+      renderTable(mode);
     });
   });
-  document.getElementById("route-search").addEventListener("input", (e) => {
-    searchQuery = e.target.value;
-    renderTable();
-  });
+  if (mode === "bus") {
+    document.getElementById("bus-route-search").addEventListener("input", (e) => {
+      busSearchQuery = e.target.value;
+      renderTable("bus");
+    });
+  }
 }
 
 const COMPARE_METRICS = [
@@ -2544,30 +2815,33 @@ const COMPARE_METRICS = [
 function routeUid(r) { return `${r.agency_id}:${r.route_id}`; }
 
 function populateCompareSelects() {
-  const opts = routesData.map(r =>
+  // Bus-only: with a single streetcar route, comparing it against itself
+  // would be meaningless, so this tool only lives under the Bus tab.
+  const busRoutes = routesData.filter((r) => !isStreetcarFeature(r));
+  const opts = busRoutes.map(r =>
     `<option value="${routeUid(r)}">[${r.agency_id}] ${r.route_short_name ? r.route_short_name + " — " : ""}${r.route_long_name}</option>`
   ).join("");
-  const a = document.getElementById("route-a");
-  const b = document.getElementById("route-b");
+  const a = document.getElementById("bus-route-a");
+  const b = document.getElementById("bus-route-b");
   a.innerHTML = opts;
   b.innerHTML = opts;
   const params = new URLSearchParams(location.search);
   const wantA = params.get("routeA"), wantB = params.get("routeB");
-  if (wantA && routesData.some(r => routeUid(r) === wantA)) a.value = wantA;
-  else if (routesData.length > 0) a.selectedIndex = 0;
-  if (wantB && routesData.some(r => routeUid(r) === wantB)) b.value = wantB;
-  else if (routesData.length > 1) b.selectedIndex = 1;
+  if (wantA && busRoutes.some(r => routeUid(r) === wantA)) a.value = wantA;
+  else if (busRoutes.length > 0) a.selectedIndex = 0;
+  if (wantB && busRoutes.some(r => routeUid(r) === wantB)) b.value = wantB;
+  else if (busRoutes.length > 1) b.selectedIndex = 1;
 
   a.addEventListener("change", () => { setUrlParam("routeA", a.value); renderCompare(); });
   b.addEventListener("change", () => { setUrlParam("routeB", b.value); renderCompare(); });
 }
 
 function renderCompare() {
-  const routeA = routesData.find(r => routeUid(r) === document.getElementById("route-a").value);
-  const routeB = routesData.find(r => routeUid(r) === document.getElementById("route-b").value);
+  const routeA = routesData.find(r => routeUid(r) === document.getElementById("bus-route-a").value);
+  const routeB = routesData.find(r => routeUid(r) === document.getElementById("bus-route-b").value);
   if (!routeA || !routeB) return;
 
-  document.getElementById("compare-grid").innerHTML = COMPARE_METRICS.map(m => {
+  document.getElementById("bus-compare-grid").innerHTML = COMPARE_METRICS.map(m => {
     const av = routeA[m.key], bv = routeB[m.key];
     // For headway, lower is "better" (more frequent) — invert the bar so the
     // more-frequent route still reads as the longer, more-favorable bar.
@@ -2633,9 +2907,19 @@ async function init() {
 
     renderStats(routesData, agencyMetas);
     renderStaleBanner(agencyMetas);
-    renderLegend();
-    renderMap(mergedGeojson, mergedHubs, mergedStops, studiesGeojson, historicGeojson, todGeojson);
-    renderTodStats(todGeojson);
+
+    // Studies/historic overlays are streetcar-only, built once before either
+    // map exists so the streetcar map's toggle listeners have something to
+    // attach to immediately.
+    buildStudiesLayer(studiesGeojson || emptyFC());
+    buildHistoricLayer(historicGeojson || emptyFC());
+
+    renderLegend("streetcar");
+    renderLegend("bus");
+    initMap("streetcar", mergedGeojson, mergedHubs, mergedStops, todGeojson);
+    initMap("bus", mergedGeojson, mergedHubs, mergedStops, todGeojson);
+    renderTodStats("streetcar", todGeojson);
+    renderTodStats("bus", todGeojson);
     try {
       initLiveTracker("streetcar", mergedGeojson);
       initLiveTracker("bus", mergedGeojson);
@@ -2646,16 +2930,24 @@ async function init() {
     initRouteFilter();
     initDesignTool(studiesGeojson, mergedStops);
     initHistoricSlider();
-    initTripTimeTool();
+    initTripTimeTool("streetcar");
+    initTripTimeTool("bus");
     renderStudyCards(studiesGeojson);
     renderHistoricTable(historicGeojson);
-    renderNeedAnalysis(needAnalysis);
-    renderTrending(mergedTrending);
-    renderHistorical(baseline, kcataRoutesData);
-    renderEquity();
-    renderDistrictCoverage(mergedStops, districtsGeojson);
-    renderTable();
-    wireSorting();
+    renderNeedAnalysis("streetcar", needAnalysis);
+    renderNeedAnalysis("bus", needAnalysis);
+    renderTrending("streetcar", mergedTrending);
+    renderTrending("bus", mergedTrending);
+    renderHistorical("streetcar", baseline, kcataRoutesData);
+    renderHistorical("bus", baseline, kcataRoutesData);
+    renderEquity("streetcar");
+    renderEquity("bus");
+    renderDistrictCoverage("streetcar", mergedStops, districtsGeojson);
+    renderDistrictCoverage("bus", mergedStops, districtsGeojson);
+    renderTable("streetcar");
+    renderTable("bus");
+    wireSorting("streetcar");
+    wireSorting("bus");
     populateCompareSelects();
     renderCompare();
   } catch (err) {

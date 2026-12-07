@@ -402,13 +402,15 @@ probably a floor, since neither KC benchmark involved a river crossing and
 this one does (bridge/utility work costs more).
 
 **The design tool** (`docs/index.html`, `initDesignTool()` and friends): click
-points on the existing route map (no second Leaflet instance — reuses
-`leafletMap` via `onMapClickForDesign`, gated behind a `designMode` flag so
-normal map interaction is unaffected when it's off) to sketch a hypothetical
-route. `design-section` sits immediately below `map-section` in the page
-(moved there from further down, past the trip-time and live-tracker
-sections) specifically because its copy says "click the map above" — putting
-something else's own map in between made that instruction ambiguous. Each click re-requests the full point sequence from
+points on the Streetcar tab's own route map (reuses `mapState.streetcar.map`
+via `onMapClickForDesign`, gated behind a `designMode` flag so normal map
+interaction is unaffected when it's off) to sketch a hypothetical route.
+Deliberately Streetcar-tab-only, per the page-wide mode split described
+below — "design an extension" is conceptually about extending the
+streetcar, and `streetcar-design-section` sits immediately below
+`streetcar-map-section` in that tab's own panel specifically because its
+copy says "click the map above": putting something else's own map in
+between made that instruction ambiguous. Each click re-requests the full point sequence from
 **OSRM's free public router** (`router.project-osrm.org`, no key, `Access-
 Control-Allow-Origin: *` confirmed before building around it) with
 `overview=simplified` — deliberately not `full`: a Douglas-Peucker-simplified
@@ -648,19 +650,30 @@ known 5-minute stop-to-stop trip time against the computed speed.
 **The tool itself is deliberately single-route-only.** Modeling transfers
 well needs a real trip-planning graph search with transfer penalties —
 out of scope for what's meant to be a napkin-math comparison, not a trip
-planner. `findBestDirectTransitOption()` walks every route's geometry,
-finds the nearest point on each to both the clicked origin and destination
-(`nearestPointOnLine()`, tracking cumulative arc-length so the "distance
-along the route between two points" is a simple subtraction), keeps only
-routes where *both* points are within a half-mile, and estimates
+planner. `findBestDirectTransitOption(mode, origin, destination)` walks
+every route's geometry *in that mode's own filtered `mapState[mode]
+.routeGeojson`*, finds the nearest point on each to both the clicked origin
+and destination (`nearestPointOnLine()`, tracking cumulative arc-length so
+the "distance along the route between two points" is a simple subtraction),
+keeps only routes where *both* points are within a half-mile, and estimates
 `walk-to + wait (half the headway) + ride (arc distance / avg_speed_mph) +
 walk-from`. When nothing qualifies, it says so explicitly rather than
 guessing at a transfer. Driving time is OSRM's own `duration` field from the
 same free public router already used elsewhere (`overview=false` here —
 this call only needs the total duration, not the geometry, so skipping
-geometry keeps the response small). Mutually exclusive with the design
-tool via each toggle's click handler calling the other's — both hijack map
-clicks, so only one can be active at a time.
+geometry keeps the response small).
+
+**Exists under both the Streetcar and Bus tabs**, each with its own
+independent click-state (`tripTimeState.streetcar`/`tripTimeState.bus`) and
+DOM IDs (`streetcar-trip-*`/`bus-trip-*`), since the page-wide mode split
+(see below) put each mode's map in its own tab — a trip-time comparison
+tool needs to live wherever its map does. The streetcar version only ever
+considers the one streetcar route; the bus version only considers bus
+routes. On the Streetcar tab specifically, the trip-time tool is mutually
+exclusive with the design tool via each toggle's click handler calling the
+other's — both hijack that same tab's map clicks, so only one can be active
+at a time there. The Bus tab's trip-time tool has no such conflict (no
+design tool exists under Bus), so it's simply on/off.
 
 Verified end-to-end against real data before shipping: fed the tool a
 route's own first/last shape points as origin/destination (guaranteed to
@@ -1030,6 +1043,67 @@ end-to-end runs outside the test suite.
 
 ---
 
+## Page layout: tabs near the top, everything split by mode
+
+The whole page was reorganized around the mode-tab switcher (originally
+built just for the live tracker — see above) rather than leaving it as one
+widget buried mid-page: `.mode-tabs` now sits directly after the top stat
+tiles (`<section id="stats">`), before any other content, and every section
+below it lives inside one of four `.mode-panel`s (`data-mode-panel="streetcar
+|bus|land|buildings"`), gated by `initModeTabs()` exactly as before. This was
+a direct, explicit ask — "the streetcar map and designing your own extension
+feature is now only under the streetcar tab, all of the bus route info is
+under the bus tab" — not a redesign this project chose on its own.
+
+**Each of Streetcar and Bus gets its own fully independent Leaflet map
+instance**, not two views of one shared map — `mapState.streetcar`/
+`mapState.bus`, each holding its own `{ map, routeLayer, hubLayer,
+walkshedLayer, densityLayer, todLayer, routeGeojson, selectedRouteKeys }`.
+`buildRouteLayer(mode, geojson, frequentOnly)` filters the *same* merged
+multi-agency GeoJSON down to that mode's own route(s) via
+`isStreetcarFeature(p)` (route_id `601` + agency `kcata`) — streetcar keeps
+exactly one line, bus gets everything else. Only the route *lines* and the
+route-filter/frequent-only controls are actually mode-specific:
+
+- **Streetcar tab**: map has no route-filter dropdown and no "frequent
+  network only" toggle — both are meaningless with a single route — but
+  keeps the overlay picker, the studies/historic-network toggles, and the
+  1952-vs-today slider (all streetcar-specific already). Below the map:
+  the design tool (moved here exclusively — see its own section above), a
+  streetcar-scoped trip-time tool, the live tracker (unchanged), and
+  streetcar-scoped duplicates of the need-priority, district-coverage,
+  trending, historical, and equity sections, plus a route-detail table.
+  **No compare-tool** — meaningless with one route.
+- **Bus tab**: map keeps the route-filter dropdown (now "All"/"None" only —
+  the old "Streetcar only" quick action no longer makes sense once the
+  streetcar isn't even in this tab's candidate list) and the frequent-only
+  toggle. Below the map: a bus-scoped trip-time tool, the live tracker
+  (unchanged), bus-scoped duplicates of the same five analysis sections, a
+  searchable route table, and the "Compare two routes" tool (moved here —
+  meaningful with dozens of bus routes to pick from).
+
+**Why hubs/walkshed/density/TOD and the need-priority/district-coverage
+analyses show the *same* numbers under both tabs, not a mode-specific
+recount**: those genuinely measure the *combined* bus+streetcar frequent
+network (a stop counts as "frequent" if *any* ≤15-min route serves it,
+regardless of mode), and true per-mode versions would mean re-running the
+Census pipeline with a mode-restricted frequent-stop definition — not
+available from the lightweight `block_group_population.json` already
+shipped to the site (it has no `total_households` field). Asked the user
+directly whether to keep these as one shared section, duplicate them
+as-is into each tab, or fold them into Bus only; the answer was "duplicate
+the overlays into each tab too... recomputed or just redrawn against that
+mode's own stops" — the *redrawn* (reuse the same combined data, don't
+recompute) reading, which is what shipped. Every duplicated section's copy
+says so plainly (e.g. "This reflects the combined bus+streetcar frequent
+network, not the streetcar alone") rather than presenting a shared number as
+if it were mode-specific. The trending/historical/equity sections are
+likewise duplicated using the exact same combined-agency computation under
+both tabs — not a fabricated per-mode recount either, just shown in two
+places since that's where the user wanted related content to live.
+
+---
+
 ## Frontend (`docs/index.html`)
 
 - Per agency in `AGENCIES`, fetches `routes.json`/`routes.geojson`/`hubs.geojson`/
@@ -1037,42 +1111,48 @@ end-to-end runs outside the test suite.
   `data/baseline_2020.json` and `data/kcmo_council_districts.geojson` — all with
   graceful fallback if a file 404s (e.g. before an agency's first Actions run,
   or if `baseline_2020.json`/the districts file is ever removed).
-- Map: Leaflet + OpenStreetMap tiles (no API key), routes colored by frequency
-  tier **and weighted by it** (`weightForHeadway()` — thicker line for a
-  frequent route, thinner for an infrequent one), popup per route on click,
-  hover to highlight (weight +3 over its base, not a fixed value, so the
-  hierarchy survives the hover state too). Base line opacity is 0.6 (was
-  0.85) — with up to ~39 routes drawn simultaneously, full-strength lines at
-  rest were a real source of busyness; hover still jumps to opacity 1, so
-  the contrast on interaction actually got sharper, not weaker. Route
-  geometry is also simplified server-side before it ever reaches the
-  frontend — see `simplify_polyline()` in `kc_transit_update.py` below.
-  Controls:
-  - Route filter (`initRouteFilter()`) — a dropdown checklist grouped by
-    agency, with a search box and "All" / "None" / "Streetcar only" quick
-    actions, for picking specific routes (e.g. "just the streetcar"). State
-    round-trips through `?routes=` (comma-separated `agency_id:route_id`
-    keys, only written when not "all" — the common case stays out of the URL).
-    `selectedRouteKeys` is `null` for "all" rather than a populated Set, so
-    the default path stays cheap.
-  - "Frequent network only" — rebuilds the route layer filtered to
-    `headway_minutes <= 15` (`FREQUENT_MAX_HEADWAY`). **Defaults to ON** —
-    opening with all ~39 routes at once was the single biggest source of map
-    clutter, more than any individual layer. `?freq=0` opts back into the
-    full network; the common case (checked) stays out of the URL, same
-    "only write the uncommon state" pattern as the route filter above.
-    Composes with the route filter (both apply as AND in `buildRouteLayer()`'s
-    `filter`), not a separate mechanism.
-  - A single "Overlay" `<select>` — Transfer hubs / Frequent-network walkshed
-    (¼-mile `L.circle` per `stops.geojson` feature flagged `frequent` —
-    deliberately not a real street-network isochrone or a GIS-library
-    buffer/intersection, just Leaflet circles, enough to make coverage gaps
-    visually obvious without adding a geometry dependency like shapely to the
-    pipeline) / Stop density (every stop as a small low-opacity dot) / None
-    (default). Was three independent checkboxes that could all be on
-    simultaneously alongside the route lines — collapsed to one mutually
-    exclusive picker specifically because that stacking was what made the map
-    busy, not any single layer on its own.
+- Map: Leaflet + OpenStreetMap tiles (no API key), one independent instance
+  per mode (`initMap(mode, ...)` — see "Page layout" above), routes colored
+  by frequency tier **and weighted by it** (`weightForHeadway()` — thicker
+  line for a frequent route, thinner for an infrequent one), popup per route
+  on click, hover to highlight (weight +3 over its base, not a fixed value,
+  so the hierarchy survives the hover state too). Base line opacity is 0.6
+  (was 0.85) — with up to ~39 routes drawn simultaneously, full-strength
+  lines at rest were a real source of busyness; hover still jumps to
+  opacity 1, so the contrast on interaction actually got sharper, not
+  weaker. Route geometry is also simplified server-side before it ever
+  reaches the frontend — see `simplify_polyline()` in `kc_transit_update.py`
+  below. Controls:
+  - Route filter (`initRouteFilter()`, **bus tab only**) — a dropdown
+    checklist grouped by agency (bus routes only — the streetcar isn't a
+    candidate here since it lives in its own tab), with a search box and
+    "All" / "None" quick actions. State round-trips through `?routes=`
+    (comma-separated `agency_id:route_id` keys, only written when not "all"
+    — the common case stays out of the URL). `mapState.bus.selectedRouteKeys`
+    is `null` for "all" rather than a populated Set, so the default path
+    stays cheap.
+  - "Frequent network only" (**bus tab only**) — rebuilds the bus route
+    layer filtered to `headway_minutes <= 15` (`FREQUENT_MAX_HEADWAY`).
+    **Defaults to ON** — opening with all the bus routes at once was the
+    single biggest source of map clutter, more than any individual layer.
+    `?freq=0` opts back into the full network; the common case (checked)
+    stays out of the URL, same "only write the uncommon state" pattern as
+    the route filter above. Composes with the route filter (both apply as
+    AND in `buildRouteLayer()`'s `filter`), not a separate mechanism. The
+    streetcar tab has no such toggle — its one route is trivially always
+    "frequent."
+  - A single "Overlay" `<select>`, present under **both** tabs — Transfer
+    hubs / Frequent-network walkshed (¼-mile `L.circle` per `stops.geojson`
+    feature flagged `frequent` — deliberately not a real street-network
+    isochrone or a GIS-library buffer/intersection, just Leaflet circles,
+    enough to make coverage gaps visually obvious without adding a geometry
+    dependency like shapely to the pipeline) / Stop density (every stop as a
+    small low-opacity dot) / TOD opportunity zones / None (default). Was
+    three independent checkboxes that could all be on simultaneously
+    alongside the route lines — collapsed to one mutually exclusive picker
+    specifically because that stacking was what made the map busy, not any
+    single layer on its own. Built from the same combined-network GeoJSON
+    under both tabs — see "Page layout" above for why that's not a bug.
 - "Frequent-network access by council district" section: pure client-side
   point-in-polygon (ray casting, `pointInRing()`/`pointInGeometry()`) against
   `data/kcmo_council_districts.geojson` (Kansas City, MO's 6 council districts,
@@ -1084,24 +1164,33 @@ end-to-end runs outside the test suite.
   fall outside every KCMO district and are naturally excluded by that geometry
   test alone — no explicit agency filter needed. Table hides itself
   (`display:none` by default) if nothing matches, so an empty result reads as
-  "no data" rather than a broken section.
+  "no data" rather than a broken section. Duplicated under both the Streetcar
+  and Bus tabs (`renderDistrictCoverage(mode, ...)`), same combined-network
+  numbers in both places.
 - "Network change" section: 2020-vs-today comparison computed client-side by
   `computeHistoricalDiff()` — deliberately mirrors `compute_trending()` in
   Python rather than shipping a precomputed diff file, so it always reflects
   whatever `routes.json` currently has without needing a backend regeneration
-  step. **KCATA-only** — see "Multi-agency" above for why.
+  step. **KCATA-only** — see "Multi-agency" above for why. Duplicated under
+  both tabs (`renderHistorical(mode, ...)`) using that same KCATA-only diff.
 - "Weekday vs. weekend" equity section: routes ranked by
   `(trips_saturday + trips_sunday) / 2 / trips_weekday`, purely client-side
   from data already in `routes.json` (merged across both agencies — a genuine
-  regional equity view, unlike the KCATA-only historical section).
-- Route comparison mirrors the nba-visual "player comparison" pattern — two
-  `<select>`s, thin comparison bars per metric. Headway is inverted when sizing
-  its bar (lower minutes = more frequent = should read as the "bigger" bar).
-  Selection state round-trips through `?routeA=`/`?routeB=` (composite
-  `agency_id:route_id` values, `routeUid()`) via `setUrlParam()` — same
-  shareable-link pattern nba-visual uses for `?league=&team=`.
-- Table is client-side sortable by clicking any header (`sortState`) and
-  filterable via the search box (`searchQuery`) — both re-run `renderTable()`.
+  regional equity view, unlike the KCATA-only historical section). Duplicated
+  under both tabs (`renderEquity(mode)`).
+- Route comparison (**bus tab only** — meaningless with the streetcar's
+  single route) mirrors the nba-visual "player comparison" pattern — two
+  `<select>`s (bus routes only), thin comparison bars per metric. Headway is
+  inverted when sizing its bar (lower minutes = more frequent = should read
+  as the "bigger" bar). Selection state round-trips through
+  `?routeA=`/`?routeB=` (composite `agency_id:route_id` values, `routeUid()`)
+  via `setUrlParam()` — same shareable-link pattern nba-visual uses for
+  `?league=&team=`.
+- Table is client-side sortable by clicking any header (`sortState[mode]`,
+  one per tab so sorting one doesn't affect the other) and, on the bus tab
+  only, filterable via a search box (`busSearchQuery`) — both re-run
+  `renderTable(mode)`. The streetcar table has no search box (one route,
+  nothing to filter).
 - Theme toggle cycles system/light/dark via `data-theme` on `<html>`, persisted
   in `localStorage`; stale-data banner fires if any agency's `generated_at` is
   >3 days old.

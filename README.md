@@ -9,6 +9,15 @@ the people who need it most?
 
 ## What it shows
 
+Four tabs near the top of the page — **Streetcar**, **Bus**, **Vacant Land**,
+**Vacant Buildings** — split almost everything below them by mode: each of
+Streetcar and Bus gets its own map, trip-time tool, and set of analyses, not
+one shared view. A handful of things that are genuinely about the *combined*
+bus+streetcar network (transfer hubs, the frequent-network walkshed/density
+overlays, TOD zones, the transit-need and council-district analyses) show the
+same citywide numbers under both tabs rather than a fabricated per-mode
+recount — flagged plainly in the page copy where that applies.
+
 Built from each agency's public GTFS static feed (routes, stops, shapes, schedules),
 pulled daily by GitHub Actions, plus one genuinely real-time piece (see below):
 
@@ -30,25 +39,32 @@ pulled daily by GitHub Actions, plus one genuinely real-time piece (see below):
   with government/public owners excluded from the "who owns the most" ranking
   since that's only a meaningful question for private ownership. Real owners
   of record, individuals and companies alike — public record, not an allegation
-- A map of every weekday route across both agencies, colored by scheduled frequency
-  (opens showing just the frequent network by default — full network is one click
-  away), with toggles for transfer hubs (stops served by 3+ routes), a frequent-network
-  walkshed (¼-mile buffer around frequent stops), overall stop density, and TOD
-  opportunity zones (real KC parcels zoned single-family-only despite sitting within
-  ¼ mile of frequent transit — a small, honestly-reported finding: 7 parcels, not
+- Each of the Streetcar and Bus tabs has its own map of that mode's weekday
+  routes, colored by scheduled frequency (the Bus map opens showing just the
+  frequent network by default — full network is one click away; the Bus map
+  alone has a route-filter dropdown, since picking individual routes is only
+  meaningful with dozens to choose from), with toggles for transfer hubs
+  (stops served by 3+ routes), a frequent-network walkshed (¼-mile buffer
+  around frequent stops), overall stop density, and TOD opportunity zones
+  (real KC parcels zoned single-family-only despite sitting within ¼ mile of
+  frequent transit — a small, honestly-reported finding: 7 parcels, not
   hundreds)
-- **How much longer does the bus actually take?** — click two points on the map to
-  compare estimated transit time (walk + wait + ride, using each route's own
-  scheduled speed) against driving (OSRM). Single-route only — if no direct route
-  serves both points, it says so instead of guessing at a transfer
-- Frequent-network access by Kansas City, MO council district — a genuine coverage/
-  equity view, not just a map
+- **How much longer does the streetcar/bus actually take?** — on each of
+  those two tabs, click two points on that tab's map to compare estimated
+  transit time (walk + wait + ride, using that mode's own scheduled speed)
+  against driving (OSRM). Single-route only — if no direct route serves both
+  points, it says so instead of guessing at a transfer
+- Frequent-network access by Kansas City, MO council district — a genuine
+  coverage/equity view, not just a map (shown under both Streetcar and Bus,
+  since it's really about the combined network either way)
 - Trip frequency (headway), span of service, stop count, and route length per route
 - What changed since the last detected schedule revision (agencies update schedules a
-  few times a year, not daily — this is usually empty, and that's expected)
+  few times a year, not daily — this is usually empty, and that's expected; shown
+  under both Streetcar and Bus, same underlying combined-agency data)
 - A one-time **2020 → today** network comparison for KCATA (routes added/dropped,
   frequency changes), backfilled from the one historical GTFS snapshot that's freely
-  available
+  available (also shown under both tabs — the comparison itself stays KCATA-only
+  either way, since the 2020 archive never covered Johnson County Transit)
 - Potential future extensions currently under study (North Kansas City, 18th & Vine,
   and an East-West corridor) — real, sourced study-area boundaries with Census
   population figures and a rough cost estimate (illustrative length × KC's own last
@@ -61,7 +77,7 @@ pulled daily by GitHub Actions, plus one genuinely real-time piece (see below):
 - **How would this actually get paid for?** — real funding facts for the two built
   extensions (a federal Section 5309 grant + a voter-approved local taxing district),
   not a funding plan for the proposed ones (none has a confirmed source yet)
-- **Design your own extension** — click points on the map to sketch a route; it snaps
+- **Design your own extension** (Streetcar tab only) — click points on the map to sketch a route; it snaps
   to real streets via [OSRM](https://project-osrm.org/) (free, no key) and estimates
   length, cost, and population served live in the browser, using the same benchmarks
   and a pre-baked Census dataset (no live API calls after the one-time build). Also:
@@ -81,11 +97,13 @@ pulled daily by GitHub Actions, plus one genuinely real-time piece (see below):
   explainable "priority zone" rule (above-median car-free households + far from the
   frequent network) built from real Census data, compared against the 3 corridors
   above to see whether current planning actually matches where the need is highest.
-  It doesn't, for 2 of 3 — reported honestly either way
+  It doesn't, for 2 of 3 — reported honestly either way. Shown under both Streetcar
+  and Bus tabs, same combined-network figures in both places
 - A weekday-vs-weekend service equity view — routes with strong weekday service but
-  little or no weekend coverage
-- A side-by-side comparison tool for any two routes (shareable via URL), plus a
-  search/sort table of all routes
+  little or no weekend coverage (under both tabs)
+- A side-by-side comparison tool for any two bus routes (shareable via URL), plus a
+  search/sort table of all routes under each tab (streetcar's table is just the one
+  route, so it skips the search box)
 
 ## Why "scheduled service" and not "on-time performance" / "ridership"
 
