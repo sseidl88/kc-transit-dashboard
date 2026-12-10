@@ -2704,9 +2704,30 @@ function initModeTabs() {
     }
     // Leaflet maps initialized while their container was display:none have
     // a wrong cached size until told to recheck -- same class of issue the
-    // 1952-vs-today slider's pane sizing already works around.
-    const state = liveTrackerState[mode];
-    if (state && state.map) setTimeout(() => state.map.invalidateSize(), 0);
+    // 1952-vs-today slider's pane sizing already works around. This bites
+    // BOTH Leaflet instances living inside a mode panel: the small live-
+    // vehicle map (liveTrackerState) and the big per-mode route map
+    // (mapState) -- the Bus tab's own main map is created while the Bus
+    // panel is still display:none (its HTML starts hidden), so without
+    // this it never gets its tiles/bounds right.
+    const liveState = liveTrackerState[mode];
+    if (liveState && liveState.map) setTimeout(() => liveState.map.invalidateSize(), 0);
+    const routeState = mapState[mode];
+    if (routeState && routeState.map) {
+      setTimeout(() => {
+        routeState.map.invalidateSize();
+        // The route map's very first fitBounds() (in initMap()) may have run
+        // against a still-zero-size container (e.g. the Bus tab's map is built
+        // while that panel is display:none) and landed on a bogus zoom/center
+        // that invalidateSize() alone won't correct -- redo it now that the
+        // container has a real size, but only once, so panning/zooming after
+        // that isn't stomped on every subsequent tab switch.
+        if (!routeState.boundsFitAfterReveal && routeState.routeLayer && routeState.routeLayer.getLayers().length) {
+          routeState.map.fitBounds(routeState.routeLayer.getBounds(), { padding: [16, 16] });
+          routeState.boundsFitAfterReveal = true;
+        }
+      }, 0);
+    }
   };
   tabs.forEach(btn => btn.addEventListener("click", () => applyMode(btn.dataset.mode)));
   const params = new URLSearchParams(location.search);
