@@ -1,0 +1,1970 @@
+{
+  "type": "FeatureCollection",
+  "meta": {
+    "walkshed_miles": 0.25,
+    "grocery_count": 85,
+    "grocery_with_frequent_access": 13,
+    "hospital_count": 30,
+    "hospital_with_frequent_access": 2,
+    "grocery_source": "Open Data KC (data.kcmo.org, dataset sz9c-c5ux, KCMO food establishment permits) filtered to 'Retail Grocery/Market' permit tiers >=3001 sq ft, then name-pattern-excluding pharmacy/dollar-store/gas-station-convenience/hardware/closeout chains the city's sqft-based permit category sweeps in. A health permit category, not a verified full-service-grocery registry -- a handful of edge cases (small specialty/ethnic markets, ambiguous names) may be misclassified in either direction.",
+    "hospital_source": "CMS Hospital General Information (data.cms.gov, dataset xubh-q36u), filtered to Jackson/Clay/Platte/Cass Co MO and Johnson/Wyandotte Co KS. Hospitals only -- no reliable open dataset for urgent care or primary care clinics in this metro was found.",
+    "geocoded_via": "Nominatim (nominatim.openstreetmap.org), free, no key, for records lacking lat/lon in the source data."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Lipari Sunfresh Market",
+        "address": "11212  Holmes Rd, Kansas City",
+        "distance_to_frequent_miles": 4.804,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.583509,
+          38.923945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Wal-Mart Supercenter #2955/ Grocery",
+        "address": "1701 W. 133rd St. , Kansas City",
+        "distance_to_frequent_miles": 7.631,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.605521,
+          38.886576
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Cosentino's Downtown Market (market)",
+        "address": "10 E 13th St, Kansas City",
+        "distance_to_frequent_miles": 0.085,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.583147,
+          39.098602
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Metro Thriftway",
+        "address": "1616 E 63rd St, Kansas City",
+        "distance_to_frequent_miles": 0.577,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.566974,
+          39.012946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Plaza Apple Market",
+        "address": "1215 E 47th St., Kansas City",
+        "distance_to_frequent_miles": 0.783,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.571589,
+          39.041632
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "McGonigle's Food Store (market)",
+        "address": "1307 W. 79TH ST. , KANSAS CITY",
+        "distance_to_frequent_miles": 2.67,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.605684,
+          38.985531
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "ALDI #78",
+        "address": "6415  Troost, Kansas City",
+        "distance_to_frequent_miles": 0.996,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.574692,
+          39.010548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Snyder's Super Market #605",
+        "address": "2620 Independence Ave, Kansas City",
+        "distance_to_frequent_miles": 0.517,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54972,
+          39.106255
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Save-A-Lot",
+        "address": "3410  Troost, Kansas City",
+        "distance_to_frequent_miles": 0.43,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.571658,
+          39.064226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Country View Market",
+        "address": "5802 Swope Parkway, Kansas City",
+        "distance_to_frequent_miles": 0.751,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.541789,
+          39.020785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Target",
+        "address": "8509 State Line Rd.  , Kansas City",
+        "distance_to_frequent_miles": 2.988,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.608186,
+          38.974513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Brookside Market #144 (Retail)",
+        "address": "14 W 62nd Terrace, Kansas City",
+        "distance_to_frequent_miles": 1.475,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.589253,
+          39.014858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Al-Habashi Mart",
+        "address": "311 Main St, Kansas City",
+        "distance_to_frequent_miles": 0.089,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.583327,
+          39.109813
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Target Store (T1455)",
+        "address": "9220 NE Barry Rd., Kansas City",
+        "distance_to_frequent_miles": 10.564,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.463669,
+          39.244879
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Sunfresh Blue Parkway (Market)",
+        "address": "4209 E 50th Terr, Kansas City",
+        "distance_to_frequent_miles": 1.006,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.535929,
+          39.033772
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "ALDI'S #64",
+        "address": "10475  Blue Ridge Blvd, Kansas City",
+        "distance_to_frequent_miles": 4.658,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.508153,
+          38.934134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Apple Market",
+        "address": "4300 Blue Ridge Blvd , Kansas City",
+        "distance_to_frequent_miles": 0.564,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.438124,
+          39.04326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "LEON'S THRIFTWAY",
+        "address": "4400 E 39TH ST , KANSAS CITY",
+        "distance_to_frequent_miles": 0.997,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.532221,
+          39.054734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Wal-Mart (retail)",
+        "address": "8301 N. Church Rd., Kansas City",
+        "distance_to_frequent_miles": 10.531,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.461821,
+          39.243357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Macaluso's Thriftway",
+        "address": "5004 NE Parvin Rd, Kansas City",
+        "distance_to_frequent_miles": 4.408,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.520853,
+          39.167065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Price Chopper (retail)",
+        "address": "6327  Brookside Plz, Kansas City",
+        "distance_to_frequent_miles": 1.596,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.590682,
+          39.013299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Tony's Discount Center (Market)",
+        "address": "2604 E 27th St , Kansas City",
+        "distance_to_frequent_miles": 0.016,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.552176,
+          39.077083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Green Acres (market)",
+        "address": "4175 N Mulberry Dr, Kansas City",
+        "distance_to_frequent_miles": 3.932,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.59927,
+          39.170047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "HAPPY FOOD CENTER",
+        "address": "4019 E 31ST ST , KANSAS CITY",
+        "distance_to_frequent_miles": 0.029,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.535577,
+          39.069319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Aldi Food Store #32",
+        "address": "8251 N. Oxford Ave, Kansas City",
+        "distance_to_frequent_miles": 10.422,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.465985,
+          39.243595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Chinatown Food Market",
+        "address": "202 Grand Blvd, Kansas City",
+        "distance_to_frequent_miles": 0.015,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.581124,
+          39.110821
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Aldi",
+        "address": "7511  Wornall, Kansas City",
+        "distance_to_frequent_miles": 1.998,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.594301,
+          38.992216
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Aldi #91",
+        "address": "6300 Independence Ave. , Kansas City",
+        "distance_to_frequent_miles": 2.351,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.508324,
+          39.104801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Freeway Market",
+        "address": "3811  E. 67th St, Kansas City ",
+        "distance_to_frequent_miles": 0.798,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.541926,
+          39.004628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Trader Joe's #720",
+        "address": "8600 Ward Parkway, Kansas City",
+        "distance_to_frequent_miles": 2.933,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.60543,
+          38.971601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Millennium Super Stop #2 (retail)",
+        "address": "1601 W 12th St, Kansas City",
+        "distance_to_frequent_miles": 0.98,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.60389,
+          39.100049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Mad Jacks on Troost Market",
+        "address": "6200 Troost, Kansas City",
+        "distance_to_frequent_miles": 0.99,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.574502,
+          39.01465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Target Store T-2423 Market",
+        "address": "9040 N Skyview Ave, Kansas ",
+        "distance_to_frequent_miles": 11.141,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.656522,
+          39.264545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Gringo Loco-Neighborhood Market",
+        "address": "3825 Independence Ave, Kansas City",
+        "distance_to_frequent_miles": 0.926,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.536776,
+          39.105826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "35th Street Market",
+        "address": "3801  E. 35th Street, Kansas City",
+        "distance_to_frequent_miles": 0.496,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.539186,
+          39.062192
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Power 66",
+        "address": "1509 W 12th St, Kansas City",
+        "distance_to_frequent_miles": 0.944,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.603226,
+          39.100273
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Hung Vuong Market (market)",
+        "address": "303 Grand Blvd, Kansas City",
+        "distance_to_frequent_miles": 0.049,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58084,
+          39.109931
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Save A Lot #461/4758",
+        "address": "8501 Holmes Rd., Kansas City",
+        "distance_to_frequent_miles": 1.769,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.581169,
+          38.97338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Save-A-Lot #445",
+        "address": "8744 Blue Ridge Blvd, Kansas City",
+        "distance_to_frequent_miles": 3.505,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.499644,
+          38.965065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Aldi #31",
+        "address": "721  Paseo Blvd, Kansas City",
+        "distance_to_frequent_miles": 0.418,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.563471,
+          39.104986
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Hong Kong Supermarket",
+        "address": "6421 E Truman Road, Kansas City",
+        "distance_to_frequent_miles": 1.629,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.506996,
+          39.093808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Nature's Own Health Food Market",
+        "address": "4301 Main St., Kansas City",
+        "distance_to_frequent_miles": 0.011,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.586535,
+          39.04921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Carniceria El Torito #3 (market)",
+        "address": "6200 Independence Ave, Kansas City",
+        "distance_to_frequent_miles": 2.324,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.508845,
+          39.104821
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Elvira's Cakes (market)",
+        "address": "3838  Independence Ave, Kansas City",
+        "distance_to_frequent_miles": 0.963,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.535939,
+          39.105799
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Sprouts Farmers Market",
+        "address": "8383 N. Booth Ave, Kansas City",
+        "distance_to_frequent_miles": 10.169,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.475018,
+          39.243649
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Aldi",
+        "address": "3830 Prospect, Kansas City",
+        "distance_to_frequent_miles": 0.08,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.553509,
+          39.056746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Arahaman Halal Market",
+        "address": "2536 Independence Ave, Kansas City",
+        "distance_to_frequent_miles": 0.511,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.551041,
+          39.106302
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "L.P.'s",
+        "address": "4502 E. 24th St., Kansas City",
+        "distance_to_frequent_miles": 0.897,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.530496,
+          39.082168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Hy-Vee Gas #1 Retail",
+        "address": "8371 N St Clair Ave, Kansas City",
+        "distance_to_frequent_miles": 9.788,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.64715,
+          39.246339
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Millennium Super Stop #1 Market",
+        "address": "1501 Cleveland, Kansas City",
+        "distance_to_frequent_miles": 0.738,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.537847,
+          39.093596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "39th Street Market",
+        "address": "1850  W. 39th St. , Kansas City ",
+        "distance_to_frequent_miles": 1.12,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.607015,
+          39.057349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Save A Lot Grocery Store",
+        "address": "6859 Longview, Kansas City",
+        "distance_to_frequent_miles": 5.717,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.511062,
+          38.915307
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Sprouts Farmers Market #722 (market)",
+        "address": "6061 NW 64th St, Kansas City",
+        "distance_to_frequent_miles": 7.684,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.650221,
+          39.210441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "The Sundry- Market",
+        "address": "1706 Baltimore, Kansas City",
+        "distance_to_frequent_miles": 0.14,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.584721,
+          39.092524
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Crossland International Market",
+        "address": "19 E 3rd St, Kansas City",
+        "distance_to_frequent_miles": 0.082,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.583129,
+          39.109895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Door to Door Organics",
+        "address": "4000 NE 33rd Terrace, Kansas City",
+        "distance_to_frequent_miles": 3.32,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.532589,
+          39.154164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Flavor Trade-retail",
+        "address": "3000 Troost, Kansas City",
+        "distance_to_frequent_miles": 0.112,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.571239,
+          39.07217
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Brooklyn Mart Retail",
+        "address": "2200 E Truman Rd, Kansas City ",
+        "distance_to_frequent_miles": 0.231,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.555987,
+          39.094884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Aldi #26",
+        "address": "8780 N Ambassador Dr, Kansas City",
+        "distance_to_frequent_miles": 10.248,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.649699,
+          39.252758
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Carniceria Y Tortilleria San Antonio (Market)",
+        "address": "2904 Independence Ave., Kansas City",
+        "distance_to_frequent_miles": 0.57,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.546539,
+          39.106149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Joe's Mini Mart",
+        "address": "3800 e 39th st, Kansas City",
+        "distance_to_frequent_miles": 0.756,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.539443,
+          39.054965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "The Station #2",
+        "address": "8050 N. Brighton, Kansas City",
+        "distance_to_frequent_miles": 8.901,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.520715,
+          39.239682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "El Mercado Fresco",
+        "address": "5117 Independence Ave, Kansas City",
+        "distance_to_frequent_miles": 1.67,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.521486,
+          39.10529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Walmart #2442 - Retail",
+        "address": "5261 N. Antioch Rd, Kansas City",
+        "distance_to_frequent_miles": 5.214,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5465618,
+          39.1899844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "MARSH'S SUNFRESH (Store)",
+        "address": "4001 MILL ST. , KANSAS CITY",
+        "distance_to_frequent_miles": 0.478,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.594557,
+          39.053557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Price Chopper # 17 Market",
+        "address": "9550  Blue Ridge Blvd, Kansas City",
+        "distance_to_frequent_miles": 3.747,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.508019,
+          38.951065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Price Chopper (grocery)",
+        "address": "1030 W 103RD ST , KANSAS CITY",
+        "distance_to_frequent_miles": 4.252,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.605487,
+          38.941946
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Super Target-Grocery",
+        "address": "1201  W. 136th St., Kansas City",
+        "distance_to_frequent_miles": 7.955,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.605217,
+          38.881513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Price Chopper (Market)",
+        "address": "4820  N OAK TFWY, KANSAS CITY",
+        "distance_to_frequent_miles": 4.477,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57665,
+          39.18188
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Festival Foods",
+        "address": "4357  NE Chouteau Tfwy, Kansas City",
+        "distance_to_frequent_miles": 5.029,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.543538,
+          39.186509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Price Chopper",
+        "address": "5800 Wilson Rd, Kansas City",
+        "distance_to_frequent_miles": 2.065,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.513944,
+          39.105453
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "TARGET",
+        "address": "8420 N. MADISON AVE  , KANSAS CITY ",
+        "distance_to_frequent_miles": 9.131,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.593727,
+          39.248262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Price Chopper/ Grocery",
+        "address": "8430 WORNALL ROAD , KANSAS CITY",
+        "distance_to_frequent_miles": 2.326,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.595052,
+          38.975115
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Sam's Club #8207 (Market)",
+        "address": "5110 N. Oak Trfwy. , Kansas City",
+        "distance_to_frequent_miles": 4.802,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.576594,
+          39.18659
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "COSTCO WHOLESALE #375 (Retail Grocery)",
+        "address": "241 E. LINWOOD BLVD. , KANSAS CITY",
+        "distance_to_frequent_miles": 0.176,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.58197,
+          39.068333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Hy-Vee Food Store",
+        "address": "8301 N St Clair Ave, Kansas City",
+        "distance_to_frequent_miles": 9.708,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.646774,
+          39.245209
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Tremont Hen House",
+        "address": "6238 N Chatham Ave, Kansas City",
+        "distance_to_frequent_miles": 7.414,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.643211,
+          39.209233
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Hy-Vee Store (market)",
+        "address": "207  N.E. Englewood Road, Kansas City",
+        "distance_to_frequent_miles": 5.462,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.57985,
+          39.195994
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "New Mark Sun Fresh #156 (Market)",
+        "address": "10225  N. Oak Trafficway, Kansas City",
+        "distance_to_frequent_miles": 11.201,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5755,
+          39.279269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "PRICE CHOPPER (GROCERY)",
+        "address": "8700 E. 63RD ST. , KANSAS CITY",
+        "distance_to_frequent_miles": 2.82,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.482949,
+          39.009631
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Target Store",
+        "address": "4375 NE Chouteau Tfwy, Kansas City",
+        "distance_to_frequent_miles": 5.03,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.54355,
+          39.186516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Hy-Vee Food Store #3 (Grocery)",
+        "address": "5330 NW 64th St, Kansas City",
+        "distance_to_frequent_miles": 7.454,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.641863,
+          39.210515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Price Chopper #288 - Market",
+        "address": "9717  N. Ash Ave., Kansas City ",
+        "distance_to_frequent_miles": 12.396,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.450306,
+          39.269726
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Price Chopper (Market)",
+        "address": "500 N.E. Barry Road, Kansas City",
+        "distance_to_frequent_miles": 8.927,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.574191,
+          39.246357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "grocery",
+        "name": "Sam's Club #6247 - Retail",
+        "address": "8130 N. Church Rd., Kansas City",
+        "distance_to_frequent_miles": 10.37,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.460423,
+          39.239759
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "UNIVERSITY OF KANSAS HOSPITAL",
+        "address": "4000 CAMBRIDGE STREET, KANSAS CITY",
+        "distance_to_frequent_miles": 1.224,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6090332,
+          39.0559267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "UNIVERSITY OF KANSAS HEALTH SYSTEM OLATHE HOSPITAL",
+        "address": "20333 WEST 151ST STREET, OLATHE",
+        "distance_to_frequent_miles": 17.286,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.8248065,
+          38.8524892
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "ADVENTHEALTH SHAWNEE MISSION",
+        "address": "9100 W 74TH STREET, SHAWNEE MISSION",
+        "distance_to_frequent_miles": 6.386,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6910529,
+          38.9953497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "PROVIDENCE MEDICAL CENTER",
+        "address": "8929 PARALLEL PARKWAY, KANSAS CITY",
+        "distance_to_frequent_miles": 10.777,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.7838569,
+          39.12851
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "OVERLAND PARK REG MED CTR",
+        "address": "10500 QUIVIRA ROAD, OVERLAND PARK",
+        "distance_to_frequent_miles": 9.826,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.7259332,
+          38.9369489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "MENORAH MEDICAL CENTER",
+        "address": "5721 WEST 119TH STREET, OVERLAND PARK",
+        "distance_to_frequent_miles": 7.545,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6515944,
+          38.9099548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "SAINT LUKE'S SOUTH HOSPITAL",
+        "address": "12300 METCALF AVENUE, OVERLAND PARK",
+        "distance_to_frequent_miles": 8.547,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6696809,
+          38.9033953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "KANSAS CITY ORTHOPAEDIC INSTITUTE",
+        "address": "3651 COLLEGE BLVD, LEAWOOD",
+        "distance_to_frequent_miles": 5.841,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6279728,
+          38.9265953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "ASCENTIST HOSPITAL LLC",
+        "address": "4901 COLLEGE BLVD, LEAWOOD",
+        "distance_to_frequent_miles": 6.405,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6436753,
+          38.9270938
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "MINIMALLY INVASIVE SURGERY HOSPITAL",
+        "address": "11217 LAKEVIEW AVENUE, LENEXA",
+        "distance_to_frequent_miles": 12.296,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.7689842,
+          38.9244206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "ADVENTHEALTH SOUTH OVERLAND PARK, INC",
+        "address": "7820 W 165TH STREET, OVERLAND PARK",
+        "distance_to_frequent_miles": 12.737,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6799473,
+          38.8329335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "CHILDREN'S MERCY SOUTH",
+        "address": "5808 W 110TH STREET, OVERLAND PARK",
+        "distance_to_frequent_miles": 6.591,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6518569,
+          38.9303298
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "COTTONWOOD SPRINGS LLC",
+        "address": "13351 S ARAPAHO DRIVE, OLATHE",
+        "distance_to_frequent_miles": 13.461,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.76781,
+          38.885785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "RESEARCH MEDICAL CENTER",
+        "address": "2316 E MEYER BLVD, KANSAS CITY",
+        "distance_to_frequent_miles": 0.24,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.559749,
+          39.009935
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "TRUMAN MEDICAL CENTER HOSPITAL HILL",
+        "address": "2301 HOLMES STREET, KANSAS CITY",
+        "distance_to_frequent_miles": 0.467,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5752264,
+          39.0845711
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "KANSAS CITY VA MEDICAL CENTER",
+        "address": "4801 LINWOOD BLVD., KANSAS CITY",
+        "distance_to_frequent_miles": 0.32,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5275405,
+          39.0644133
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "ST JOSEPH MEDICAL CENTER",
+        "address": "1000 CARONDELET DR, KANSAS CITY",
+        "distance_to_frequent_miles": 4.513,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.6037628,
+          38.9362764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "CENTERPOINT MEDICAL CENTER",
+        "address": "19600 EAST 39TH STREET, INDEPENDENCE",
+        "distance_to_frequent_miles": 5.398,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.3481771,
+          39.0495917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "NKC HEALTH",
+        "address": "2800 CLAY EDWARDS DRIVE, NORTH KANSAS CITY",
+        "distance_to_frequent_miles": 2.519,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5514429,
+          39.1499123
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "UNIVERSITY HEALTH LAKEWOOD MEDICAL CENTER",
+        "address": "7900 LEE'S SUMMIT RD, KANSAS CITY",
+        "distance_to_frequent_miles": 5.817,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.3950787,
+          38.971045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "ST LUKES HOSPITAL OF KANSAS CITY",
+        "address": "4401 WORNALL ROAD, KANSAS CITY",
+        "distance_to_frequent_miles": 0.174,
+        "frequent_access": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.590033,
+          39.046483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "LIBERTY HOSPITAL",
+        "address": "2525 GLENN HENDREN DR, LIBERTY",
+        "distance_to_frequent_miles": 13.425,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.4265099,
+          39.2753563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "LEE'S SUMMIT MEDICAL CENTER",
+        "address": "2100 SE BLUE PARKWAY, LEES SUMMIT",
+        "distance_to_frequent_miles": 11.56,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.3329586,
+          38.9031403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "ST MARY'S MEDICAL CENTER",
+        "address": "201 NW R D MIZE RD, BLUE SPRINGS",
+        "distance_to_frequent_miles": 9.942,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.2647253,
+          39.0264941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "BELTON REGIONAL MEDICAL CENTER",
+        "address": "17065 S 71 HIGHWAY, BELTON",
+        "distance_to_frequent_miles": 12.383,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.503143,
+          38.8158016
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "SAINT LUKE'S EAST  HOSPITAL",
+        "address": "100 N E SAINT LUKE'S BOULEVARD, LEES SUMMIT",
+        "distance_to_frequent_miles": 7.991,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.3810226,
+          38.9411954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "EXCELSIOR SPRINGS HOSPITAL",
+        "address": "1700 RAINBOW BOULEVARD, EXCELSIOR SPRINGS",
+        "distance_to_frequent_miles": 24.38,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.2381371,
+          39.3630398
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "CASS REGIONAL MEDICAL CENTER",
+        "address": "2800 E ROCK HAVEN ROAD, HARRISONVILLE",
+        "distance_to_frequent_miles": 24.486,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.3773139,
+          38.6643886
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "THE CHILDREN'S MERCY HOSPITAL",
+        "address": "2401 GILLHAM ROAD, KANSAS CITY",
+        "distance_to_frequent_miles": 0.343,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5775262,
+          39.0844204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "category": "hospital",
+        "name": "CENTER FOR BEHAVIORAL MEDICINE",
+        "address": "1000 E 24TH STREET, KANSAS CITY",
+        "distance_to_frequent_miles": 0.622,
+        "frequent_access": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.5723419,
+          39.0848424
+        ]
+      }
+    }
+  ]
+}

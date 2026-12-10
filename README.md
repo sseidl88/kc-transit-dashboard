@@ -99,6 +99,12 @@ pulled daily by GitHub Actions, plus one genuinely real-time piece (see below):
   above to see whether current planning actually matches where the need is highest.
   It doesn't, for 2 of 3 — reported honestly either way. Shown under both Streetcar
   and Bus tabs, same combined-network figures in both places
+- **Can you walk to groceries or a hospital from the frequent network?** — real
+  grocery-store and hospital locations (Open Data KC's food-permit records,
+  name-filtered to drop pharmacies/dollar stores/gas stations the permit category
+  sweeps in; CMS's federal hospital directory) checked against the same ¼-mile
+  frequent-network walkshed used elsewhere, plus a cross-reference against the
+  highest-need areas above to flag which are more than a mile from either
 - A weekday-vs-weekend service equity view — routes with strong weekday service but
   little or no weekend coverage (under both tabs)
 - A side-by-side comparison tool for any two bus routes (shareable via URL), plus a

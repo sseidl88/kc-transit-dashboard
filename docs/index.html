@@ -330,6 +330,42 @@
     </div>
   </section>
 
+  <section id="streetcar-essential-section" style="display:none">
+    <h2>Can you walk to groceries or a hospital from the frequent network?</h2>
+    <p class="section-note">
+      Groceries: Open Data KC's food-establishment permit records, filtered to full-size "Retail Grocery/Market"
+      permits (≥3,001 sq ft — drops gas-station-scale convenience stores) and then name-filtered to drop
+      pharmacy/dollar-store/gas-station chains the city's permit category sweeps in by square footage alone,
+      not by what they actually sell. A health permit category, not a verified grocery registry — a handful
+      of edge cases may be misclassified either way. Hospitals: CMS's federal hospital directory for the
+      6-county metro — the real thing, but hospitals only; no reliable open dataset for urgent care or
+      primary care clinics in this metro was found. "Frequent-network access" uses the same ¼-mile walkshed
+      radius as the rest of this page. Reflects the <strong>combined bus+streetcar</strong> frequent network,
+      not the streetcar alone.
+    </p>
+    <div class="stat-row" id="streetcar-essential-stats"></div>
+    <h3 class="subhead">Compounding gaps: highest-need areas furthest from groceries or a hospital</h3>
+    <p class="section-note">
+      Among the same top-20 highest-transit-need block groups listed above — not a full citywide sweep, since
+      that needs the full 974-block-group priority list this page only keeps the top 20 of. Straight-line
+      distance to the nearest qualifying grocery store or hospital found, regardless of frequent-network
+      access.
+    </p>
+    <div class="table-card">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th class="num">Nearest grocery</th>
+            <th class="num">Nearest hospital</th>
+            <th>Both &gt;1 mi away</th>
+          </tr>
+        </thead>
+        <tbody id="streetcar-essential-top-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
   <section id="streetcar-trending-section">
     <h2>What changed since our last check</h2>
     <p class="section-note">
@@ -602,6 +638,42 @@
           </tr>
         </thead>
         <tbody id="bus-district-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="bus-essential-section" style="display:none">
+    <h2>Can you walk to groceries or a hospital from the frequent network?</h2>
+    <p class="section-note">
+      Groceries: Open Data KC's food-establishment permit records, filtered to full-size "Retail Grocery/Market"
+      permits (≥3,001 sq ft — drops gas-station-scale convenience stores) and then name-filtered to drop
+      pharmacy/dollar-store/gas-station chains the city's permit category sweeps in by square footage alone,
+      not by what they actually sell. A health permit category, not a verified grocery registry — a handful
+      of edge cases may be misclassified either way. Hospitals: CMS's federal hospital directory for the
+      6-county metro — the real thing, but hospitals only; no reliable open dataset for urgent care or
+      primary care clinics in this metro was found. "Frequent-network access" uses the same ¼-mile walkshed
+      radius as the rest of this page. Reflects the <strong>combined bus+streetcar</strong> frequent network,
+      not bus routes alone.
+    </p>
+    <div class="stat-row" id="bus-essential-stats"></div>
+    <h3 class="subhead">Compounding gaps: highest-need areas furthest from groceries or a hospital</h3>
+    <p class="section-note">
+      Among the same top-20 highest-transit-need block groups listed above — not a full citywide sweep, since
+      that needs the full 974-block-group priority list this page only keeps the top 20 of. Straight-line
+      distance to the nearest qualifying grocery store or hospital found, regardless of frequent-network
+      access.
+    </p>
+    <div class="table-card">
+      <table class="routes">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th class="num">Nearest grocery</th>
+            <th class="num">Nearest hospital</th>
+            <th>Both &gt;1 mi away</th>
+          </tr>
+        </thead>
+        <tbody id="bus-essential-top-tbody"></tbody>
       </table>
     </div>
   </section>
@@ -2105,6 +2177,49 @@ function renderNeedAnalysis(mode, need) {
     </tr>`).join("");
 }
 
+function renderEssentialAccess(mode, essential, need) {
+  if (!essential || !essential.meta) return;
+  document.getElementById(`${mode}-essential-section`).style.display = "";
+
+  const m = essential.meta;
+  const groceryPct = m.grocery_count ? Math.round((m.grocery_with_frequent_access / m.grocery_count) * 100) : 0;
+  const hospitalPct = m.hospital_count ? Math.round((m.hospital_with_frequent_access / m.hospital_count) * 100) : 0;
+  document.getElementById(`${mode}-essential-stats`).innerHTML = [
+    { label: "Grocery stores found", value: fmtNum(m.grocery_count) },
+    { label: "...within ¼ mi of a frequent stop", value: `${groceryPct}% (${fmtNum(m.grocery_with_frequent_access)})` },
+    { label: "Hospitals found", value: fmtNum(m.hospital_count) },
+    { label: "...within ¼ mi of a frequent stop", value: `${hospitalPct}% (${fmtNum(m.hospital_with_frequent_access)})` },
+  ].map(t => `<div class="stat-tile"><div class="value">${t.value}</div><div class="label">${t.label}</div></div>`).join("");
+
+  const tbody = document.getElementById(`${mode}-essential-top-tbody`);
+  if (!need || !need.top20 || !need.top20.length) { tbody.innerHTML = ""; return; }
+
+  const groceries = essential.features.filter(f => f.properties.category === "grocery");
+  const hospitals = essential.features.filter(f => f.properties.category === "hospital");
+  const nearestMiles = (lat, lon, features) => {
+    if (!features.length) return null;
+    let best = Infinity;
+    for (const f of features) {
+      const [flon, flat] = f.geometry.coordinates;
+      best = Math.min(best, haversineMilesJS(lat, lon, flat, flon));
+    }
+    return best;
+  };
+
+  tbody.innerHTML = need.top20.map(r => {
+    const groceryMi = nearestMiles(r.lat, r.lon, groceries);
+    const hospitalMi = nearestMiles(r.lat, r.lon, hospitals);
+    const bothFar = (groceryMi === null || groceryMi > 1) && (hospitalMi === null || hospitalMi > 1);
+    return `
+      <tr>
+        <td>${r.area_label || r.geoid}</td>
+        <td class="num">${groceryMi === null ? "—" : groceryMi.toFixed(2) + " mi"}</td>
+        <td class="num">${hospitalMi === null ? "—" : hospitalMi.toFixed(2) + " mi"}</td>
+        <td><span class="delta ${bothFar ? "down" : ""}">${bothFar ? "yes" : "no"}</span></td>
+      </tr>`;
+  }).join("");
+}
+
 function renderDistrictCoverage(mode, stopsGeojson, districtsGeojson) {
   if (!districtsGeojson || !districtsGeojson.features || districtsGeojson.features.length === 0) return;
   const counts = new Map(); // district -> { frequent, total }
@@ -2911,6 +3026,7 @@ async function init() {
     const historicGeojson = await loadJSON("data/historic_streetcar_1952.geojson").catch(() => null);
     const todGeojson = await loadJSON("data/tod_opportunity.geojson").catch(() => null);
     const needAnalysis = await loadJSON("data/transit_need.json").catch(() => null);
+    const essentialAccess = await loadJSON("data/essential_access.geojson").catch(() => null);
 
     routesData = bundles.flatMap(b => b.routes);
     kcataRoutesData = (bundles.find(b => b.agency.id === "kcata") || {}).routes || [];
@@ -2957,6 +3073,8 @@ async function init() {
     renderHistoricTable(historicGeojson);
     renderNeedAnalysis("streetcar", needAnalysis);
     renderNeedAnalysis("bus", needAnalysis);
+    renderEssentialAccess("streetcar", essentialAccess, needAnalysis);
+    renderEssentialAccess("bus", essentialAccess, needAnalysis);
     renderTrending("streetcar", mergedTrending);
     renderTrending("bus", mergedTrending);
     renderHistorical("streetcar", baseline, kcataRoutesData);

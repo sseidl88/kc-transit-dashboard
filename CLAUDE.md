@@ -386,6 +386,97 @@ by hand if the underlying GTFS or study corridors change enough to warrant it.
 
 ---
 
+## Essential services access (`docs/data/essential_access.geojson`)
+
+A follow-up to the need-priority analysis above, asked from the other
+direction: not just "who needs transit," but "does the frequent network
+actually reach groceries and a hospital." Two real data sources, each
+checked for availability before building rather than assumed:
+
+- **Groceries**: Open Data KC's food-establishment permit records
+  (`data.kcmo.org`, dataset `sz9c-c5ux`) categorize every permitted food
+  business by square footage, not by what it actually sells. Restricted to
+  "Retail Grocery/Market" tiers **≥3,001 sq ft** (drops the "Under 3,000
+  sq. ft." tier — gas-station/corner-store scale, not a real grocery trip),
+  then **name-pattern-excludes** chains the sqft-based category sweeps in
+  despite not being grocery at all: CVS/Walgreens (pharmacy), Dollar
+  General/Tree/Family Dollar (variety), QuikTrip/Casey's/Circle K/Minit
+  Mart/Pilot and similar (gas-station convenience), Big Lots (closeout),
+  K-Mart/Menards (general merchandise/hardware), Cost Plus World Market
+  (home goods), hotel "Courtyard ... (market)" sundry shops. **Exclusion
+  list built the same way as the vacant-property ownership exclusion
+  list** — by eyeballing the ~200 real returned names and checking each
+  against the list, not guessed in the abstract. 202 raw permit rows at
+  this size tier → 86 kept after exclusion (one couldn't be geocoded, 85
+  in the final file). This is a health permit category standing in for a
+  grocery registry that doesn't exist as open data — stated plainly as an
+  honest proxy, same treatment as the vacant-building dangerous-buildings
+  proxy and the TOD zoning-code proxy elsewhere in this file. A handful of
+  edge cases (small specialty/ethnic markets with ambiguous names) may be
+  misclassified in either direction.
+- **Hospitals**: CMS's own Hospital General Information dataset
+  (`data.cms.gov`, `xubh-q36u`), filtered to Jackson/Clay/Platte/Cass
+  counties (MO) and Johnson/Wyandotte counties (KS) — federal and
+  authoritative, not a proxy. **Hospitals only** — checked for an open
+  urgent-care/primary-care-clinic dataset for this metro (HRSA's lookup
+  tools 404'd, Overpass is unreachable — see below) and found none, so the
+  section says so rather than quietly only covering part of "healthcare."
+  30 of 32 metro hospitals geocoded cleanly.
+- Both categories were geocoded via **Nominatim** (free, no key) for
+  records lacking lat/lon in the source data, then measured against the
+  combined (KCATA + JCT) frequent-stop network already in `stops.geojson`,
+  at the same **¼-mile walkshed radius** used everywhere else on this page.
+
+**Overpass API is unreachable from this project's dev sandbox** — a
+genuinely new finding, not consistent with earlier sections of this file
+that used Overpass successfully (the East-West corridor waypoint, the 1952
+streetcar digitization). `overpass-api.de` now returns an explicit
+"permanently banned... no bandwidth to spare" error for this sandbox's
+egress IP, and the handful of public mirrors tried either errored
+server-side, served an empty/test database, or required pre-registration.
+This is why groceries/hospitals came from Socrata/CMS instead of OSM —
+noted here so a future session doesn't waste time re-trying Overpass from
+this same environment before checking whether it's actually reachable.
+
+**A real bad-geocode bug caught before shipping this**: one hospital
+("ANEW HEALTH LLC," 6815 Hilltop Road, Shawnee, KS) geocoded via Nominatim
+to a real "Hilltop Road" — just the wrong one, ~70 miles away in rural
+Wabaunsee County, KS, with no error returned. Nominatim's free-text search
+doesn't validate that the matched place's city/ZIP actually agrees with
+the query, so a street-name collision in a different county silently
+"succeeds." Caught by the same discipline already applied to the bridge
+snap and ring-ordering bugs elsewhere in this file: a surprising distance
+(72.87 miles for a Johnson County address) got checked by hand instead of
+trusted. Fixed with an explicit KC-metro sanity bounding box
+(`METRO_BBOX`/`in_metro_bbox()`) — any geocode result landing outside it is
+discarded and retried (address → name+state fallback → drop with a logged
+warning) rather than silently kept. The vacant-buildings section's own
+"6 PINs didn't match" gap is the same kind of honest shortfall, just from
+a missing match instead of a wrong one.
+
+**No new map layer** — same reasoning as the need-priority section just
+above: ships as stat tiles + a cross-reference table
+(`renderEssentialAccess()` in `docs/index.html`), reusing the frequent
+network's existing ¼-mile walkshed definition rather than adding a 6th map
+overlay. The cross-reference table reuses the need-priority section's own
+top-20 list (not a full 974-block-group sweep — that needs the complete
+priority flag per block group, which this page only keeps the top 20 of)
+to ask a sharper question: of the highest-need areas already identified,
+which are *also* more than a mile from a qualifying grocery store or
+hospital — a compounding-gap signal, not a verdict.
+
+Reflects the **combined bus+streetcar** frequent network under both tabs,
+same as every other citywide analysis on this page — duplicated as-is
+into Streetcar and Bus, not recomputed per mode.
+
+This is a **one-time manual build** (`build_essential_access.py`,
+scratchpad-only, not committed — same treatment as `build_vacant_property.py`
+and every other one-time build script in this project), not a daily
+pipeline step. Rerun by hand if KCMO's food-permit list or CMS's hospital
+directory change enough to warrant it.
+
+---
+
 ## Cost estimates and the "design your own extension" tool
 
 **Cost benchmark**: none of the 3 studies has published a cost estimate (North
