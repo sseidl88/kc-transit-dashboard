@@ -2671,16 +2671,24 @@ function initLiveTracker(mode, mergedRouteGeojson) {
   }
   const features = (mergedRouteGeojson.features || [])
     .filter(f => trackedIds.has(f.properties.route_id) && f.properties.agency_id === "kcata");
+  let lineLayer = null;
   if (features.length) {
-    const lineLayer = L.geoJSON({ type: "FeatureCollection", features }, {
+    lineLayer = L.geoJSON({ type: "FeatureCollection", features }, {
       style: () => ({ color: "#2a78d6", weight: 3, opacity: 0.5 }),
     }).addTo(map);
+    // This runs at page load, before initModeTabs() has picked an active
+    // tab -- the Bus tab's own live map is built while that panel is still
+    // display:none, so this fitBounds() computes against a zero-size
+    // container and lands on a bogus zoom/center. initModeTabs()'s
+    // applyMode() redoes it once the container has a real size (same
+    // "boundsFitAfterReveal" pattern used for the big per-mode route map) --
+    // lineLayer is stashed on liveTrackerState below so that code can reach it.
     map.fitBounds(lineLayer.getBounds(), { padding: [20, 20] });
   } else {
     map.setView([39.09, -94.58], 13); // downtown KC fallback if the route line hasn't loaded
   }
 
-  liveTrackerState[mode] = { map, markers: L.layerGroup().addTo(map) };
+  liveTrackerState[mode] = { map, markers: L.layerGroup().addTo(map), lineLayer, boundsFitAfterReveal: false };
 
   refreshLivePositions(mode);
   refreshDelays(mode);
@@ -2826,7 +2834,19 @@ function initModeTabs() {
     // panel is still display:none (its HTML starts hidden), so without
     // this it never gets its tiles/bounds right.
     const liveState = liveTrackerState[mode];
-    if (liveState && liveState.map) setTimeout(() => liveState.map.invalidateSize(), 0);
+    if (liveState && liveState.map) {
+      setTimeout(() => {
+        liveState.map.invalidateSize();
+        // Same bug, same fix as the route map just below: invalidateSize()
+        // alone doesn't correct a fitBounds() that ran against a zero-size
+        // container at page-load time (see initLiveTracker()) -- redo it
+        // once the container has a real size, but only once.
+        if (!liveState.boundsFitAfterReveal && liveState.lineLayer && liveState.lineLayer.getLayers().length) {
+          liveState.map.fitBounds(liveState.lineLayer.getBounds(), { padding: [20, 20] });
+          liveState.boundsFitAfterReveal = true;
+        }
+      }, 0);
+    }
     const routeState = mapState[mode];
     if (routeState && routeState.map) {
       setTimeout(() => {

@@ -1014,6 +1014,31 @@ same "don't let one noisy reading dominate" discipline as the delay-trends
 charts; shows "not enough repeat observations yet" rather than a misleading
 one-observation "winner" when the day's sample is still thin.
 
+**The small live-vehicle map (`${mode}-live-map`) had the same hidden-container
+bug as the big per-mode route map, just caught later.** When the page-wide
+mode-tab split landed, the big route map's `initMap()`/`fitBounds()` call
+running against the Bus tab's `display:none` container (before `initModeTabs()`
+ever picks an active tab) was found and fixed — `initModeTabs()`'s `applyMode()`
+redoes that `fitBounds()` once the container has a real size, tracked via a
+`boundsFitAfterReveal` flag. `initLiveTracker()`'s own `map.fitBounds(lineLayer
+.getBounds(), ...)` call (used to frame the tracked route(s) before any vehicle
+position has loaded) runs at the exact same page-load moment, against the exact
+same kind of hidden container — and was missed at the time, since `applyMode()`
+already called `liveState.map.invalidateSize()` on every reveal and that looked
+like enough. It isn't: `invalidateSize()` only refreshes Leaflet's cached
+container size, it doesn't redo a `fitBounds()` that already computed a bogus
+zoom/center against a zero-size box — the exact same lesson as the route-map
+fix, just not generalized to this second Leaflet instance living in the same
+panel. Symptom: the Bus tab's live map looked permanently broken/empty (vehicle
+markers rendering somewhere off the visible viewport) even though the
+underlying position/delay data was fetching and updating correctly the whole
+time — caught via the project's mock-DOM Leaflet harness, which tracks
+`invalidateSize`/`fitBounds` call counts per map id and showed `fitBounds`
+stuck at 1 through every later reveal. Fixed the same way: `initLiveTracker()`
+now stashes `lineLayer` and a `boundsFitAfterReveal: false` flag on
+`liveTrackerState[mode]`, and `applyMode()` redoes `fitBounds()` against it
+once, the same pattern as `mapState[mode]`.
+
 ---
 
 ## Vacant land / vacant buildings (`docs/data/vacant_land.geojson`, `vacant_buildings.geojson`)
