@@ -1,17 +1,7 @@
 {
-  "as_of": "2026-12-17T17:09:28.590553+00:00",
+  "as_of": "2026-12-18T16:40:32.191069+00:00",
   "up": [],
-  "down": [
-    {
-      "route_id": "76792",
-      "route_short_name": "510",
-      "route_long_name": "K-10 Connector",
-      "metric": "trips_weekday",
-      "before": 34,
-      "after": 16,
-      "pct_change": -52.9
-    }
-  ],
+  "down": [],
   "added": [],
   "discontinued": []
 }
