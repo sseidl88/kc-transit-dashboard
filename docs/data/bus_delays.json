@@ -1714,5 +1714,82 @@
     "scheduled_time_local": "2026-12-19T11:50:36-06:00",
     "observed_time_local": "2026-12-19T11:54:34-06:00",
     "delay_minutes": 4.0
+  },
+  {
+    "route_id": "3",
+    "service_date": "20261219",
+    "trip_id": "403261",
+    "direction_id": 0,
+    "stop_id": "752019",
+    "stop_sequence": 1,
+    "scheduled_time_local": "2026-12-19T14:58:00-06:00",
+    "observed_time_local": "2026-12-19T14:50:35-06:00",
+    "delay_minutes": -7.4
+  },
+  {
+    "route_id": "3",
+    "service_date": "20261219",
+    "trip_id": "403259",
+    "direction_id": 0,
+    "stop_id": "712300",
+    "stop_sequence": 10,
+    "scheduled_time_local": "2026-12-19T14:47:00-06:00",
+    "observed_time_local": "2026-12-19T14:50:35-06:00",
+    "delay_minutes": 3.6
+  },
+  {
+    "route_id": "3",
+    "service_date": "20261219",
+    "trip_id": "403338",
+    "direction_id": 1,
+    "stop_id": "17301",
+    "stop_sequence": 1,
+    "scheduled_time_local": "2026-12-19T14:51:00-06:00",
+    "observed_time_local": "2026-12-19T14:50:36-06:00",
+    "delay_minutes": -0.4
+  },
+  {
+    "route_id": "3",
+    "service_date": "20261219",
+    "trip_id": "403260",
+    "direction_id": 0,
+    "stop_id": "7100025",
+    "stop_sequence": 6,
+    "scheduled_time_local": "2026-12-19T14:49:00-06:00",
+    "observed_time_local": "2026-12-19T14:50:37-06:00",
+    "delay_minutes": 1.6
+  },
+  {
+    "route_id": "3",
+    "service_date": "20261219",
+    "trip_id": "403258",
+    "direction_id": 0,
+    "stop_id": "7100071",
+    "stop_sequence": 19,
+    "scheduled_time_local": "2026-12-19T14:46:10-06:00",
+    "observed_time_local": "2026-12-19T14:50:34-06:00",
+    "delay_minutes": 4.4
+  },
+  {
+    "route_id": "31",
+    "service_date": "20261219",
+    "trip_id": "403624",
+    "direction_id": 0,
+    "stop_id": "3101",
+    "stop_sequence": 2,
+    "scheduled_time_local": "2026-12-19T14:52:28-06:00",
+    "observed_time_local": "2026-12-19T14:50:36-06:00",
+    "delay_minutes": -1.9
+  },
+  {
+    "route_id": "31",
+    "service_date": "20261219",
+    "trip_id": "403623",
+    "direction_id": 0,
+    "stop_id": "2800244",
+    "stop_sequence": 41,
+    "scheduled_time_local": "2026-12-19T14:49:00-06:00",
+    "observed_time_local": "2026-12-19T14:50:35-06:00",
+    "delay_minutes": 1.6
   }
 ]
