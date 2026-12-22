@@ -1,34 +1,17 @@
 {
   "meta": {
-    "weekday_date_checked": "2026-12-23",
-    "saturday_date_checked": "2026-12-19",
-    "sunday_date_checked": "2026-12-20",
-    "route_count": 30,
-    "total_weekday_trips": 1818,
-    "transfer_hub_count": 46,
-    "feed_version": "October 2026_20261014",
-    "generated_at": "2026-12-21T20:08:36.482977+00:00",
-    "feed_last_modified": "Tue, 20 Oct 2026 11:27:30 GMT",
+    "weekday_date_checked": "2027-01-06",
+    "saturday_date_checked": "2027-01-09",
+    "sunday_date_checked": "2027-01-03",
+    "route_count": 29,
+    "total_weekday_trips": 1589,
+    "transfer_hub_count": 47,
+    "feed_version": "Jan2027_20261221",
+    "generated_at": "2026-12-22T17:54:29.721895+00:00",
+    "feed_last_modified": "Tue, 22 Dec 2026 12:10:18 GMT",
     "agency": "KCATA"
   },
   "routes": [
-    {
-      "route_id": "601",
-      "route_short_name": "STCR",
-      "route_long_name": "KC Streetcar",
-      "route_type": "Streetcar",
-      "trips_weekday": 229,
-      "trips_saturday": 262,
-      "trips_sunday": 234,
-      "headway_minutes": 10.0,
-      "frequency_tier": "Frequent (\u226415 min)",
-      "span_start": "5:15 AM",
-      "span_end": "12:28 AM (+1)",
-      "stop_count": 34,
-      "route_length_miles": 6.1,
-      "avg_speed_mph": 11.4,
-      "has_geometry": true
-    },
     {
       "route_id": "3",
       "route_short_name": "PMAX",
@@ -108,10 +91,10 @@
       "headway_minutes": 20.0,
       "frequency_tier": "Standard (16\u201330 min)",
       "span_start": "5:53 AM",
-      "span_end": "11:30 PM",
-      "stop_count": 61,
-      "route_length_miles": 8.3,
-      "avg_speed_mph": 13.8,
+      "span_end": "11:42 PM",
+      "stop_count": 72,
+      "route_length_miles": 10.5,
+      "avg_speed_mph": 13.1,
       "has_geometry": true
     },
     {
@@ -143,9 +126,9 @@
       "frequency_tier": "Standard (16\u201330 min)",
       "span_start": "4:36 AM",
       "span_end": "12:03 AM (+1)",
-      "stop_count": 152,
-      "route_length_miles": 17.5,
-      "avg_speed_mph": 18.4,
+      "stop_count": 134,
+      "route_length_miles": 17.7,
+      "avg_speed_mph": 18.6,
       "has_geometry": true
     },
     {
@@ -178,9 +161,9 @@
       "span_start": "6:03 AM",
       "span_end": "11:35 PM",
       "stop_count": 122,
-      "route_length_miles": null,
-      "avg_speed_mph": null,
-      "has_geometry": false
+      "route_length_miles": 13.2,
+      "avg_speed_mph": 14.4,
+      "has_geometry": true
     },
     {
       "route_id": "18",
@@ -348,8 +331,8 @@
       "span_start": "6:30 AM",
       "span_end": "7:52 PM",
       "stop_count": 115,
-      "route_length_miles": 11.3,
-      "avg_speed_mph": 18.3,
+      "route_length_miles": 10.8,
+      "avg_speed_mph": 17.5,
       "has_geometry": true
     },
     {
@@ -431,10 +414,10 @@
       "headway_minutes": 60.0,
       "frequency_tier": "Infrequent (31\u201360 min)",
       "span_start": "6:00 AM",
-      "span_end": "8:45 PM",
+      "span_end": "8:47 PM",
       "stop_count": 176,
-      "route_length_miles": 19.9,
-      "avg_speed_mph": 25.4,
+      "route_length_miles": 20.2,
+      "avg_speed_mph": 23.8,
       "has_geometry": true
     },
     {
@@ -513,13 +496,13 @@
       "trips_weekday": 6,
       "trips_saturday": 0,
       "trips_sunday": 0,
-      "headway_minutes": 330.0,
+      "headway_minutes": 335.0,
       "frequency_tier": "Limited (60+ min / peak-only)",
-      "span_start": "5:30 AM",
-      "span_end": "6:20 PM",
+      "span_start": "5:25 AM",
+      "span_end": "6:32 PM",
       "stop_count": 27,
-      "route_length_miles": 21.0,
-      "avg_speed_mph": 25.2,
+      "route_length_miles": 20.2,
+      "avg_speed_mph": 21.3,
       "has_geometry": true
     }
   ]

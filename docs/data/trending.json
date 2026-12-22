@@ -1,7 +1,15 @@
 {
-  "as_of": "2026-12-21T20:08:36.482977+00:00",
+  "as_of": "2026-12-22T17:54:29.721895+00:00",
   "up": [],
   "down": [],
   "added": [],
-  "discontinued": []
+  "discontinued": [
+    {
+      "route_id": "601",
+      "route_short_name": "STCR",
+      "route_long_name": "KC Streetcar",
+      "trips_weekday": 229,
+      "headway_minutes": 10.0
+    }
+  ]
 }
